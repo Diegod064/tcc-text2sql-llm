@@ -1,0 +1,5 @@
+# Preserva LF nos contextos SQL, dados JSONL, resultados e scripts (evita alteração de hashes no Windows)
+* text=auto eol=lf
+
+# Preserva exatamente os fins de linha originais dos arquivos do projeto dbt
+dbt/** -text

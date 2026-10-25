@@ -1,0 +1,25 @@
+# dbt
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+dbt/.user.yml
+
+# Carga (CSVs oficiais baixados sob demanda pelo script de carga)
+carga/oficial/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Caches e logs temporários do experimento
+*.cache.jsonl
+kaggle_log.json
+log_*.txt
+
+# Credenciais (nunca versionar; manter fora do repositório ou via TCC_ENV)
+.env
+.env.*
+!.env.example

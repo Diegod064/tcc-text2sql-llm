@@ -1,0 +1,6 @@
+# Dependências Python para execução do harness e reprodução das tabelas e figuras
+# Para construir as camadas dbt no Databricks, utilize também dbt/requirements.txt (dbt-databricks==1.10.4).
+matplotlib==3.10.1
+numpy==2.2.4
+pandas==2.2.3
+tzdata==2025.2
