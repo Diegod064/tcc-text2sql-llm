@@ -1,0 +1,1674 @@
+{
+ "fonte": {
+  "repositorio": "https://github.com/microsoft/sql-server-samples",
+  "caminho": "samples/databases/adventure-works/oltp-install-script",
+  "commit": "348bbbc25079785f93ea74be3dd0d6369a59358f",
+  "licenca": "MIT",
+  "baixado_em": "2026-10-25"
+ },
+ "tabelas": {
+  "raw_db_person_address": {
+   "schema_origem": "Person",
+   "tabela_origem": "Address",
+   "arquivo": "Address.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "\\t",
+   "separador_linha": "0x0a",
+   "colunas": [
+    {
+     "nome": "AddressID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "AddressLine1",
+     "tipo_sqlserver": "nvarchar(60)"
+    },
+    {
+     "nome": "AddressLine2",
+     "tipo_sqlserver": "nvarchar(60)"
+    },
+    {
+     "nome": "City",
+     "tipo_sqlserver": "nvarchar(30)"
+    },
+    {
+     "nome": "StateProvinceID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "PostalCode",
+     "tipo_sqlserver": "nvarchar(15)"
+    },
+    {
+     "nome": "SpatialLocation",
+     "tipo_sqlserver": "geography"
+    },
+    {
+     "nome": "rowguid",
+     "tipo_sqlserver": "uniqueidentifier"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_person_address_type": {
+   "schema_origem": "Person",
+   "tabela_origem": "AddressType",
+   "arquivo": "AddressType.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "\\t",
+   "separador_linha": "0x0a",
+   "colunas": [
+    {
+     "nome": "AddressTypeID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "Name",
+     "tipo_sqlserver": "Name"
+    },
+    {
+     "nome": "rowguid",
+     "tipo_sqlserver": "uniqueidentifier"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_person_business_entity": {
+   "schema_origem": "Person",
+   "tabela_origem": "BusinessEntity",
+   "arquivo": "BusinessEntity.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "+|",
+   "separador_linha": "&|\\n",
+   "colunas": [
+    {
+     "nome": "BusinessEntityID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "rowguid",
+     "tipo_sqlserver": "uniqueidentifier"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_person_business_entity_address": {
+   "schema_origem": "Person",
+   "tabela_origem": "BusinessEntityAddress",
+   "arquivo": "BusinessEntityAddress.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "+|",
+   "separador_linha": "&|\\n",
+   "colunas": [
+    {
+     "nome": "BusinessEntityID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "AddressID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "AddressTypeID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "rowguid",
+     "tipo_sqlserver": "uniqueidentifier"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_person_business_entity_contact": {
+   "schema_origem": "Person",
+   "tabela_origem": "BusinessEntityContact",
+   "arquivo": "BusinessEntityContact.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "+|",
+   "separador_linha": "&|\\n",
+   "colunas": [
+    {
+     "nome": "BusinessEntityID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "PersonID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "ContactTypeID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "rowguid",
+     "tipo_sqlserver": "uniqueidentifier"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_person_contact_type": {
+   "schema_origem": "Person",
+   "tabela_origem": "ContactType",
+   "arquivo": "ContactType.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "\\t",
+   "separador_linha": "0x0a",
+   "colunas": [
+    {
+     "nome": "ContactTypeID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "Name",
+     "tipo_sqlserver": "Name"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_person_country_region": {
+   "schema_origem": "Person",
+   "tabela_origem": "CountryRegion",
+   "arquivo": "CountryRegion.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "\\t",
+   "separador_linha": "\\n",
+   "colunas": [
+    {
+     "nome": "CountryRegionCode",
+     "tipo_sqlserver": "nvarchar(3)"
+    },
+    {
+     "nome": "Name",
+     "tipo_sqlserver": "Name"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_sales_country_region_currency": {
+   "schema_origem": "Sales",
+   "tabela_origem": "CountryRegionCurrency",
+   "arquivo": "CountryRegionCurrency.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "\\t",
+   "separador_linha": "\\n",
+   "colunas": [
+    {
+     "nome": "CountryRegionCode",
+     "tipo_sqlserver": "nvarchar(3)"
+    },
+    {
+     "nome": "CurrencyCode",
+     "tipo_sqlserver": "nchar(3)"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_sales_credit_card": {
+   "schema_origem": "Sales",
+   "tabela_origem": "CreditCard",
+   "arquivo": "CreditCard.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "\\t",
+   "separador_linha": "0x0a",
+   "colunas": [
+    {
+     "nome": "CreditCardID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "CardType",
+     "tipo_sqlserver": "nvarchar(50)"
+    },
+    {
+     "nome": "CardNumber",
+     "tipo_sqlserver": "nvarchar(25)"
+    },
+    {
+     "nome": "ExpMonth",
+     "tipo_sqlserver": "tinyint"
+    },
+    {
+     "nome": "ExpYear",
+     "tipo_sqlserver": "smallint"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_sales_currency": {
+   "schema_origem": "Sales",
+   "tabela_origem": "Currency",
+   "arquivo": "Currency.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "\\t",
+   "separador_linha": "0x0a",
+   "colunas": [
+    {
+     "nome": "CurrencyCode",
+     "tipo_sqlserver": "nchar(3)"
+    },
+    {
+     "nome": "Name",
+     "tipo_sqlserver": "Name"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_sales_currency_rate": {
+   "schema_origem": "Sales",
+   "tabela_origem": "CurrencyRate",
+   "arquivo": "CurrencyRate.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "\\t",
+   "separador_linha": "0x0a",
+   "colunas": [
+    {
+     "nome": "CurrencyRateID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "CurrencyRateDate",
+     "tipo_sqlserver": "datetime"
+    },
+    {
+     "nome": "FromCurrencyCode",
+     "tipo_sqlserver": "nchar(3)"
+    },
+    {
+     "nome": "ToCurrencyCode",
+     "tipo_sqlserver": "nchar(3)"
+    },
+    {
+     "nome": "AverageRate",
+     "tipo_sqlserver": "money"
+    },
+    {
+     "nome": "EndOfDayRate",
+     "tipo_sqlserver": "money"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_sales_customer": {
+   "schema_origem": "Sales",
+   "tabela_origem": "Customer",
+   "arquivo": "Customer.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "\\t",
+   "separador_linha": "0x0a",
+   "colunas": [
+    {
+     "nome": "CustomerID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "PersonID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "StoreID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "TerritoryID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "AccountNumber",
+     "tipo_sqlserver": null,
+     "calculada": "ISNULL('AW' + [dbo].[ufnLeadingZeros](CustomerID), '')"
+    },
+    {
+     "nome": "rowguid",
+     "tipo_sqlserver": "uniqueidentifier"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_human_resources_department": {
+   "schema_origem": "HumanResources",
+   "tabela_origem": "Department",
+   "arquivo": "Department.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "\\t",
+   "separador_linha": "0x0a",
+   "colunas": [
+    {
+     "nome": "DepartmentID",
+     "tipo_sqlserver": "smallint"
+    },
+    {
+     "nome": "Name",
+     "tipo_sqlserver": "Name"
+    },
+    {
+     "nome": "GroupName",
+     "tipo_sqlserver": "Name"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_person_email_address": {
+   "schema_origem": "Person",
+   "tabela_origem": "EmailAddress",
+   "arquivo": "EmailAddress.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "+|",
+   "separador_linha": "&|\\n",
+   "colunas": [
+    {
+     "nome": "BusinessEntityID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "EmailAddressID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "EmailAddress",
+     "tipo_sqlserver": "nvarchar(50)"
+    },
+    {
+     "nome": "rowguid",
+     "tipo_sqlserver": "uniqueidentifier"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_human_resources_employee": {
+   "schema_origem": "HumanResources",
+   "tabela_origem": "Employee",
+   "arquivo": "Employee.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "\\t",
+   "separador_linha": "\\n",
+   "colunas": [
+    {
+     "nome": "BusinessEntityID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "NationalIDNumber",
+     "tipo_sqlserver": "nvarchar(15)"
+    },
+    {
+     "nome": "LoginID",
+     "tipo_sqlserver": "nvarchar(256)"
+    },
+    {
+     "nome": "OrganizationNode",
+     "tipo_sqlserver": "hierarchyid"
+    },
+    {
+     "nome": "OrganizationLevel",
+     "tipo_sqlserver": null,
+     "calculada": "OrganizationNode.GetLevel()"
+    },
+    {
+     "nome": "JobTitle",
+     "tipo_sqlserver": "nvarchar(50)"
+    },
+    {
+     "nome": "BirthDate",
+     "tipo_sqlserver": "date"
+    },
+    {
+     "nome": "MaritalStatus",
+     "tipo_sqlserver": "nchar(1)"
+    },
+    {
+     "nome": "Gender",
+     "tipo_sqlserver": "nchar(1)"
+    },
+    {
+     "nome": "HireDate",
+     "tipo_sqlserver": "date"
+    },
+    {
+     "nome": "SalariedFlag",
+     "tipo_sqlserver": "Flag"
+    },
+    {
+     "nome": "VacationHours",
+     "tipo_sqlserver": "smallint"
+    },
+    {
+     "nome": "SickLeaveHours",
+     "tipo_sqlserver": "smallint"
+    },
+    {
+     "nome": "CurrentFlag",
+     "tipo_sqlserver": "Flag"
+    },
+    {
+     "nome": "rowguid",
+     "tipo_sqlserver": "uniqueidentifier"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_human_resources_employee_department_history": {
+   "schema_origem": "HumanResources",
+   "tabela_origem": "EmployeeDepartmentHistory",
+   "arquivo": "EmployeeDepartmentHistory.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "\\t",
+   "separador_linha": "0x0a",
+   "colunas": [
+    {
+     "nome": "BusinessEntityID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "DepartmentID",
+     "tipo_sqlserver": "smallint"
+    },
+    {
+     "nome": "ShiftID",
+     "tipo_sqlserver": "tinyint"
+    },
+    {
+     "nome": "StartDate",
+     "tipo_sqlserver": "date"
+    },
+    {
+     "nome": "EndDate",
+     "tipo_sqlserver": "date"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_human_resources_employee_pay_history": {
+   "schema_origem": "HumanResources",
+   "tabela_origem": "EmployeePayHistory",
+   "arquivo": "EmployeePayHistory.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "\\t",
+   "separador_linha": "0x0a",
+   "colunas": [
+    {
+     "nome": "BusinessEntityID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "RateChangeDate",
+     "tipo_sqlserver": "datetime"
+    },
+    {
+     "nome": "Rate",
+     "tipo_sqlserver": "money"
+    },
+    {
+     "nome": "PayFrequency",
+     "tipo_sqlserver": "tinyint"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_human_resources_job_candidate": {
+   "schema_origem": "HumanResources",
+   "tabela_origem": "JobCandidate",
+   "arquivo": "JobCandidate.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "+|",
+   "separador_linha": "&|\\n",
+   "colunas": [
+    {
+     "nome": "JobCandidateID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "BusinessEntityID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "Resume",
+     "tipo_sqlserver": "XML(HumanResources.HRResumeSchemaCollection)"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_person_person": {
+   "schema_origem": "Person",
+   "tabela_origem": "Person",
+   "arquivo": "Person.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "+|",
+   "separador_linha": "&|\\n",
+   "colunas": [
+    {
+     "nome": "BusinessEntityID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "PersonType",
+     "tipo_sqlserver": "nchar(2)"
+    },
+    {
+     "nome": "NameStyle",
+     "tipo_sqlserver": "NameStyle"
+    },
+    {
+     "nome": "Title",
+     "tipo_sqlserver": "nvarchar(8)"
+    },
+    {
+     "nome": "FirstName",
+     "tipo_sqlserver": "Name"
+    },
+    {
+     "nome": "MiddleName",
+     "tipo_sqlserver": "Name"
+    },
+    {
+     "nome": "LastName",
+     "tipo_sqlserver": "Name"
+    },
+    {
+     "nome": "Suffix",
+     "tipo_sqlserver": "nvarchar(10)"
+    },
+    {
+     "nome": "EmailPromotion",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "AdditionalContactInfo",
+     "tipo_sqlserver": "XML(Person.AdditionalContactInfoSchemaCollection)"
+    },
+    {
+     "nome": "Demographics",
+     "tipo_sqlserver": "XML(Person.IndividualSurveySchemaCollection)"
+    },
+    {
+     "nome": "rowguid",
+     "tipo_sqlserver": "uniqueidentifier"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_sales_person_credit_card": {
+   "schema_origem": "Sales",
+   "tabela_origem": "PersonCreditCard",
+   "arquivo": "PersonCreditCard.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "\\t",
+   "separador_linha": "0x0a",
+   "colunas": [
+    {
+     "nome": "BusinessEntityID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "CreditCardID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_person_person_phone": {
+   "schema_origem": "Person",
+   "tabela_origem": "PersonPhone",
+   "arquivo": "PersonPhone.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "+|",
+   "separador_linha": "&|\\n",
+   "colunas": [
+    {
+     "nome": "BusinessEntityID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "PhoneNumber",
+     "tipo_sqlserver": "Phone"
+    },
+    {
+     "nome": "PhoneNumberTypeID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_person_phone_number_type": {
+   "schema_origem": "Person",
+   "tabela_origem": "PhoneNumberType",
+   "arquivo": "PhoneNumberType.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "+|",
+   "separador_linha": "&|\\n",
+   "colunas": [
+    {
+     "nome": "PhoneNumberTypeID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "Name",
+     "tipo_sqlserver": "Name"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_production_product": {
+   "schema_origem": "Production",
+   "tabela_origem": "Product",
+   "arquivo": "Product.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "\\t",
+   "separador_linha": "0x0a",
+   "colunas": [
+    {
+     "nome": "ProductID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "Name",
+     "tipo_sqlserver": "Name"
+    },
+    {
+     "nome": "ProductNumber",
+     "tipo_sqlserver": "nvarchar(25)"
+    },
+    {
+     "nome": "MakeFlag",
+     "tipo_sqlserver": "Flag"
+    },
+    {
+     "nome": "FinishedGoodsFlag",
+     "tipo_sqlserver": "Flag"
+    },
+    {
+     "nome": "Color",
+     "tipo_sqlserver": "nvarchar(15)"
+    },
+    {
+     "nome": "SafetyStockLevel",
+     "tipo_sqlserver": "smallint"
+    },
+    {
+     "nome": "ReorderPoint",
+     "tipo_sqlserver": "smallint"
+    },
+    {
+     "nome": "StandardCost",
+     "tipo_sqlserver": "money"
+    },
+    {
+     "nome": "ListPrice",
+     "tipo_sqlserver": "money"
+    },
+    {
+     "nome": "Size",
+     "tipo_sqlserver": "nvarchar(5)"
+    },
+    {
+     "nome": "SizeUnitMeasureCode",
+     "tipo_sqlserver": "nchar(3)"
+    },
+    {
+     "nome": "WeightUnitMeasureCode",
+     "tipo_sqlserver": "nchar(3)"
+    },
+    {
+     "nome": "Weight",
+     "tipo_sqlserver": "decimal(8, 2)"
+    },
+    {
+     "nome": "DaysToManufacture",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "ProductLine",
+     "tipo_sqlserver": "nchar(2)"
+    },
+    {
+     "nome": "Class",
+     "tipo_sqlserver": "nchar(2)"
+    },
+    {
+     "nome": "Style",
+     "tipo_sqlserver": "nchar(2)"
+    },
+    {
+     "nome": "ProductSubcategoryID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "ProductModelID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "SellStartDate",
+     "tipo_sqlserver": "datetime"
+    },
+    {
+     "nome": "SellEndDate",
+     "tipo_sqlserver": "datetime"
+    },
+    {
+     "nome": "DiscontinuedDate",
+     "tipo_sqlserver": "datetime"
+    },
+    {
+     "nome": "rowguid",
+     "tipo_sqlserver": "uniqueidentifier"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_production_product_category": {
+   "schema_origem": "Production",
+   "tabela_origem": "ProductCategory",
+   "arquivo": "ProductCategory.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "\\t",
+   "separador_linha": "0x0a",
+   "colunas": [
+    {
+     "nome": "ProductCategoryID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "Name",
+     "tipo_sqlserver": "Name"
+    },
+    {
+     "nome": "rowguid",
+     "tipo_sqlserver": "uniqueidentifier"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_production_product_subcategory": {
+   "schema_origem": "Production",
+   "tabela_origem": "ProductSubcategory",
+   "arquivo": "ProductSubcategory.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "\\t",
+   "separador_linha": "0x0a",
+   "colunas": [
+    {
+     "nome": "ProductSubcategoryID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "ProductCategoryID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "Name",
+     "tipo_sqlserver": "Name"
+    },
+    {
+     "nome": "rowguid",
+     "tipo_sqlserver": "uniqueidentifier"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_purchasing_product_vendor": {
+   "schema_origem": "Purchasing",
+   "tabela_origem": "ProductVendor",
+   "arquivo": "ProductVendor.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "\\t",
+   "separador_linha": "0x0a",
+   "colunas": [
+    {
+     "nome": "ProductID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "BusinessEntityID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "AverageLeadTime",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "StandardPrice",
+     "tipo_sqlserver": "money"
+    },
+    {
+     "nome": "LastReceiptCost",
+     "tipo_sqlserver": "money"
+    },
+    {
+     "nome": "LastReceiptDate",
+     "tipo_sqlserver": "datetime"
+    },
+    {
+     "nome": "MinOrderQty",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "MaxOrderQty",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "OnOrderQty",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "UnitMeasureCode",
+     "tipo_sqlserver": "nchar(3)"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_purchasing_purchase_order_detail": {
+   "schema_origem": "Purchasing",
+   "tabela_origem": "PurchaseOrderDetail",
+   "arquivo": "PurchaseOrderDetail.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "\\t",
+   "separador_linha": "0x0a",
+   "colunas": [
+    {
+     "nome": "PurchaseOrderID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "PurchaseOrderDetailID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "DueDate",
+     "tipo_sqlserver": "datetime"
+    },
+    {
+     "nome": "OrderQty",
+     "tipo_sqlserver": "smallint"
+    },
+    {
+     "nome": "ProductID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "UnitPrice",
+     "tipo_sqlserver": "money"
+    },
+    {
+     "nome": "LineTotal",
+     "tipo_sqlserver": null,
+     "calculada": "ISNULL([OrderQty] * [UnitPrice], 0.00)"
+    },
+    {
+     "nome": "ReceivedQty",
+     "tipo_sqlserver": "decimal(8, 2)"
+    },
+    {
+     "nome": "RejectedQty",
+     "tipo_sqlserver": "decimal(8, 2)"
+    },
+    {
+     "nome": "StockedQty",
+     "tipo_sqlserver": null,
+     "calculada": "ISNULL([ReceivedQty] - [RejectedQty], 0.00)"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_purchasing_purchase_order_header": {
+   "schema_origem": "Purchasing",
+   "tabela_origem": "PurchaseOrderHeader",
+   "arquivo": "PurchaseOrderHeader.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "\\t",
+   "separador_linha": "0x0a",
+   "colunas": [
+    {
+     "nome": "PurchaseOrderID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "RevisionNumber",
+     "tipo_sqlserver": "tinyint"
+    },
+    {
+     "nome": "Status",
+     "tipo_sqlserver": "tinyint"
+    },
+    {
+     "nome": "EmployeeID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "VendorID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "ShipMethodID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "OrderDate",
+     "tipo_sqlserver": "datetime"
+    },
+    {
+     "nome": "ShipDate",
+     "tipo_sqlserver": "datetime"
+    },
+    {
+     "nome": "SubTotal",
+     "tipo_sqlserver": "money"
+    },
+    {
+     "nome": "TaxAmt",
+     "tipo_sqlserver": "money"
+    },
+    {
+     "nome": "Freight",
+     "tipo_sqlserver": "money"
+    },
+    {
+     "nome": "TotalDue",
+     "tipo_sqlserver": null,
+     "calculada": "ISNULL([SubTotal] + [TaxAmt] + [Freight], 0) PERSISTED NOT NULL"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_sales_sales_order_detail": {
+   "schema_origem": "Sales",
+   "tabela_origem": "SalesOrderDetail",
+   "arquivo": "SalesOrderDetail.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "\\t",
+   "separador_linha": "0x0a",
+   "colunas": [
+    {
+     "nome": "SalesOrderID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "SalesOrderDetailID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "CarrierTrackingNumber",
+     "tipo_sqlserver": "nvarchar(25)"
+    },
+    {
+     "nome": "OrderQty",
+     "tipo_sqlserver": "smallint"
+    },
+    {
+     "nome": "ProductID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "SpecialOfferID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "UnitPrice",
+     "tipo_sqlserver": "money"
+    },
+    {
+     "nome": "UnitPriceDiscount",
+     "tipo_sqlserver": "money"
+    },
+    {
+     "nome": "LineTotal",
+     "tipo_sqlserver": null,
+     "calculada": "ISNULL([UnitPrice] * (1.0 - [UnitPriceDiscount]) * [OrderQty], 0.0)"
+    },
+    {
+     "nome": "rowguid",
+     "tipo_sqlserver": "uniqueidentifier"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_sales_sales_order_header": {
+   "schema_origem": "Sales",
+   "tabela_origem": "SalesOrderHeader",
+   "arquivo": "SalesOrderHeader.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "\\t",
+   "separador_linha": "0x0a",
+   "colunas": [
+    {
+     "nome": "SalesOrderID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "RevisionNumber",
+     "tipo_sqlserver": "tinyint"
+    },
+    {
+     "nome": "OrderDate",
+     "tipo_sqlserver": "datetime"
+    },
+    {
+     "nome": "DueDate",
+     "tipo_sqlserver": "datetime"
+    },
+    {
+     "nome": "ShipDate",
+     "tipo_sqlserver": "datetime"
+    },
+    {
+     "nome": "Status",
+     "tipo_sqlserver": "tinyint"
+    },
+    {
+     "nome": "OnlineOrderFlag",
+     "tipo_sqlserver": "Flag"
+    },
+    {
+     "nome": "SalesOrderNumber",
+     "tipo_sqlserver": null,
+     "calculada": "ISNULL(N'SO' + CONVERT(nvarchar(23), [SalesOrderID]), N'*** ERROR ***')"
+    },
+    {
+     "nome": "PurchaseOrderNumber",
+     "tipo_sqlserver": "OrderNumber"
+    },
+    {
+     "nome": "AccountNumber",
+     "tipo_sqlserver": "AccountNumber"
+    },
+    {
+     "nome": "CustomerID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "SalesPersonID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "TerritoryID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "BillToAddressID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "ShipToAddressID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "ShipMethodID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "CreditCardID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "CreditCardApprovalCode",
+     "tipo_sqlserver": "varchar(15)"
+    },
+    {
+     "nome": "CurrencyRateID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "SubTotal",
+     "tipo_sqlserver": "money"
+    },
+    {
+     "nome": "TaxAmt",
+     "tipo_sqlserver": "money"
+    },
+    {
+     "nome": "Freight",
+     "tipo_sqlserver": "money"
+    },
+    {
+     "nome": "TotalDue",
+     "tipo_sqlserver": null,
+     "calculada": "ISNULL([SubTotal] + [TaxAmt] + [Freight], 0)"
+    },
+    {
+     "nome": "Comment",
+     "tipo_sqlserver": "nvarchar(128)"
+    },
+    {
+     "nome": "rowguid",
+     "tipo_sqlserver": "uniqueidentifier"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_sales_sales_order_header_sales_reason": {
+   "schema_origem": "Sales",
+   "tabela_origem": "SalesOrderHeaderSalesReason",
+   "arquivo": "SalesOrderHeaderSalesReason.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "\\t",
+   "separador_linha": "0x0a",
+   "colunas": [
+    {
+     "nome": "SalesOrderID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "SalesReasonID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_sales_sales_person": {
+   "schema_origem": "Sales",
+   "tabela_origem": "SalesPerson",
+   "arquivo": "SalesPerson.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "\\t",
+   "separador_linha": "0x0a",
+   "colunas": [
+    {
+     "nome": "BusinessEntityID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "TerritoryID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "SalesQuota",
+     "tipo_sqlserver": "money"
+    },
+    {
+     "nome": "Bonus",
+     "tipo_sqlserver": "money"
+    },
+    {
+     "nome": "CommissionPct",
+     "tipo_sqlserver": "smallmoney"
+    },
+    {
+     "nome": "SalesYTD",
+     "tipo_sqlserver": "money"
+    },
+    {
+     "nome": "SalesLastYear",
+     "tipo_sqlserver": "money"
+    },
+    {
+     "nome": "rowguid",
+     "tipo_sqlserver": "uniqueidentifier"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_sales_sales_reason": {
+   "schema_origem": "Sales",
+   "tabela_origem": "SalesReason",
+   "arquivo": "SalesReason.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "\\t",
+   "separador_linha": "0x0a",
+   "colunas": [
+    {
+     "nome": "SalesReasonID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "Name",
+     "tipo_sqlserver": "Name"
+    },
+    {
+     "nome": "ReasonType",
+     "tipo_sqlserver": "Name"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_sales_sales_territory": {
+   "schema_origem": "Sales",
+   "tabela_origem": "SalesTerritory",
+   "arquivo": "SalesTerritory.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "\\t",
+   "separador_linha": "0x0a",
+   "colunas": [
+    {
+     "nome": "TerritoryID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "Name",
+     "tipo_sqlserver": "Name"
+    },
+    {
+     "nome": "CountryRegionCode",
+     "tipo_sqlserver": "nvarchar(3)"
+    },
+    {
+     "nome": "Group",
+     "tipo_sqlserver": "nvarchar(50)"
+    },
+    {
+     "nome": "SalesYTD",
+     "tipo_sqlserver": "money"
+    },
+    {
+     "nome": "SalesLastYear",
+     "tipo_sqlserver": "money"
+    },
+    {
+     "nome": "CostYTD",
+     "tipo_sqlserver": "money"
+    },
+    {
+     "nome": "CostLastYear",
+     "tipo_sqlserver": "money"
+    },
+    {
+     "nome": "rowguid",
+     "tipo_sqlserver": "uniqueidentifier"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_human_resources_shift": {
+   "schema_origem": "HumanResources",
+   "tabela_origem": "Shift",
+   "arquivo": "Shift.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "\\t",
+   "separador_linha": "0x0a",
+   "colunas": [
+    {
+     "nome": "ShiftID",
+     "tipo_sqlserver": "tinyint"
+    },
+    {
+     "nome": "Name",
+     "tipo_sqlserver": "Name"
+    },
+    {
+     "nome": "StartTime",
+     "tipo_sqlserver": "time"
+    },
+    {
+     "nome": "EndTime",
+     "tipo_sqlserver": "time"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_purchasing_ship_method": {
+   "schema_origem": "Purchasing",
+   "tabela_origem": "ShipMethod",
+   "arquivo": "ShipMethod.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "\\t",
+   "separador_linha": "0x0a",
+   "colunas": [
+    {
+     "nome": "ShipMethodID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "Name",
+     "tipo_sqlserver": "Name"
+    },
+    {
+     "nome": "ShipBase",
+     "tipo_sqlserver": "money"
+    },
+    {
+     "nome": "ShipRate",
+     "tipo_sqlserver": "money"
+    },
+    {
+     "nome": "rowguid",
+     "tipo_sqlserver": "uniqueidentifier"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_sales_special_offer": {
+   "schema_origem": "Sales",
+   "tabela_origem": "SpecialOffer",
+   "arquivo": "SpecialOffer.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "\\t",
+   "separador_linha": "0x0a",
+   "colunas": [
+    {
+     "nome": "SpecialOfferID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "Description",
+     "tipo_sqlserver": "nvarchar(255)"
+    },
+    {
+     "nome": "DiscountPct",
+     "tipo_sqlserver": "smallmoney"
+    },
+    {
+     "nome": "Type",
+     "tipo_sqlserver": "nvarchar(50)"
+    },
+    {
+     "nome": "Category",
+     "tipo_sqlserver": "nvarchar(50)"
+    },
+    {
+     "nome": "StartDate",
+     "tipo_sqlserver": "datetime"
+    },
+    {
+     "nome": "EndDate",
+     "tipo_sqlserver": "datetime"
+    },
+    {
+     "nome": "MinQty",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "MaxQty",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "rowguid",
+     "tipo_sqlserver": "uniqueidentifier"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_sales_special_offer_product": {
+   "schema_origem": "Sales",
+   "tabela_origem": "SpecialOfferProduct",
+   "arquivo": "SpecialOfferProduct.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "\\t",
+   "separador_linha": "0x0a",
+   "colunas": [
+    {
+     "nome": "SpecialOfferID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "ProductID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "rowguid",
+     "tipo_sqlserver": "uniqueidentifier"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_person_state_province": {
+   "schema_origem": "Person",
+   "tabela_origem": "StateProvince",
+   "arquivo": "StateProvince.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "\\t",
+   "separador_linha": "\\n",
+   "colunas": [
+    {
+     "nome": "StateProvinceID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "StateProvinceCode",
+     "tipo_sqlserver": "nchar(3)"
+    },
+    {
+     "nome": "CountryRegionCode",
+     "tipo_sqlserver": "nvarchar(3)"
+    },
+    {
+     "nome": "IsOnlyStateProvinceFlag",
+     "tipo_sqlserver": "Flag"
+    },
+    {
+     "nome": "Name",
+     "tipo_sqlserver": "Name"
+    },
+    {
+     "nome": "TerritoryID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "rowguid",
+     "tipo_sqlserver": "uniqueidentifier"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_sales_store": {
+   "schema_origem": "Sales",
+   "tabela_origem": "Store",
+   "arquivo": "Store.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "+|",
+   "separador_linha": "&|\\n",
+   "colunas": [
+    {
+     "nome": "BusinessEntityID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "Name",
+     "tipo_sqlserver": "Name"
+    },
+    {
+     "nome": "SalesPersonID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "Demographics",
+     "tipo_sqlserver": "XML(Sales.StoreSurveySchemaCollection)"
+    },
+    {
+     "nome": "rowguid",
+     "tipo_sqlserver": "uniqueidentifier"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  },
+  "raw_db_purchasing_vendor": {
+   "schema_origem": "Purchasing",
+   "tabela_origem": "Vendor",
+   "arquivo": "Vendor.csv",
+   "codepage": "65001",
+   "datafiletype": "char",
+   "separador_campo": "\\t",
+   "separador_linha": "0x0a",
+   "colunas": [
+    {
+     "nome": "BusinessEntityID",
+     "tipo_sqlserver": "int"
+    },
+    {
+     "nome": "AccountNumber",
+     "tipo_sqlserver": "AccountNumber"
+    },
+    {
+     "nome": "Name",
+     "tipo_sqlserver": "Name"
+    },
+    {
+     "nome": "CreditRating",
+     "tipo_sqlserver": "tinyint"
+    },
+    {
+     "nome": "PreferredVendorStatus",
+     "tipo_sqlserver": "Flag"
+    },
+    {
+     "nome": "ActiveFlag",
+     "tipo_sqlserver": "Flag"
+    },
+    {
+     "nome": "PurchasingWebServiceURL",
+     "tipo_sqlserver": "nvarchar(1024)"
+    },
+    {
+     "nome": "ModifiedDate",
+     "tipo_sqlserver": "datetime"
+    }
+   ]
+  }
+ }
+}
