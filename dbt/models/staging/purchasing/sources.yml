@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: raw
+    database: "{{ var('catalogo_fonte', 'tcc') }}"
+    schema: raw
+    tables:
+      - name: raw_db_purchasing_product_vendor
+      - name: raw_db_purchasing_purchase_order_detail
+      - name: raw_db_purchasing_purchase_order_header
+      - name: raw_db_purchasing_ship_method
+      - name: raw_db_purchasing_vendor

@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_email_address
+    description: "Where to send a person email. Grain: one row per e-mail address of a person (business_entity_id + email_address_id)."
+    columns:
+      - name: business_entity_id
+        data_type: string
+        description: "Primary key. Person associated with this email address.  Foreign key to stg_person.business_entity_id."
+        tests:
+          - not_null
+          - unique   
+
+      - name: email_address_id
+        data_type: string
+        description: "Primary key. ID of this email address."
+
+      - name: email_address
+        data_type: string
+        description: "E-mail address for the person."
+
+      - name: rowguid
+        data_type: string
+        description: "ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication sample."
+
+      - name: modified_date
+        data_type: timestamp
+        description: "Date and time the record was last updated."
+
+      - name: _ingest_timestamp
+        data_type: timestamp
+        description: "Date and time the data was extracted"

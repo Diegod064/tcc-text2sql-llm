@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: stg_sales_territory
+    description: "Sales territories, with their country or region, territory group and sales and cost figures. Grain: one row per sales territory (territory_id)."
+    columns:
+      - name: territory_id
+        data_type: string
+        description: "Primary key."
+        tests:
+          - unique
+          - not_null
+
+      - name: territory_name
+        data_type: string
+        description: "Sales territory description"
+
+      - name: country_region_code
+        data_type: string
+        description: "ISO standard country or region code. Foreign key to stg_country_region.country_region_code. "
+
+      - name: territory_group
+        data_type: string
+        description: "Geographic area to which the sales territory belong."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["North America", "Europe", "Pacific"]
+
+      - name: territory_sales_ydt
+        data_type: double
+        description: "Sales in the territory year to date."
+
+      - name: territory_sales_last_year
+        data_type: double
+        description: "Sales in the territory the previous year."
+
+      - name: territory_cost_ytd
+        data_type: double
+        description: "Business costs in the territory year to date."
+
+      - name: territory_cost_last_year
+        data_type: double
+        description: "Business costs in the territory the previous year."
+
+      - name: rowguid
+        data_type: string
+        description: "ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication sample."
+
+      - name: modified_date
+        data_type: timestamp
+        description: "Date and time the record was last updated."
+
+      - name: _ingest_timestamp
+        data_type: timestamp
+        description: "Date and time the data was extracted"
+        

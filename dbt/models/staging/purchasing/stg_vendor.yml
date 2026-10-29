@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_vendor
+    description: "Staging table containing vendor details. Grain: one row per vendor (business_entity_id)."
+    columns:
+      - name: business_entity_id
+        data_type: string
+        description: "Unique identifier for the vendor. Foreign key to stg_business_entity.business_entity_id."
+
+      - name: account_number
+        data_type: string
+        description: "Vendor's account number used for transactions."
+
+      - name: name
+        data_type: string
+        description: "Name of the vendor."
+
+      - name: credit_rating
+        data_type: bigint
+        description: "Credit rating score of the vendor."
+
+      - name: preferred_vendor_status
+        data_type: boolean
+        description: "Indicates if the vendor is preferred (true) or not (false)."
+
+      - name: active_flag
+        data_type: boolean
+        description: "Indicates if the vendor is currently active (true) or inactive (false)."
+
+      - name: purchasing_web_service_u_r_l
+        data_type: string
+        description: "URL of the vendor's purchasing web service."
+
+      - name: modified_date
+        data_type: timestamp
+        description: "Date and time the record was last updated."
+
+      - name: _ingest_timestamp
+        data_type: timestamp
+        description: "Date and time the data was extracted."

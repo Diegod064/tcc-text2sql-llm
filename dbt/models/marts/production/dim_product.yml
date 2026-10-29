@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: dim_product
+    description: "Dimensional table containing product information, including category and subcategory details. Grain: one row per product (product_id)."
+    columns:
+      - name: product_id
+        data_type: string
+        description: "Unique identifier for each product."
+        tests:
+          - unique
+          - not_null
+
+      - name: product_name
+        data_type: string
+        description: "Name of the product."
+
+      - name: product_color
+        data_type: string
+        description: "Color of the product."
+
+      - name: product_size
+        data_type: string
+        description: "Size of the product."
+
+      - name: product_weight
+        data_type: double
+        description: "Weight of the product."
+
+      - name: subcategory_name
+        data_type: string
+        description: "Name of the product subcategory."
+
+      - name: product_category_name
+        data_type: string
+        description: "Name of the product category."

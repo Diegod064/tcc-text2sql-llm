@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_credit_card
+    description: "Staging model containing credit card information used by customers. Grain: one row per credit card (credit_card_id)."
+    columns:
+      - name: credit_card_id
+        data_type: string
+        description: "Unique identifier for the credit card."
+
+      - name: card_type
+        data_type: string
+        description: "Credit card name."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["SuperiorCard", "Distinguish", "ColonialVoice", "Vista"]
+
+      - name: card_number
+        data_type: string
+        description: "Credit card number (partially masked or hashed in production environments)."
+
+      - name: exp_month
+        data_type: bigint
+        description: "Expiration month of the credit card."
+
+      - name: exp_year
+        data_type: bigint
+        description: "Expiration year of the credit card."
+
+      - name: modified_date
+        data_type: timestamp
+        description: "Date when the credit card information was last updated in the source system."
+
+      - name: _ingest_timestamp
+        data_type: timestamp
+        description: "Date and time the data was extracted."

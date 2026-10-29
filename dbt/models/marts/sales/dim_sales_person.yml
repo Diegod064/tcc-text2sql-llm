@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: dim_sales_person
+    description: "Dimensional table containing information about sales personnel. Grain: one row per sales person (business_entity_id)."
+    columns:
+      - name: business_entity_id
+        data_type: string
+        description: "Unique identifier for each sales person. Referenced by fct_sales_order_lines.sales_person_id."
+        tests:
+          - unique
+          - not_null
+
+      - name: job_title
+        data_type: string
+        description: "Job title of the sales person."
+
+      - name: gender
+        data_type: string
+        description: "Gender of the sales person: M = Male, F = Female."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["M", "F"]
+
+      - name: sales_quota
+        data_type: double
+        description: "Sales quota assigned to the sales person."
+
+      - name: commission_pct
+        data_type: double
+        description: "Commission percentage for the sales person."
+
+      - name: first_name
+        data_type: string
+        description: "First name of the sales person."
+
+      - name: middle_name
+        data_type: string
+        description: "Middle name or initial of the sales person."
+
+      - name: last_name
+        data_type: string
+        description: "Last name of the sales person."
+
+      - name: suffix
+        data_type: string
+        description: "Name suffix (e.g., Jr.)."
+
+      - name: full_name
+        data_type: string
+        description: "Full name of the sales person (first, middle and last name)."
+
+      - name: email_promotion
+        data_type: bigint
+        description: "Email promotion preference: 0 = does not wish to receive e-mail promotions; 1 = wishes to receive e-mail promotions from the company; 2 = wishes to receive e-mail promotions from the company and selected partners."
+
+      - name: email_address
+        data_type: string
+        description: "E-mail address of the sales person."

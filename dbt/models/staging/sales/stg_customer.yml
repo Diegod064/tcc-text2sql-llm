@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_customer
+    description: "Staging model containing customer information, including associations to person, store, and territory. Grain: one row per customer (customer_id)."
+    columns:
+      - name: customer_id
+        data_type: string
+        description: "Unique identifier for the customer."
+
+      - name: person_id
+        data_type: string
+        description: "Identifier linking the customer to a person, if applicable."
+
+      - name: store_id
+        data_type: string
+        description: "Identifier linking the customer to a store, if applicable."
+
+      - name: territory_id
+        data_type: string
+        description: "Identifier for the sales territory assigned to the customer."
+
+      - name: account_number
+        data_type: string
+        description: "Unique account number assigned to the customer."
+
+      - name: rowguid
+        data_type: string
+        description: "Globally unique identifier (GUID) for the customer record."
+
+      - name: modified_date
+        data_type: timestamp
+        description: "Date when the customer record was last updated in the source system."
+
+      - name: _ingest_timestamp
+        data_type: timestamp
+        description: "Date and time the data was extracted."

@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_job_candidate
+    description: "Staging table containing job candidate details. Grain: one row per job candidate (job_candidate_id)."
+    columns:
+      - name: job_candidate_id
+        data_type: string
+        description: "Primary key."
+        tests:
+          - not_null
+          - unique      
+
+      - name: business_entity_id
+        data_type: string
+        description: "Employee identification number if applicant was hired. Foreign key to stg_employee.business_entity_id."
+
+      - name: resume
+        data_type: string
+        description: "Résumé in XML format."
+
+      - name: modified_date
+        data_type: timestamp
+        description: "Date and time the record was last updated."
+
+      - name: _ingest_timestamp
+        data_type: timestamp
+        description: "Date and time the data was extracted"

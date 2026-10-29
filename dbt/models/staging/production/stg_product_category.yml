@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_product_category
+    description: "Staging table containing product category details. Grain: one row per product category (product_category_id)."
+    columns:
+      - name: product_category_id
+        data_type: string
+        description: "Primary key."
+        tests:
+          - unique
+          - not_null
+
+      - name: product_category_name
+        data_type: string
+        description: "Category description."
+
+      - name: rowguid
+        data_type: string
+        description: "Category description."
+
+      - name: modified_date
+        data_type: timestamp
+        description: "Date and time the record was last updated."
+
+      - name: extracted_at
+        data_type: timestamp
+        description: "Date and time the data was extracted"
+
+      - name: _ingest_timestamp
+        data_type: timestamp
+        description: "Timestamp when the record was loaded into the raw layer."

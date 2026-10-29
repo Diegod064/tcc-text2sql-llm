@@ -1,0 +1,123 @@
+version: 2
+
+models:
+  - name: stg_sales_order_header
+    description: "Staging table containing sales order header information. Grain: one row per sales order (sales_order_id)."
+    columns:
+      - name: sales_order_id
+        data_type: string
+        description: "Primary key."
+
+      - name: revision_number
+        data_type: bigint
+        description: "Incremental number to track changes to the sales order over time."
+
+      - name: order_date
+        data_type: date
+        description: "Dates the sales order was created."
+
+      - name: due_date
+        data_type: date
+        description: "Date the order is due to the customer."
+
+      - name: ship_date
+        data_type: date
+        description: "Date the order was shipped to the customer."
+
+      - name: status
+        data_type: bigint
+        description: "Order current status. 1 = In process; 2 = Approved; 3 = Backordered; 4 = Rejected; 5 = Shipped; 6 = Cancelled"
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5, 6]
+                quote: false
+
+      - name: online_order_flag
+        data_type: boolean
+        description: "true = order placed online by the customer; false = order placed by a sales person."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [true, false]
+                quote: false
+
+      - name: sales_order_number
+        data_type: string
+        description: "Unique sales order identification number."
+
+      - name: purchase_order_number
+        data_type: string
+        description: "Customer purchase order number reference. "
+
+      - name: account_number
+        data_type: string
+        description: "Financial accounting number reference."
+
+      - name: customer_id
+        data_type: string
+        description: "Customer identification number. Foreign key to stg_customer.customer_id."
+
+      - name: sales_person_id
+        data_type: string
+        description: "Sales person who created the sales order. Foreign key to stg_sales_person.business_entity_id."
+
+      - name: territory_id
+        data_type: string
+        description: "Territory in which the sale was made. Foreign key to stg_sales_territory.territory_id."
+
+      - name: bill_to_address_id
+        data_type: string
+        description: "Customer billing address. Foreign key to stg_address.address_id."
+
+      - name: ship_to_address_id
+        data_type: string
+        description: "Customer shipping address. Foreign key to stg_address.address_id."
+
+      - name: ship_method_id
+        data_type: string
+        description: "Shipping method. Foreign key to stg_ship_method.ship_method_id."
+
+      - name: credit_card_id
+        data_type: string
+        description: "Credit card identification number. Foreign key to stg_credit_card.credit_card_id."
+
+      - name: credit_card_approval_code
+        data_type: string
+        description: "Approval code provided by the credit card company."
+
+      - name: currency_rate_id
+        data_type: string
+        description: "Currency exchange rate used. Foreign key to stg_currency_rate.currency_rate_id."
+
+      - name: sub_total
+        data_type: double
+        description: "Sales subtotal. Computed as SUM(stg_sales_order_detail.line_total) for the same sales_order_id."
+
+      - name: tax_amt
+        data_type: double
+        description: "Tax amount."
+
+      - name: freight
+        data_type: double
+        description: "Shipping cost."
+
+      - name: total_due
+        data_type: double
+        description: "Total due from customer. Computed as sub_total + tax_amt + freight."
+
+      - name: comment
+        data_type: string
+        description: "Sales representative comments."
+
+      - name: rowguid
+        data_type: string
+        description: "ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication sample."
+
+      - name: modified_date
+        data_type: timestamp
+        description: "Date and time the record was last updated."
+
+      - name: _ingest_timestamp
+        data_type: timestamp
+        description: "Date and time the data was extracted"

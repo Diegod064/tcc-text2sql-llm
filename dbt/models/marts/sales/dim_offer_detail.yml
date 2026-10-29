@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: dim_offer_detail
+    description: "Dimensional table containing detailed information about special offers. Grain: one row per special offer (special_offer_id)."
+    columns:
+      - name: special_offer_id
+        data_type: string
+        description: "Unique identifier for each special offer."
+        tests:
+          - not_null
+          - unique
+
+      - name: special_offer_description
+        data_type: string
+        description: "Textual description of the special offer."
+
+      - name: special_offer_type
+        data_type: string
+        description: "Discount type category."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Volume Discount", "Seasonal Discount", "Excess Inventory", "New Product", "Discontinued Product", "No Discount"]
+
+      - name: special_offer_category
+        data_type: string
+        description: "Group the discount applies to."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Reseller", "Customer", "No Discount"]
+
+      - name: special_offer_min_qty
+        data_type: bigint
+        description: "Minimum quantity required to apply the special offer."
+
+      - name: special_offer_max_qty
+        data_type: bigint
+        description: "Maximum quantity allowed under the special offer."

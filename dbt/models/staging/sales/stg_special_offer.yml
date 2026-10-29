@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: stg_special_offer
+    description: "Staging table containing special offer details. Grain: one row per special offer (special_offer_id)."
+    columns:
+      - name: special_offer_id
+        data_type: string
+        description: "Unique identifier for the special offer."
+        tests:
+          - not_null
+          - unique
+
+      - name: special_offer_description
+        data_type: string
+        description: "Description of the special offer."
+
+      - name: special_offer_discount_pct
+        data_type: double
+        description: "Discount percentage applied by the special offer."
+
+      - name: special_offer_type
+        data_type: string
+        description: "Discount type category."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Volume Discount", "Seasonal Discount", "Excess Inventory", "New Product", "Discontinued Product", "No Discount"]
+
+      - name: special_offer_category
+        data_type: string
+        description: "Group the discount applies to."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Reseller", "Customer", "No Discount"]
+
+      - name: special_offer_start_date
+        data_type: string
+        description: "Start date of the special offer (format: YYYY-MM-DD)."
+
+      - name: special_offer_end_date
+        data_type: string
+        description: "End date of the special offer (format: YYYY-MM-DD)."
+
+      - name: special_offer_min_qty
+        data_type: bigint
+        description: "Minimum quantity required to qualify for the special offer."
+
+      - name: special_offer_max_qty
+        data_type: bigint
+        description: "Maximum quantity allowed to qualify for the special offer."
+
+      - name: rowguid
+        data_type: string
+        description: "Unique row identifier used for replication."
+
+      - name: modified_date
+        data_type: timestamp
+        description: "Timestamp of the last modification to the special offer record."
+
+      - name: _ingest_timestamp
+        data_type: timestamp
+        description: "Date and time when the data was extracted."

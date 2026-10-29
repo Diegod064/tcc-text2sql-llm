@@ -1,0 +1,134 @@
+version: 2
+
+models:
+  - name: stg_product
+    description: "Staging table containing detailed information about products. Grain: one row per product (product_id)."
+    columns:
+      - name: product_id
+        data_type: string
+        description: "Primary key."
+        tests:
+          - not_null
+          - unique
+
+      - name: product_name
+        data_type: string
+        description: "Name of the product."
+
+      - name: product_number
+        data_type: string
+        description: "Unique product identification number."
+
+      - name: make_flag
+        data_type: boolean
+        description: "false = product is purchased; true = product is manufactured in-house."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [true, false]
+                quote: false
+
+      - name: finished_goods_flag
+        data_type: boolean
+        description: "false = product is not a salable item; true = product is salable."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [true, false]
+                quote: false
+
+      - name: color
+        data_type: string
+        description: "Product color."
+
+      - name: safety_stock_level
+        data_type: bigint
+        description: "Minimum inventory quantity. "
+
+      - name: reorder_point
+        data_type: bigint
+        description: "Inventory level that triggers a purchase order or work order. "
+
+      - name: standard_cost
+        data_type: double
+        description: "Standard cost of the product."
+
+      - name: list_price
+        data_type: double
+        description: "Selling price."
+
+      - name: product_size
+        data_type: string
+        description: "Product size."
+
+      - name: size_unit_measure_code
+        data_type: string
+        description: "Unit of measure for Size column."
+
+      - name: weight_unit_measure_code
+        data_type: string
+        description: "Unit of measure for Weight column."
+
+      - name: product_weight
+        data_type: double
+        description: "Product weight."
+
+      - name: days_to_manufacture
+        data_type: bigint
+        description: "Number of days required to manufacture the product."
+
+      - name: product_line
+        data_type: string
+        description: "Product line, a two-character code with a trailing space: 'R ' = Road, 'M ' = Mountain, 'T ' = Touring, 'S ' = Standard. Null when the product has no line."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["R ", "M ", "T ", "S "]
+
+      - name: product_class
+        data_type: string
+        description: "Product class, a two-character code with a trailing space: 'H ' = High, 'M ' = Medium, 'L ' = Low. Null when not classified."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["H ", "M ", "L "]
+
+      - name: product_style
+        data_type: string
+        description: "Product style, a two-character code with a trailing space: 'W ' = Womens, 'M ' = Mens, 'U ' = Universal. Null when not applicable."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["W ", "M ", "U "]
+
+      - name: product_subcategory_id
+        data_type: string
+        description: "Product is a member of this product subcategory. Foreign key to stg_product_subcategory.product_subcategory_id."
+
+      - name: product_model_id
+        data_type: string
+        description: "Product is a member of this product model. The product model table is not part of this schema."
+
+      - name: sell_start_date
+        data_type: timestamp
+        description: "Date the product was available for sale."
+
+      - name: sell_end_date
+        data_type: timestamp
+        description: "Date the product was available for sale."
+
+      - name: discontinued_date
+        data_type: timestamp
+        description: "Date the product was no longer available for sale."
+
+      - name: rowguid
+        data_type: string
+        description: "Date the product was discontinued."
+
+      - name: modified_date
+        data_type: timestamp
+        description: "Date and time the record was last updated."
+
+      - name: _ingest_timestamp
+        data_type: timestamp
+        description: "Date and time the data was extracted"

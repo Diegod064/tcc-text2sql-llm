@@ -1,0 +1,118 @@
+version: 2
+
+models:
+  - name: int_sales_orders
+    description: "Intermediate model consolidating sales order header and detail data, enriched with customer, product, and offer metadata for further transformation into the fact table."
+
+    columns:
+      - name: sales_order_id
+        data_type: string
+        description: "Unique identifier for the sales order."
+
+      - name: sales_order_detail_id
+        data_type: string
+        description: "Unique identifier for the sales order line item."
+
+      - name: product_id
+        data_type: string
+        description: "Identifier for the product in the sales order."
+
+      - name: customer_id
+        data_type: string
+        description: "Identifier for the customer who placed the order."
+
+      - name: store_id
+        data_type: string
+        description: "Identifier for the store"
+
+      - name: sales_person_id
+        data_type: string
+        description: "Identifier of the salesperson associated with the order."
+
+      - name: territory_id
+        data_type: string
+        description: "Identifier for the sales territory linked to the order."
+
+      - name: ship_to_address_id
+        data_type: string
+        description: "Identifier of the shipping address of the order."
+
+      - name: order_date
+        data_type: date
+        description: "Date when the order was placed by the customer."
+
+      - name: due_date
+        data_type: date
+        description: "Date by which the order is expected to be fulfilled."
+
+      - name: ship_date
+        data_type: date
+        description: "Date when the order was shipped to the customer."
+
+      - name: special_offer_id
+        data_type: string
+        description: "Identifier for any promotional offer applied to the order."
+
+      - name: order_qty
+        data_type: bigint
+        description: "Number of units of the product ordered."
+
+      - name: unit_price
+        data_type: double
+        description: "Price per unit of the product."
+
+      - name: unit_price_discount
+        data_type: double
+        description: "Discount applied per unit of the product."
+
+      - name: carrier_tracking_number
+        data_type: string
+        description: "Tracking number used by the shipping carrier."
+
+      - name: status
+        data_type: bigint
+        description: "Order status code indicating the state of the order."
+
+      - name: online_order_flag
+        data_type: boolean
+        description: "Flag indicating whether the order was placed online."
+
+      - name: account_number
+        data_type: string
+        description: "Account number associated with the customer or sales transaction."
+
+      - name: freight
+        data_type: double
+        description: "Freight or shipping cost of the order (order-level value, repeated on every line item row)."
+
+      - name: tax_amt
+        data_type: double
+        description: "Tax amount of the order (order-level value, repeated on every line item row)."
+
+      - name: currency_rate_id
+        data_type: string
+        description: "Identifier for the currency exchange rate applied to the order."
+
+      - name: credit_card_id
+        data_type: string
+        description: "Identifier of the credit card used in the transaction."
+
+      - name: credit_card_approval_code
+        data_type: string
+        description: "Approval code from the credit card authorization process."
+
+      - name: sales_order_header_modified_date
+        data_type: timestamp
+        description: "Last modified timestamp of the sales order header record."
+
+      - name: sales_order_header_ingest_timestamp
+        data_type: timestamp
+        description: "Ingestion timestamp for the sales order header data."
+
+      - name: sales_order_detail_modified_date
+        data_type: timestamp
+        description: "Last modified timestamp of the sales order detail record."
+
+      - name: sales_order_detail_ingest_timestamp
+        data_type: timestamp
+        description: "Ingestion timestamp for the sales order detail data."

@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_address_type
+    description: "Types of addresses stored in the address table. Grain: one row per address type (address_type_id)."
+    columns:
+      - name: address_type_id
+        data_type: string
+        description: "Primary key."
+        tests:
+          - not_null
+          - unique   
+          
+      - name: name
+        data_type: string
+        description: "Address type description. For example, Billing, Home, or Shipping."
+
+      - name: rowguid
+        data_type: string
+        description: "ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication sample."
+
+      - name: modified_date
+        data_type: timestamp
+        description: "Date and time the record was last updated."
+
+      - name: _ingest_timestamp
+        data_type: timestamp
+        description: "Date and time the data was extracted"

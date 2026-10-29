@@ -1,0 +1,89 @@
+version: 2
+
+models:
+  - name: stg_employee
+    description: "Staging table containing employee information. Grain: one row per employee (business_entity_id)."
+    columns:
+      - name: business_entity_id
+        data_type: string
+        description: "Primary key. Foreign key to stg_person.business_entity_id."
+        tests:
+          - not_null
+          - unique        
+
+      - name: national_id_number
+        data_type: string
+        description: "Unique national identification number such as a social security number."
+
+      - name: login_id
+        data_type: string
+        description: "Network login."
+
+      - name: organization_node
+        data_type: string
+        description: "Where the employee is located in corporate hierarchy."
+
+      - name: organization_level
+        data_type: bigint
+        description: "The depth of the employee in the corporate hierarchy."
+
+      - name: job_title
+        data_type: string
+        description: "Work title such as Buyer or Sales Representative."
+
+      - name: birth_date
+        data_type: date
+        description: "Date of birth."
+
+      - name: marital_status
+        data_type: string
+        description: "Marital status of the employee: M = Married, S = Single"
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["M", "S"]
+
+      - name: gender
+        data_type: string
+        description: "Gender of the emploee: M = Male, F = Female"
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["M", "F"]
+
+      - name: hire_date
+        data_type: date
+        description: "Employee hired on this date."
+
+      - name: salaried_flag
+        data_type: boolean
+        description: "Job classification. false = hourly, not exempt from collective bargaining; true = salaried, exempt from collective bargaining."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [true, false]
+                quote: false
+
+      - name: vacation_hours
+        data_type: bigint
+        description: "Number of available vacation hours."
+
+      - name: sick_leave_hours
+        data_type: bigint
+        description: "Number of available sick leave hours."
+
+      - name: current_flag
+        data_type: boolean
+        description: "false = Inactive, true = Active"
+
+      - name: rowguid
+        data_type: string
+        description: "ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication sample."
+
+      - name: modified_date
+        data_type: timestamp
+        description: "Date and time the record was last updated."
+
+      - name: _ingest_timestamp
+        data_type: timestamp
+        description: "Date and time the data was extracted"

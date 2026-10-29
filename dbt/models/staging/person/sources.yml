@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: raw
+    database: "{{ var('catalogo_fonte', 'tcc') }}"
+    schema: raw
+    tables:
+      - name: raw_db_person_address
+      - name: raw_db_person_address_type
+      - name: raw_db_person_business_entity
+      - name: raw_db_person_business_entity_address
+      - name: raw_db_person_business_entity_contact
+      - name: raw_db_person_contact_type
+      - name: raw_db_person_country_region
+      - name: raw_db_person_email_address
+      - name: raw_db_person_person
+      - name: raw_db_person_person_phone
+      - name: raw_db_person_phone_number_type
+      - name: raw_db_person_state_province

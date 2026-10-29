@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: raw
+    database: "{{ var('catalogo_fonte', 'tcc') }}"
+    schema: raw
+    tables:
+      - name: raw_db_sales_country_region_currency
+      - name: raw_db_sales_credit_card
+      - name: raw_db_sales_currency
+      - name: raw_db_sales_currency_rate
+      - name: raw_db_sales_customer
+      - name: raw_db_sales_person_credit_card
+      - name: raw_db_sales_sales_order_detail
+      - name: raw_db_sales_sales_order_header
+      - name: raw_db_sales_sales_order_header_sales_reason
+      - name: raw_db_sales_sales_person
+      - name: raw_db_sales_sales_territory
+      - name: raw_db_sales_special_offer
+      - name: raw_db_sales_special_offer_product
+      - name: raw_db_sales_sales_reason
+      - name: raw_db_sales_store

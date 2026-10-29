@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: stg_person
+    description: "Human beings involved with the company: employees, customer contacts, and vendor contacts. Grain: one row per person (business_entity_id)."
+    columns:
+      - name: business_entity_id
+        data_type: string
+        description: "Primary key."
+        tests:
+          - not_null
+          - unique   
+
+      - name: person_type
+        data_type: string
+        description: "Primary type of person: SC = Store Contact, IN = Individual (retail) customer, SP = Sales person, EM = Employee (non-sales), VC = Vendor contact, GC = General contact"
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["SC", "IN", "SP", "EM", "VC", "GC"]
+
+      - name: name_style
+        data_type: boolean
+        description: "false = first_name and last_name are stored in western style (first name, last name) order; true = eastern style (last name, first name) order."
+
+      - name: title
+        data_type: string
+        description: "A courtesy title. For example, Mr. or Ms."
+
+      - name: first_name
+        data_type: string
+        description: "First name of the person."
+
+      - name: middle_name
+        data_type: string
+        description: "Middle name or middle initial of the person."
+
+      - name: last_name
+        data_type: string
+        description: "Last name of the person."
+
+      - name: suffix
+        data_type: string
+        description: "Surname suffix. For example, Sr. or Jr."
+
+      - name: email_promotion
+        data_type: bigint
+        description: "0 = Contact does not wish to receive e-mail promotions, 1 = Contact does wish to receive e-mail promotions from the company, 2 = Contact does wish to receive e-mail promotions from the company and selected partners. "
+
+      - name: additional_contact_info
+        data_type: string
+        description: "Additional contact information about the person stored in xml format. "
+
+      - name: demographics
+        data_type: string
+        description: "Personal information such as hobbies, and income collected from online shoppers. Used for sales analysis."
+
+      - name: rowguid
+        data_type: string
+        description: "ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication sample."
+
+      - name: modified_date
+        data_type: timestamp
+        description: "Date and time the record was last updated."
+
+      - name: _ingest_timestamp
+        data_type: timestamp
+        description: "Date and time the data was extracted"

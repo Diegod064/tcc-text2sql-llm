@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: dim_territory
+    description: "Dimensional model containing territory-related information for sales analysis. Grain: one row per sales territory (territory_id)."
+    columns:
+      - name: territory_id
+        data_type: string
+        description: "Unique identifier for the sales territory."
+        tests:
+          - not_null
+          - unique
+      
+      - name: territory_name
+        data_type: string
+        description: "Name of the sales territory."
+
+      - name: country_region_code
+        data_type: string
+        description: "Code representing the country or region of the territory."
+
+      - name: territory_group
+        data_type: string
+        description: "Geographic area to which the sales territory belongs."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["North America", "Europe", "Pacific"]
+

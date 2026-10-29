@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_person_credit_card
+    description: "Staging model mapping people (business entities) to their credit cards. Grain: one row per person and credit card (business_entity_id + credit_card_id)."
+    columns:
+      - name: business_entity_id
+        data_type: string
+        description: "Unique identifier for the person (business entity) who owns the credit card."
+
+      - name: credit_card_id
+        data_type: string
+        description: "Unique identifier for the credit card assigned to the person."
+
+      - name: modified_date
+        data_type: timestamp
+        description: "Date when the person-credit card relationship was last updated in the source system."
+
+      - name: _ingest_timestamp
+        data_type: timestamp
+        description: "Date and time the data was extracted."

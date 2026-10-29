@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_department
+    description: "Staging table for department information. Grain: one row per department (department_id)."
+    columns:
+      - name: department_id
+        data_type: string
+        description: "Primary key."
+        tests:
+          - not_null
+          - unique        
+
+      - name: department_name
+        data_type: string
+        description: "Name of the department."
+
+      - name: group_name
+        data_type: string
+        description: "Name of the group to which the department belongs."
+
+      - name: modified_date
+        data_type: timestamp
+        description: "Date and time the record was last updated."
+
+      - name: _ingest_timestamp
+        data_type: timestamp
+        description: "Date and time the data was extracted"

@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: raw
+    database: "{{ var('catalogo_fonte', 'tcc') }}"
+    schema: raw
+    tables:
+      - name: raw_db_production_product
+      - name: raw_db_production_product_category
+      - name: raw_db_production_product_subcategory
+      

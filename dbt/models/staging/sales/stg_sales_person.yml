@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_sales_person
+    description: "Staging model containing detailed information about sales personnel, including quotas, commissions, and performance metrics. Grain: one row per sales person (business_entity_id)."
+    columns:
+      - name: business_entity_id
+        data_type: string
+        description: "Unique identifier for the sales person in the business entity system."
+
+      - name: territory_id
+        data_type: string
+        description: "Identifier of the sales territory assigned to the sales person."
+
+      - name: sales_quota
+        data_type: double
+        description: "Sales target or quota assigned to the sales person."
+
+      - name: bonus
+        data_type: double
+        description: "Bonus amount earned by the sales person."
+
+      - name: commission_pct
+        data_type: double
+        description: "Commission percentage applied to the sales made by the sales person."
+
+      - name: sales_ytd
+        data_type: double
+        description: "Total sales made by the sales person year-to-date."
+
+      - name: sales_last_year
+        data_type: double
+        description: "Total sales made by the sales person in the previous year."
+
+      - name: rowguid
+        data_type: string
+        description: "Unique identifier for the row, used for replication purposes."
+
+      - name: modified_date
+        data_type: timestamp
+        description: "Date when the sales person record was last modified."
+
+      - name: _ingest_timestamp
+        data_type: timestamp
+        description: "Date and time the data was extracted."

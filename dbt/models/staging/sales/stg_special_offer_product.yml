@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_special_offer_product
+    description: "Staging table linking special offers to products. Grain: one row per special offer and product (special_offer_id + product_id)."
+    columns:
+      - name: special_offer_id
+        data_type: string
+        description: "Identifier for the special offer. Foreign key to stg_special_offer.special_offer_id."
+
+      - name: product_id
+        data_type: string
+        description: "Identifier for the product. Foreign key to stg_product.product_id."
+
+      - name: rowguid
+        data_type: string
+        description: "Unique identifier for the record used for replication."
+
+      - name: modified_date
+        data_type: timestamp
+        description: "Date and time when the record was last updated."
+
+      - name: _ingest_timestamp
+        data_type: timestamp
+        description: "Date and time the data was extracted."

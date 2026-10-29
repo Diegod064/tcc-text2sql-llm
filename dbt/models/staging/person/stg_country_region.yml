@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: stg_country_region
+    description: "Lookup table containing the ISO standard codes for countries and regions. Grain: one row per country or region (country_region_code)."
+    columns:
+      - name: country_region_code
+        data_type: string
+        description: "ISO standard code for countries and regions."
+        tests:
+          - not_null
+          - unique   
+
+      - name: name
+        data_type: string
+        description: "Country or region name."
+
+      - name: modified_date
+        data_type: timestamp
+        description: "Date and time the record was last updated."
+
+      - name: _ingest_timestamp
+        data_type: timestamp
+        description: "Date and time the data was extracted"

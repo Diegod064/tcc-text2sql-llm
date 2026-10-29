@@ -1,0 +1,76 @@
+version: 2
+
+models:
+  - name: dim_customer
+    description: "Dimension table containing customer information: name, contact data, the store (for store customers) and the sales territory where the customer is registered. Grain: one row per customer (customer_id)."
+    columns:
+      - name: customer_id
+        data_type: string
+        description: Unique identifier for each customer.
+        tests:
+          - not_null
+          - unique
+
+      - name: business_entity_id
+        data_type: string
+        description: Identifier of the person linked to the customer (null for customers that are stores without a person). Not a key to another table of this schema.
+
+      - name: store_name
+        data_type: string
+        description: "Name of the store, for customers that are stores (resellers); null for individual customers."
+
+      - name: customer_territory_name
+        data_type: string
+        description: "Sales territory where the customer is registered. For sales by territory, use the order's territory (fct_sales_order_lines.territory_id joined to dim_territory); this column also covers customers without orders."
+
+      - name: customer_territory_group
+        data_type: string
+        description: "Geographic group of the customer's registered sales territory."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["North America", "Europe", "Pacific"]
+
+      - name: customer_country_region_code
+        data_type: string
+        description: "ISO code of the country or region of the customer's registered sales territory."
+
+      - name: account_number
+        data_type: string
+        description: Customer account number.
+
+      - name: first_name
+        data_type: string
+        description: Customer's first name.
+
+      - name: middle_name
+        data_type: string
+        description: Customer's middle name.
+
+      - name: last_name
+        data_type: string
+        description: Customer's last name.
+
+      - name: suffix
+        data_type: string
+        description: Suffix of the customer’s name (e.g., Jr., Sr., III).
+
+      - name: full_name
+        data_type: string
+        description: Concatenation of first, middle, and last names.
+
+      - name: email_promotion
+        data_type: bigint
+        description: Indicates if the customer receives email promotions.
+
+      - name: email_address
+        data_type: string
+        description: Customer's email address.
+
+      - name: person_type_description
+        data_type: string
+        description: "Type of the person linked to the customer. Null for customers that are stores without a person."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Individual (retail) customer", "Store Contact"]

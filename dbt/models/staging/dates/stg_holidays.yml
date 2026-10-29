@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_holidays
+    description: "Staging table contendo datas de feriados e eventos sazonais, categorizados por estação e impacto comercial. Grain: one row per holiday date."
+    columns:
+      - name: holiday_date
+        description: "A data específica do feriado."
+        data_type: DATE # Tipo de dado esperado
+        tests:
+          - not_null # Garante que a data do feriado não é nula
+          - unique # Garante que cada data de feriado é única (para este dataset)
+
+      - name: holiday_name
+        description: "O nome oficial do feriado ou evento (em inglês)."
+        data_type: STRING # Tipo de dado esperado
+        tests:
+          - not_null # Garante que o nome do feriado não é nulo
+
+      - name: season_category
+        description: "A categoria sazonal à qual o feriado pertence (e.g., 'Summer Season', 'Holiday Season')."
+        data_type: STRING # Tipo de dado esperado
+        tests:
+          - not_null
+          - accepted_values: # Garante que os valores estão dentro de um conjunto predefinido
+              values: ['Summer Season', 'Holiday Season', 'Winter Season', 'Fall Season', 'Other']
+
+      - name: is_high_sales_impact
+        description: "Indica se o feriado tem um alto impacto nas vendas (TRUE/FALSE)."
+        data_type: BOOLEAN # Tipo de dado esperado
+        tests:
+          - not_null
+
+      - name: is_federal_holiday
+        description: "Indica se o feriado é um feriado federal nos EUA (TRUE/FALSE)."
+        data_type: BOOLEAN # Tipo de dado esperado
+        tests:
+          - not_null

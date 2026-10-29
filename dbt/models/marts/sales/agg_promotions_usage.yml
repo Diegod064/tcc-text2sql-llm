@@ -1,0 +1,84 @@
+version: 2
+
+models:
+  - name: agg_promotions_usage
+    description: >
+      Aggregate table containing data on promotional sales, representing the usage of special offers in sales orders. 
+      Includes order, product, and sales information where a special offer was applied.
+    columns:
+      - name: agg_promotion_sk
+        data_type: string
+        description: Surrogate key identifier for the sales order.
+        tests:
+          - not_null
+          - unique
+      
+      - name: sales_order_id
+        data_type: string
+        description: Unique identifier for the sales order.
+        tests:
+          - not_null
+
+      - name: sales_order_detail_id
+        data_type: string
+        description: Unique identifier for the sales order detail.
+        tests:
+          - not_null
+
+      - name: order_date
+        data_type: date
+        description: Date the order was placed.
+
+      - name: ship_date
+        data_type: date
+        description: Date the order was shipped.
+
+      - name: due_date
+        data_type: date
+        description: Date the order is due to be delivered.
+
+      - name: customer_id
+        data_type: string
+        description: Identifier for the customer who placed the order.
+
+      - name: sales_person_id
+        data_type: string
+        description: Identifier for the salesperson responsible for the order.
+
+      - name: territory_id
+        data_type: string
+        description: Identifier for the sales territory.
+
+      - name: product_id
+        data_type: string
+        description: Identifier for the product sold.
+
+      - name: special_offer_id
+        data_type: string
+        description: Identifier for the applied special offer.
+        tests:
+          - not_null
+
+      - name: order_qty
+        data_type: integer
+        description: Quantity of the product ordered.
+
+      - name: unit_price
+        data_type: double
+        description: Price per unit of the product at the time of the order.
+
+      - name: unit_price_discount
+        data_type: double
+        description: Discount percentage applied to the unit price.
+
+      - name: discount_amount
+        data_type: double
+        description: Total discount amount for the line item.
+
+      - name: gross_amount
+        data_type: double
+        description: Gross amount before discount (unit_price * quantity).
+
+      - name: net_amount
+        data_type: double
+        description: Net amount after applying the discount.

@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: stg_product_vendor
+    description: "Staging table with vendor-specific information for products. Grain: one row per product and vendor (product_id + business_entity_id)."
+    columns:
+      - name: product_id
+        data_type: string
+        description: "Identifier for the product. Foreign key to stg_product.product_id."
+
+      - name: business_entity_id
+        data_type: string
+        description: "Identifier for the vendor. Foreign key to stg_vendor.business_entity_id."
+
+      - name: average_lead_time
+        data_type: bigint
+        description: "Average number of days between order and receipt from the vendor."
+
+      - name: standard_price
+        data_type: double
+        description: "Standard price agreed with the vendor for the product."
+
+      - name: last_receipt_cost
+        data_type: double
+        description: "Cost recorded for the last receipt of the product from the vendor."
+
+      - name: last_receipt_date
+        data_type: string
+        description: "Date when the last receipt of the product from the vendor occurred."
+
+      - name: min_order_qty
+        data_type: bigint
+        description: "Minimum quantity of product that can be ordered from the vendor."
+
+      - name: max_order_qty
+        data_type: bigint
+        description: "Maximum quantity of product that can be ordered from the vendor."
+
+      - name: on_order_qty
+        data_type: bigint
+        description: "Quantity of product currently on order from the vendor."
+
+      - name: unit_measure_code
+        data_type: string
+        description: "Code representing the unit of measure for the product quantities."
+
+      - name: modified_date
+        data_type: timestamp
+        description: "Date and time the record was last updated."
+
+      - name: _ingest_timestamp
+        data_type: timestamp
+        description: "Date and time the data was extracted."

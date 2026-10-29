@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: stg_sales_order_detail
+    description: "Staging table containing details of each sales order line item. Grain: one row per sales order line item (sales_order_id + sales_order_detail_id); an order with several items appears in several rows."
+    columns:
+      - name: sales_order_id
+        data_type: string
+        description: "Primary key. Foreign key to stg_sales_order_header.sales_order_id."
+
+      - name: sales_order_detail_id
+        data_type: string
+        description: "Primary key. One incremental unique number per product sold."
+
+      - name: carrier_tracking_number
+        data_type: string
+        description: "Shipment tracking number supplied by the shipper."
+
+      - name: order_qty
+        data_type: bigint
+        description: "Quantity ordered per product."
+
+      - name: product_id
+        data_type: string
+        description: "Product sold to customer. Foreign key to stg_product.product_id."
+
+      - name: special_offer_id
+        data_type: string
+        description: "Promotional code. Foreign key to stg_special_offer.special_offer_id."
+
+      - name: unit_price
+        data_type: double
+        description: "Selling price of a single product."
+
+      - name: unit_price_discount
+        data_type: double
+        description: "Discount amount."
+
+      - name: line_total
+        data_type: double
+        description: "Per product subtotal. Computed as unit_price * (1 - unit_price_discount) * order_qty."
+
+      - name: rowguid
+        data_type: string
+        description: "ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication sample."
+
+      - name: modified_date
+        data_type: timestamp
+        description: "Date and time the record was last updated."
+
+      - name: _ingest_timestamp
+        data_type: timestamp
+        description: "Date and time the data was extracted"

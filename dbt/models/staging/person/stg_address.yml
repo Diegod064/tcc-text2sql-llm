@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: stg_address
+    description: "Street address information for customers, employees, and vendors. Grain: one row per address (address_id)."
+    columns:
+      - name: address_id
+        data_type: string
+        description: "Primary key."
+        tests:
+          - not_null
+          - unique   
+
+      - name: address_line1
+        data_type: string
+        description: "First street address line."
+
+      - name: address_line2
+        data_type: string
+        description: "Second street address line."
+
+      - name: city
+        data_type: string
+        description: "Name of the city."
+
+      - name: state_province_id
+        data_type: string
+        description: "Unique identification number for the state or province. Foreign key to stg_state_province.state_province_id."
+        tests:
+          - not_null
+
+      - name: postal_code
+        data_type: string
+        description: "Postal code for the street address."
+
+      - name: spatial_location
+        data_type: string
+        description: "Latitude and longitude of this address."
+
+      - name: rowguid
+        data_type: string
+        description: "ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication sample."
+
+      - name: modified_date
+        data_type: timestamp
+        description: "Date and time the record was last updated."
+
+      - name: _ingest_timestamp
+        data_type: timestamp
+        description: "Date and time the data was extracted"

@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: stg_contact_type
+    description: "Lookup table containing the types of business entity contacts. Grain: one row per contact type (contact_type_id)."
+    columns:
+      - name: contact_type_id
+        data_type: string
+        description: "Primary key."
+        tests:
+          - not_null
+          - unique   
+
+      - name: name
+        data_type: string
+        description: "Contact type description."
+
+      - name: modified_date
+        data_type: timestamp
+        description: "Date and time the record was last updated."
+
+      - name: _ingest_timestamp
+        data_type: timestamp
+        description: "Date and time the data was extracted"

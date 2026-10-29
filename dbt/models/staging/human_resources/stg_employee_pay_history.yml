@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: stg_employee_pay_history
+    description: "Staging table containing employee pay history records. Grain: one row per employee pay rate change (business_entity_id + rate_change_date)."
+    columns:
+      - name: business_entity_id
+        data_type: string
+        description: "Employee identification number. Foreign key to stg_employee.business_entity_id."
+        tests:
+          - not_null
+
+      - name: rate_change_date
+        data_type: timestamp
+        description: "Date the change in pay is effective"
+
+      - name: rate
+        data_type: double
+        description: "Salary hourly rate."
+
+      - name: pay_frequency
+        data_type: bigint
+        description: "1 = Salary received monthly, 2 = Salary received biweekly"
+
+      - name: modified_date
+        data_type: timestamp
+        description: "Date and time the record was last updated."
+
+      - name: _ingest_timestamp
+        data_type: timestamp
+        description: "Date and time the data was extracted"

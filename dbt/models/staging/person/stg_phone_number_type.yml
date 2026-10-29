@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_phone_number_type
+    description: "Staging table for types of phone numbers used in the system. Grain: one row per phone number type (phone_number_type_id)."
+    columns:
+      - name: phone_number_type_id
+        data_type: string
+        description: "Primary key for telephone number type records."
+
+      - name: name
+        data_type: string
+        description: "Name of the telephone number type"
+
+      - name: modified_date
+        data_type: timestamp
+        description: "Date and time the record was last updated."
+
+      - name: _ingest_timestamp
+        data_type: timestamp
+        description: "Date and time the data was extracted"

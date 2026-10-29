@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_sales_order_header_sales_reason
+    description: "Staging model that captures the relationship between sales orders and their corresponding sales reasons. Only online orders have reasons. Grain: one row per sales order and sales reason (sales_order_id + sales_reason_id); an order can have several reasons."
+    columns:
+      - name: sales_order_id
+        data_type: string
+        description: "Unique identifier of the sales order."
+
+      - name: sales_reason_id
+        data_type: string
+        description: "Identifier for the reason associated with the sales order (e.g., promotion, advertising)."
+
+      - name: modified_date
+        data_type: timestamp
+        description: "Date when the relationship between sales order and sales reason was last modified."
+
+      - name: _ingest_timestamp
+        data_type: timestamp
+        description: "Date and time the data was extracted."

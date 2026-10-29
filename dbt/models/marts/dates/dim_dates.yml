@@ -1,0 +1,123 @@
+version: 2
+
+models:
+  - name: dim_dates
+    description: >
+      Date dimension containing daily, weekly, monthly, quarterly, semiannual, and yearly granularities.
+      Includes holidays, weekends and business days. Day and month names are in English.
+      The same dimension serves the three dates of a sales order: join full_date to fct_sales_order_lines.order_date,
+      due_date or ship_date.
+      Grain: one row per calendar day (full_date).
+    columns:
+      - name: date_key
+        description: Surrogate primary key in YYYYMMDD format.
+        tests:
+          - unique
+          - not_null
+
+      - name: full_date
+        description: Full date value (DATE).
+        tests:
+          - not_null
+
+      - name: day_of_week_iso_number
+        description: ISO day of week number (Monday=1, Sunday=7).
+
+      - name: day_of_week_name
+        description: Full weekday name (e.g., Monday, Tuesday).
+
+      - name: day_of_week_short_name
+        description: Abbreviated weekday name (e.g., Mon, Tue).
+
+      - name: day_of_month_number
+        description: Numeric day of the month (1-31).
+
+      - name: day_of_year_number
+        description: Day number within the year (1-365/366).
+
+      - name: week_of_year_number
+        description: Week number of the year.
+
+      - name: week_start_date
+        description: Start date of the week (Monday).
+
+      - name: week_end_date
+        description: End date of the week (Sunday).
+
+      - name: week_number_in_month
+        description: Week number within the month.
+
+      - name: is_first_day_of_month
+        description: True if the date is the first day of the month.
+
+      - name: is_last_day_of_month
+        description: True if the date is the last day of the month.
+
+      - name: month_number
+        description: Numeric month (1-12).
+
+      - name: month_name
+        description: Full month name (e.g., January).
+
+      - name: month_short_name
+        description: Abbreviated month name (e.g., Jan).
+
+      - name: month_start_date
+        description: First day of the month.
+
+      - name: month_end_date
+        description: Last day of the month.
+
+      - name: quarter_number
+        description: Quarter of the year (1-4).
+
+      - name: quarter_name
+        description: Quarter label (e.g., Q1).
+
+      - name: quarter_start_date
+        description: First day of the quarter.
+
+      - name: quarter_end_date
+        description: Last day of the quarter.
+
+      - name: semester_number
+        description: Semester of the year (1=H1, 2=H2).
+
+      - name: semester_name
+        description: Semester label (H1 or H2).
+
+      - name: year_number
+        description: Year number.
+
+      - name: year_start_date
+        description: First day of the year.
+
+      - name: year_end_date
+        description: Last day of the year.
+
+      - name: is_holiday
+        description: True if the date is a holiday.
+
+      - name: holiday_name
+        description: Name of the holiday, if applicable.
+
+      - name: is_business_day
+        description: True if a business day (weekday and not holiday).
+
+      - name: is_weekend
+        description: True if the date is weekend (Saturday or Sunday).
+
+      - name: year_month_string
+        description: Year and month formatted as YYYY-MM.
+
+      - name: year_month_numeric
+        description: Numeric year and month in YYYYMM format.
+
+      - name: month_year_name
+        description: Month and year as text (e.g., January 2025).
+
+      - name: quarter_year_name
+        description: Quarter and year as text (e.g., Q1-2025).
+
+      - name: iso_week_day_string
+        description: ISO week and weekday string (e.g., 2025-W29-2).

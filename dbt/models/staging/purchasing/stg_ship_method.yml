@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: stg_ship_method
+    description: "Staging table containing shipping method details. Grain: one row per shipping method (ship_method_id)."
+    columns:
+      - name: ship_method_id
+        data_type: string
+        description: "Primary key for shipping methods."
+
+      - name: name
+        data_type: string
+        description: "Name or description of the shipping method."
+
+      - name: ship_base
+        data_type: double
+        description: "Base shipping charge for this method."
+
+      - name: ship_rate
+        data_type: double
+        description: "Additional shipping rate applied per unit or weight."
+
+      - name: rowguid
+        data_type: string
+        description: "Unique identifier for the record used for replication."
+
+      - name: modified_date
+        data_type: timestamp
+        description: "Date and time the record was last updated."
+
+      - name: _ingest_timestamp
+        data_type: timestamp
+        description: "Date and time the data was extracted."

@@ -1,0 +1,181 @@
+version: 2
+
+models:
+  - name: fct_sales_order_lines
+    description: "Fact table of sales order line items, combining data from sales order headers and details. Grain: one row per sales order line item (sales_order_id + sales_order_detail_id); an order with several items appears in several rows, so to count orders use COUNT(DISTINCT sales_order_id). Order-level values (freight, tax) are allocated to the line items and can be summed. For order-level questions (counting orders, shares of orders, order totals) fct_sales_orders has one row per order."
+
+    columns:
+      - name: sales_order_lines_sk
+        data_type: string
+        description: "Surrogate key for sales order line items, derived from the combination of 'sales_order_id' and 'sales_order_detail_id'."
+        tests:
+          - not_null
+          - unique
+
+      - name: sales_order_id
+        data_type: string
+        description: "Identifier of the sales order; it repeats on every line item row of the same order."
+        tests:
+          - not_null
+
+      - name: sales_order_detail_id
+        data_type: string
+        description: "Identifier of the sales order line item, unique across all orders."
+        tests:
+          - not_null
+          - unique
+
+      - name: product_id
+        data_type: string
+        description: "Identifier for the product being sold. Foreign key to dim_product.product_id."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_id
+
+      - name: customer_id
+        data_type: string
+        description: "Identifier for the customer who placed the order. Foreign key to dim_customer.customer_id."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customer')
+                field: customer_id
+
+      - name: store_id
+        data_type: string
+        description: "Identifier of the store (reseller) that placed the order; null for orders of individual customers. Foreign key to dim_store.store_id."
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_store')
+                field: store_id
+
+      - name: sales_person_id
+        data_type: string
+        description: "Identifier of the sales person associated with the order; null for online orders. Foreign key to dim_sales_person.business_entity_id."
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_sales_person')
+                field: business_entity_id
+
+      - name: territory_id
+        data_type: string
+        description: "Identifier for the sales territory associated with the order. Foreign key to dim_territory.territory_id."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_territory')
+                field: territory_id
+
+      - name: order_date
+        data_type: date
+        description: "Date when the order was placed. Joins to dim_dates.full_date."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_dates')
+                field: full_date
+
+      - name: due_date
+        data_type: date
+        description: "Date when the order is scheduled to be fulfilled. Joins to dim_dates.full_date."
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_dates')
+                field: full_date
+
+      - name: ship_date
+        data_type: date
+        description: "Date when the order was shipped. Joins to dim_dates.full_date."
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_dates')
+                field: full_date
+
+      - name: special_offer_id
+        data_type: string
+        description: "Identifier of the special offer applied to the line item. Foreign key to dim_offer_detail.special_offer_id."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_offer_detail')
+                field: special_offer_id
+          
+      - name: order_qty
+        data_type: bigint
+        description: "Quantity of the product ordered."
+
+      - name: unit_price
+        data_type: double
+        description: "Price per unit of the product at the time of the order."
+
+      - name: unit_price_discount
+        data_type: double
+        description: "Discount on the unit price, as a fraction (0.02 = 2%)."
+
+      - name: gross_amount
+        data_type: double
+        description: "Total amount before any additional charges or discounts (unit_price * order_qty)."
+      
+      - name: net_amount
+        data_type: double
+        description: "Net amount after applying the discount (order_qty * unit_price * (1 - unit_price_discount))."
+
+      - name: carrier_tracking_number
+        data_type: string
+        description: "Tracking number provided by the carrier for shipment."
+
+      - name: status
+        data_type: string
+        description: "Status of the sales order, decoded from the source status code."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["In process", "Approved", "Backordered", "Rejected", "Shipped", "Cancelled", "Unknown"]
+
+      - name: sales_channel
+        data_type: string
+        description: "Sales channel of the order (text, not boolean): 'Online' when placed by the customer on the website, 'Sales person' when placed by a sales person for a store."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Online", "Sales person", "Unknown"]
+
+      - name: account_number
+        data_type: string
+        description: "Customer's account number used for the transaction."
+
+      - name: freight_allocated
+        data_type: double
+        description: "Freight of the order allocated to the line item, proportionally to its net_amount; the sum over the items of an order equals the order freight."
+
+      - name: tax_allocated
+        data_type: double
+        description: "Tax of the order allocated to the line item, proportionally to its net_amount; the sum over the items of an order equals the order tax."
+
+      - name: payment_type
+        data_type: string
+        description: "Payment type: 'Credit Card' when the order has a credit card registered; 'Other' when it has none (another payment method, not detailed in the source)."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Credit Card", "Other"]
+
+      - name: ship_to_address_id
+        data_type: string
+        description: "Identifier of the shipping address of the order. Foreign key to dim_address.address_id."
+        tests:
+          - relationships:
+              arguments:
+                to: ref('dim_address')
+                field: address_id

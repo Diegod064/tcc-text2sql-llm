@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: stg_business_entity_address
+    description: "Staging table linking business entities to addresses. Grain: one row per business entity, address and address type (business_entity_id + address_id + address_type_id)."
+    columns:
+      - name: business_entity_id
+        data_type: string
+        description: "Primary key. Foreign key to stg_business_entity.business_entity_id."
+        tests:
+          - not_null
+
+      - name: address_id
+        data_type: string
+        description: "Primary key. Foreign key to stg_address.address_id."
+        tests:
+          - not_null
+
+      - name: address_type_id
+        data_type: string
+        description: "Primary key. Foreign key to stg_address_type.address_type_id."
+
+      - name: rowguid
+        data_type: string
+        description: "ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication sample."
+
+      - name: modified_date
+        data_type: timestamp
+        description: "Date and time the record was last updated."
+
+      - name: _ingest_timestamp
+        data_type: timestamp
+        description: "Date and time the data was extracted"

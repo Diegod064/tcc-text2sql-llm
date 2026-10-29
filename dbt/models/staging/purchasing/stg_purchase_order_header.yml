@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: stg_purchase_order_header
+    description: "Staging table with header details of purchase orders. Grain: one row per purchase order (purchase_order_id)."
+    columns:
+      - name: purchase_order_id
+        data_type: string
+        description: "Primary key identifying the purchase order."
+
+      - name: revision_number
+        data_type: bigint
+        description: "Number tracking revisions or updates to the purchase order."
+
+      - name: status
+        data_type: bigint
+        description: "Current status of the purchase order: 1 = Pending; 2 = Approved; 3 = Rejected; 4 = Complete."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4]
+                quote: false
+
+      - name: employee_id
+        data_type: string
+        description: "Identifier for the employee who created or is responsible for the purchase order."
+
+      - name: vendor_id
+        data_type: string
+        description: "Identifier for the vendor supplying the purchase order."
+
+      - name: ship_method_id
+        data_type: string
+        description: "Identifier for the shipping method used for the purchase order."
+
+      - name: order_date
+        data_type: string
+        description: "Date the purchase order was created."
+
+      - name: ship_date
+        data_type: string
+        description: "Date the purchase order was shipped."
+
+      - name: sub_total
+        data_type: double
+        description: "Subtotal amount before taxes and freight."
+
+      - name: tax_amt
+        data_type: double
+        description: "Tax amount applied to the purchase order."
+
+      - name: freight
+        data_type: double
+        description: "Freight or shipping charges associated with the purchase order."
+
+      - name: total_due
+        data_type: double
+        description: "Total amount due for the purchase order including taxes and freight."
+
+      - name: modified_date
+        data_type: timestamp
+        description: "Date and time the record was last updated."
+
+      - name: _ingest_timestamp
+        data_type: timestamp
+        description: "Date and time the data was extracted."

@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_currency_rate
+    description: "Staging model containing daily exchange rates between different currencies. Grain: one row per currency exchange rate (currency_rate_id)."
+    columns:
+      - name: currency_rate_id
+        data_type: string
+        description: "Unique identifier for the currency exchange rate record."
+
+      - name: currency_rate_date
+        data_type: string
+        description: "Date the exchange rate applies to."
+
+      - name: from_currency_code
+        data_type: string
+        description: "Currency code of the base currency (the currency being converted from)."
+
+      - name: to_currency_code
+        data_type: string
+        description: "Currency code of the target currency (the currency being converted to)."
+
+      - name: average_rate
+        data_type: double
+        description: "Average exchange rate for the day."
+
+      - name: end_of_day_rate
+        data_type: double
+        description: "Exchange rate recorded at the end of the day."
+
+      - name: modified_date
+        data_type: timestamp
+        description: "Date when the exchange rate information was last updated in the source system."
+
+      - name: _ingest_timestamp
+        data_type: timestamp
+        description: "Date and time the data was extracted."

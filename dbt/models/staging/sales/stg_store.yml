@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: stg_store
+    description: "This model transforms the raw sales store data into a cleaned and standardized format, ensuring consistent data types for store information, salesperson references, demographics, and metadata. Grain: one row per store (store_id)."
+    columns:
+      - name: store_id
+        description: Unique identifier for the store, converted to string.
+
+      - name: store_name
+        description: Name of the store.
+
+      - name: sales_person_id
+        description: Identifier of the salesperson responsible for the store, converted to string.
+
+      - name: demographics
+        description: Demographic information related to the store, stored as xml.
+
+      - name: rowguid
+        description: Unique identifier for the row in the source system, stored as string.
+
+      - name: modified_date
+        description: Timestamp of the last modification applied to the store record.
+
+      - name: _ingest_timestamp
+        description: Timestamp indicating when the record was ingested into the system.

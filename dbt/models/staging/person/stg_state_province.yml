@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: stg_state_province
+    description: "State and province lookup table. Grain: one row per state or province (state_province_id)."
+    columns:
+      - name: state_province_id
+        data_type: string
+        description: "Primary key."
+        tests:
+          - not_null
+          - unique   
+
+      - name: state_province_code
+        data_type: string
+        description: "ISO standard state or province code."
+
+      - name: country_region_code
+        data_type: string
+        description: "ISO standard country or region code. Foreign key to stg_country_region.country_region_code. "
+
+      - name: is_only_state_province_flag
+        data_type: boolean
+        description: "false = state_province_code exists; true = state_province_code unavailable, using country_region_code."
+
+      - name: name
+        data_type: string
+        description: "State or province description."
+
+      - name: territory_id
+        data_type: bigint
+        description: "ID of the territory in which the state or province is located. Foreign key to stg_sales_territory.territory_id."
+        tests:
+          - not_null
+
+      - name: rowguid
+        data_type: string
+        description: "ROWGUIDCOL number uniquely identifying the record. Used to support a merge replication sample."
+        
+      - name: modified_date
+        data_type: timestamp
+        description: "Date and time the record was last updated."
+
+      - name: _ingest_timestamp
+        data_type: timestamp
+        description: "Date and time the data was extracted"
+        

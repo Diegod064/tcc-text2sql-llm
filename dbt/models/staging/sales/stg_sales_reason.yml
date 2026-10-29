@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: stg_sales_reason
+    description: >
+      Staging table with the reasons customers give for a sales order.
+      Grain: one row per sales reason (sales_reason_id).
+    columns:
+      - name: sales_reason_id
+        description: Unique Identifier of sales reason
+        tests:
+          - not_null
+          - unique
+
+      - name: reason_name
+        description: Reason of the sales
+
+      - name: reason_type
+        description: Category or type of sales reason
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Other", "Marketing", "Promotion"]
+
+      - name: modified_date
+        description: Data and time the last modified date in the database
+
+      - name: extracted_at
+        description: Data and time data was extracted and uploaded in the databricks
+
+      - name: _ingest_timestamp
+        data_type: timestamp
+        description: "Timestamp when the record was loaded into the raw layer."

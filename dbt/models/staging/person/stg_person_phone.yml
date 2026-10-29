@@ -1,0 +1,25 @@
+version: 2
+
+models:
+  - name: stg_person_phone
+    description: "Staging table for storing phone numbers associated with business entities. Grain: one row per person, phone number and phone type (business_entity_id + phone_number + phone_number_type_id)."
+    columns:
+      - name: business_entity_id
+        data_type: string
+        description: "Business entity identification number. Foreign key to stg_person.business_entity_id."
+
+      - name: phone_number
+        data_type: string
+        description: "Telephone number identification number."
+
+      - name: phone_number_type_id
+        data_type: string
+        description: "Kind of phone number. Foreign key to stg_phone_number_type.phone_number_type_id."
+
+      - name: modified_date
+        data_type: timestamp
+        description: "Date and time the record was last updated."
+
+      - name: _ingest_timestamp
+        data_type: timestamp
+        description: "Date and time the data was extracted"

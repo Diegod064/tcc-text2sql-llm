@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: bdg_sales_reason
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - sales_order_id
+              - sales_reason_id
+    description: >
+      Bridge table between sales orders and the reasons customers gave for the purchase. Only online orders have
+      reasons. An order can have several reasons, so joining this table to fct_sales_order_lines repeats each line
+      item once per reason: to sum amounts by reason, aggregate the line items per order first, or join to fct_sales_orders (one row per order).
+      Grain: one row per sales order and sales reason (sales_order_id + sales_reason_id); an order can have several reasons.
+    columns:
+      - name: sales_order_id
+        description: Identifier of sales order. Foreign key to fct_sales_order_lines.sales_order_id.
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('fct_sales_order_lines')
+                field: sales_order_id
+
+      - name: sales_reason_id
+        description: Identifier of sales reason
+        tests:
+          - not_null
+
+      - name: reason_name
+        description: Reason of the sales
+
+      - name: reason_type
+        description: Category or type of sales reason
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Other", "Marketing", "Promotion"]

@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: stg_shift
+    description: "Staging table containing shift details. Grain: one row per work shift (shift_id)."
+    columns:
+      - name: shift_id
+        data_type: string
+        description: "Primary key."
+        tests:
+          - not_null
+          - unique
+
+      - name: shift_name
+        data_type: string
+        description: "Shift description."
+
+      - name: start_time
+        data_type: timestamp
+        description: "Shift start time."
+
+      - name: end_time
+        data_type: timestamp
+        description: "Shift end time."
+
+      - name: modified_date
+        data_type: timestamp
+        description: "Date and time the record was last updated."
+
+      - name: _ingest_timestamp
+        data_type: timestamp
+        description: "Date and time the data was extracted"
+        

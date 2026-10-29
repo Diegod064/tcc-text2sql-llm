@@ -1,0 +1,88 @@
+version: 2
+models:
+  - name: agg_sales_monthly
+    description: "Complete monthly aggregated sales data containing all dimensions needed for demand forecasting, seasonality analysis, and business insights."
+    columns:
+      - name: year_month_string
+        data_type: string
+        description: "Year and month formatted as YYYY-MM for easy filtering and sorting."
+      
+      - name: year_month_numeric
+        data_type: bigint
+        description: "Numeric representation of year and month in YYYYMM format."
+      
+      - name: year_number
+        data_type: bigint
+        description: "Year number extracted from the order date."
+      
+      - name: month_number
+        data_type: bigint
+        description: "Month number (1-12) extracted from the order date."
+      
+      - name: product_id
+        data_type: string
+        description: "Unique identifier for the product."
+        tests:
+          - not_null
+      
+      - name: product_name
+        data_type: string
+        description: "Name of the product."
+      
+      - name: subcategory_name
+        data_type: string
+        description: "Product subcategory name (e.g., Gloves, Helmets)."
+      
+      - name: product_category_name
+        data_type: string
+        description: "Product category name (higher level grouping)."
+      
+      - name: store_id
+        data_type: string
+        description: "Store identifier, with 'ONLINE' for online orders."
+        tests:
+          - not_null
+      
+      - name: territory_id
+        data_type: string
+        description: "Territory identifier for geographic analysis."
+      
+      - name: territory_name
+        data_type: string
+        description: "Name of the sales territory."
+      
+      - name: country_region_code
+        data_type: string
+        description: "Country or region code (e.g., US, CA, DE)."
+      
+      - name: region_group
+        data_type: string
+        description: "Geographic grouping: 'USA' for US territories, 'REST_OF_WORLD' for others."
+      
+      - name: is_glove_product
+        data_type: bigint
+        description: "Flag indicating if product is a glove (1) or not (0) - used for zipper estimation."
+      
+      - name: total_quantity_sold
+        data_type: bigint
+        description: "Total quantity sold for the product/store combination in the month."
+      
+      - name: days_with_sales
+        data_type: bigint
+        description: "Number of distinct days in the month when the product was sold in the store."
+      
+      - name: total_transactions
+        data_type: bigint
+        description: "Total number of individual transactions for the product in the store during the month."
+      
+      - name: total_gross_revenue
+        data_type: double
+        description: "Total gross revenue (before discounts) for the product in the store during the month."
+      
+      - name: total_net_revenue
+        data_type: double
+        description: "Total net revenue (after discounts) for the product in the store during the month."
+      
+      - name: avg_unit_price
+        data_type: double
+        description: "Average unit price of the product during the month."
