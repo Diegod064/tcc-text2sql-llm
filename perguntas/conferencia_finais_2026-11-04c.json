@@ -1,0 +1,151 @@
+{
+ "data": "2026-11-04",
+ "camadas": "staging × marts",
+ "arquivo": "finais_2026-11-04c.json",
+ "resultado": {
+  "P01": {
+   "iguais": true,
+   "linhas": 11,
+   "null": false,
+   "erro": null
+  },
+  "P02": {
+   "iguais": true,
+   "linhas": 1,
+   "null": false,
+   "erro": null
+  },
+  "P03": {
+   "iguais": true,
+   "linhas": 4,
+   "null": false,
+   "erro": null
+  },
+  "P04": {
+   "iguais": true,
+   "linhas": 4,
+   "null": false,
+   "erro": null
+  },
+  "P05": {
+   "iguais": true,
+   "linhas": 7,
+   "null": false,
+   "erro": null
+  },
+  "P06": {
+   "iguais": true,
+   "linhas": 6,
+   "null": false,
+   "erro": null
+  },
+  "P07": {
+   "iguais": true,
+   "linhas": 5,
+   "null": false,
+   "erro": null
+  },
+  "P08": {
+   "iguais": true,
+   "linhas": 6,
+   "null": false,
+   "erro": null
+  },
+  "P09": {
+   "iguais": true,
+   "linhas": 1,
+   "null": false,
+   "erro": null
+  },
+  "P10": {
+   "iguais": true,
+   "linhas": 3,
+   "null": false,
+   "erro": null
+  },
+  "P11": {
+   "iguais": true,
+   "linhas": 1,
+   "null": false,
+   "erro": null
+  },
+  "P12": {
+   "iguais": true,
+   "linhas": 4,
+   "null": false,
+   "erro": null
+  },
+  "P13": {
+   "iguais": true,
+   "linhas": 5,
+   "null": false,
+   "erro": null
+  },
+  "P14": {
+   "iguais": true,
+   "linhas": 6,
+   "null": false,
+   "erro": null
+  },
+  "P15": {
+   "iguais": true,
+   "linhas": 4,
+   "null": false,
+   "erro": null
+  },
+  "P16": {
+   "iguais": true,
+   "linhas": 10,
+   "null": false,
+   "erro": null
+  },
+  "P17": {
+   "iguais": true,
+   "linhas": 1,
+   "null": false,
+   "erro": null
+  },
+  "P18": {
+   "iguais": true,
+   "linhas": 1,
+   "null": false,
+   "erro": null
+  },
+  "P19": {
+   "iguais": true,
+   "linhas": 3,
+   "null": false,
+   "erro": null
+  },
+  "P20": {
+   "iguais": true,
+   "linhas": 1,
+   "null": false,
+   "erro": null
+  },
+  "P21": {
+   "iguais": true,
+   "linhas": 3,
+   "null": false,
+   "erro": null
+  },
+  "P22": {
+   "iguais": true,
+   "linhas": 5,
+   "null": false,
+   "erro": null
+  },
+  "P23": {
+   "iguais": true,
+   "linhas": 17,
+   "null": false,
+   "erro": null
+  },
+  "P24": {
+   "iguais": true,
+   "linhas": 17,
+   "null": false,
+   "erro": null
+  }
+ }
+}

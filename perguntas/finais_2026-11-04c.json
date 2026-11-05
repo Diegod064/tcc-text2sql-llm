@@ -1,0 +1,489 @@
+[
+ {
+  "id": "P01",
+  "pergunta": "Em 2024, quantos pedidos foram feitos em cada feriado e qual o valor líquido (com desconto, sem imposto e frete) desses pedidos? Considere a data do pedido. Retorne o nome do feriado (em inglês, como no calendário de feriados), o número de pedidos e o valor líquido com 2 casas decimais.",
+  "tipo": "relatorio",
+  "exige_ordem": false,
+  "gabarito_bruta": "select hol.holiday_name as feriado, count(*) as pedidos, round(sum(h.sub_total), 2) as valor_liquido from staging.stg_sales_order_header h join staging.stg_holidays hol on hol.holiday_date = h.order_date where year(h.order_date) = 2024 group by hol.holiday_name",
+  "gabarito_modelada": "select d.holiday_name as feriado, count(*) as pedidos, round(sum(f.net_amount), 2) as valor_liquido from marts.fct_sales_orders f join marts.dim_dates d on d.full_date = f.order_date where d.year_number = 2024 and d.is_holiday group by d.holiday_name",
+  "tema": "Vendas e pedidos",
+  "quadrante": "Q1",
+  "nivel": "pedido",
+  "depende_valor_codificado": false,
+  "n_tabelas_bruta": 2,
+  "n_tabelas_modelada": 2,
+  "n_palavras_bruta": 28,
+  "n_palavras_modelada": 30,
+  "construcoes": [
+   "1 junç."
+  ]
+ },
+ {
+  "id": "P02",
+  "pergunta": "Em 2024, qual foi o ticket médio por pedido, medido pelo valor total devido (valor líquido + imposto + frete), dos pedidos online e dos pedidos feitos por vendedores? Retorne uma única linha com duas colunas: ticket médio online e ticket médio dos pedidos de vendedores, com 2 casas decimais.",
+  "tipo": "indicador",
+  "exige_ordem": false,
+  "gabarito_bruta": "select round(avg(case when online_order_flag then total_due end), 2) as ticket_online, round(avg(case when not online_order_flag then total_due end), 2) as ticket_vendedor from staging.stg_sales_order_header where year(order_date) = 2024",
+  "gabarito_modelada": "select round(avg(case when sales_channel = 'Online' then total_due end), 2) as ticket_online, round(avg(case when sales_channel = 'Sales person' then total_due end), 2) as ticket_vendedor from marts.fct_sales_orders where year(order_date) = 2024",
+  "tema": "Vendas e pedidos",
+  "quadrante": "Q2",
+  "nivel": "pedido",
+  "depende_valor_codificado": true,
+  "n_tabelas_bruta": 1,
+  "n_tabelas_modelada": 1,
+  "n_palavras_bruta": 26,
+  "n_palavras_modelada": 30,
+  "construcoes": [
+   "0 junç.",
+   "CASE"
+  ]
+ },
+ {
+  "id": "P03",
+  "pergunta": "Em 2024, considerando apenas os pedidos de territórios do grupo Europa (Europe), qual subcategoria de produto teve a maior quantidade de unidades vendidas em cada trimestre? Retorne o número do trimestre (1 a 4), o nome da subcategoria e o total de unidades, ordenado por trimestre.",
+  "tipo": "relatorio",
+  "exige_ordem": true,
+  "gabarito_bruta": "select trimestre, subcategoria, unidades from (select trimestre, subcategoria, unidades, row_number() over (partition by trimestre order by unidades desc) as rn from (select quarter(h.order_date) as trimestre, sc.product_subcategory_name as subcategoria, sum(d.order_qty) as unidades from staging.stg_sales_order_header h join staging.stg_sales_order_detail d on d.sales_order_id = h.sales_order_id join staging.stg_product p on p.product_id = d.product_id join staging.stg_product_subcategory sc on sc.product_subcategory_id = p.product_subcategory_id join staging.stg_sales_territory t on t.territory_id = h.territory_id where year(h.order_date) = 2024 and t.territory_group = 'Europe' group by quarter(h.order_date), sc.product_subcategory_name) x) y where rn = 1 order by trimestre",
+  "gabarito_modelada": "select trimestre, subcategoria, unidades from (select trimestre, subcategoria, unidades, row_number() over (partition by trimestre order by unidades desc) as rn from (select quarter(l.order_date) as trimestre, p.subcategory_name as subcategoria, sum(l.order_qty) as unidades from marts.fct_sales_order_lines l join marts.dim_product p on p.product_id = l.product_id join marts.dim_territory t on t.territory_id = l.territory_id where year(l.order_date) = 2024 and t.territory_group = 'Europe' group by quarter(l.order_date), p.subcategory_name) x) y where rn = 1 order by trimestre",
+  "tema": "Vendas e pedidos",
+  "quadrante": "Q3",
+  "nivel": "item",
+  "depende_valor_codificado": false,
+  "n_tabelas_bruta": 5,
+  "n_tabelas_modelada": 3,
+  "n_palavras_bruta": 83,
+  "n_palavras_modelada": 69,
+  "construcoes": [
+   "4 junç.",
+   "subconsulta",
+   "janela"
+  ]
+ },
+ {
+  "id": "P04",
+  "pergunta": "Em 2024, para cada categoria de produto, qual o percentual do valor líquido vendido (com desconto, sem imposto e frete) em pedidos feitos em dias não úteis (sábado, domingo ou feriado), em relação ao valor líquido total da categoria no ano? Use a data do pedido. Retorne o nome da categoria e o percentual de 0 a 100 com 2 casas decimais.",
+  "tipo": "indicador",
+  "exige_ordem": false,
+  "gabarito_bruta": "select c.product_category_name as categoria, round(100 * sum(case when dayofweek(h.order_date) in (1, 7) or hol.holiday_date is not null then d.line_total else 0 end) / sum(d.line_total), 2) as pct_dia_nao_util from staging.stg_sales_order_header h join staging.stg_sales_order_detail d on d.sales_order_id = h.sales_order_id join staging.stg_product p on p.product_id = d.product_id join staging.stg_product_subcategory sc on sc.product_subcategory_id = p.product_subcategory_id join staging.stg_product_category c on c.product_category_id = sc.product_category_id left join staging.stg_holidays hol on hol.holiday_date = h.order_date where year(h.order_date) = 2024 group by c.product_category_name",
+  "gabarito_modelada": "select p.product_category_name as categoria, round(100 * sum(case when not dt.is_business_day then l.net_amount else 0 end) / sum(l.net_amount), 2) as pct_dia_nao_util from marts.fct_sales_order_lines l join marts.dim_product p on p.product_id = l.product_id join marts.dim_dates dt on dt.full_date = l.order_date where dt.year_number = 2024 group by p.product_category_name",
+  "tema": "Vendas e pedidos",
+  "quadrante": "Q4",
+  "nivel": "item",
+  "depende_valor_codificado": false,
+  "n_tabelas_bruta": 6,
+  "n_tabelas_modelada": 3,
+  "n_palavras_bruta": 73,
+  "n_palavras_modelada": 44,
+  "construcoes": [
+   "5 junç.",
+   "junç. externa",
+   "CASE"
+  ]
+ },
+ {
+  "id": "P05",
+  "pergunta": "Em 2023 e em 2024, para cada tipo de oferta especial de desconto (desconsiderando o tipo 'No Discount'), quantos itens de pedido (linhas) foram vendidos com a oferta e qual o valor total de desconto concedido (valor bruto, quantidade × preço unitário, menos valor líquido)? Retorne o ano, o tipo de oferta (em inglês), o número de itens e o valor de desconto com 2 casas decimais.",
+  "tipo": "relatorio",
+  "exige_ordem": false,
+  "gabarito_bruta": "select year(h.order_date) as ano, o.special_offer_type as tipo_oferta, count(*) as itens, round(sum(d.unit_price * d.order_qty - d.line_total), 2) as valor_desconto from staging.stg_sales_order_detail d join staging.stg_sales_order_header h on h.sales_order_id = d.sales_order_id join staging.stg_special_offer o on o.special_offer_id = d.special_offer_id where year(h.order_date) in (2023, 2024) and o.special_offer_type <> 'No Discount' group by year(h.order_date), o.special_offer_type",
+  "gabarito_modelada": "select year(l.order_date) as ano, o.special_offer_type as tipo_oferta, count(*) as itens, round(sum(l.gross_amount - l.net_amount), 2) as valor_desconto from marts.fct_sales_order_lines l join marts.dim_offer_detail o on o.special_offer_id = l.special_offer_id where year(l.order_date) in (2023, 2024) and o.special_offer_type <> 'No Discount' group by year(l.order_date), o.special_offer_type",
+  "tema": "Promoções e motivos",
+  "quadrante": "Q1",
+  "nivel": "item",
+  "depende_valor_codificado": true,
+  "n_tabelas_bruta": 3,
+  "n_tabelas_modelada": 2,
+  "n_palavras_bruta": 49,
+  "n_palavras_modelada": 40,
+  "construcoes": [
+   "2 junç."
+  ]
+ },
+ {
+  "id": "P06",
+  "pergunta": "Em 2024, para cada motivo de compra citado pelos clientes, quantos pedidos citaram o motivo, qual o ticket médio (valor líquido médio por pedido, com desconto, sem imposto e frete) e qual o frete médio por pedido? Retorne o nome do motivo (em inglês, como cadastrado), o número de pedidos, o ticket médio e o frete médio, com 2 casas decimais.",
+  "tipo": "indicador",
+  "exige_ordem": false,
+  "gabarito_bruta": "select r.reason_name as motivo, count(*) as pedidos, round(avg(h.sub_total), 2) as ticket_medio_liquido, round(avg(h.freight), 2) as frete_medio from staging.stg_sales_order_header h join staging.stg_sales_order_header_sales_reason s on s.sales_order_id = h.sales_order_id join staging.stg_sales_reason r on r.sales_reason_id = s.sales_reason_id where year(h.order_date) = 2024 group by r.reason_name",
+  "gabarito_modelada": "select b.reason_name as motivo, count(*) as pedidos, round(avg(f.net_amount), 2) as ticket_medio_liquido, round(avg(f.freight), 2) as frete_medio from marts.fct_sales_orders f join marts.bdg_sales_reason b on b.sales_order_id = f.sales_order_id where year(f.order_date) = 2024 group by b.reason_name",
+  "tema": "Promoções e motivos",
+  "quadrante": "Q2",
+  "nivel": "pedido",
+  "depende_valor_codificado": false,
+  "n_tabelas_bruta": 3,
+  "n_tabelas_modelada": 2,
+  "n_palavras_bruta": 39,
+  "n_palavras_modelada": 32,
+  "construcoes": [
+   "2 junç."
+  ]
+ },
+ {
+  "id": "P07",
+  "pergunta": "Em 2024, considerando apenas os pedidos em que o cliente citou o motivo de compra 'On Promotion', quais foram as 5 subcategorias de produto com mais unidades vendidas? Retorne o nome da categoria, o nome da subcategoria e o total de unidades, do maior para o menor.",
+  "tipo": "relatorio",
+  "exige_ordem": true,
+  "gabarito_bruta": "select c.product_category_name as categoria, sc.product_subcategory_name as subcategoria, sum(d.order_qty) as unidades from staging.stg_sales_order_header h join staging.stg_sales_order_header_sales_reason s on s.sales_order_id = h.sales_order_id join staging.stg_sales_reason r on r.sales_reason_id = s.sales_reason_id join staging.stg_sales_order_detail d on d.sales_order_id = h.sales_order_id join staging.stg_product p on p.product_id = d.product_id join staging.stg_product_subcategory sc on sc.product_subcategory_id = p.product_subcategory_id join staging.stg_product_category c on c.product_category_id = sc.product_category_id where year(h.order_date) = 2024 and r.reason_name = 'On Promotion' group by c.product_category_name, sc.product_subcategory_name order by unidades desc limit 5",
+  "gabarito_modelada": "select p.product_category_name as categoria, p.subcategory_name as subcategoria, sum(l.order_qty) as unidades from marts.fct_sales_order_lines l join marts.bdg_sales_reason b on b.sales_order_id = l.sales_order_id join marts.dim_product p on p.product_id = l.product_id where year(l.order_date) = 2024 and b.reason_name = 'On Promotion' group by p.product_category_name, p.subcategory_name order by unidades desc limit 5",
+  "tema": "Promoções e motivos",
+  "quadrante": "Q3",
+  "nivel": "item",
+  "depende_valor_codificado": false,
+  "n_tabelas_bruta": 7,
+  "n_tabelas_modelada": 3,
+  "n_palavras_bruta": 74,
+  "n_palavras_modelada": 46,
+  "construcoes": [
+   "6 junç.",
+   "top-N"
+  ]
+ },
+ {
+  "id": "P08",
+  "pergunta": "Em 2024, para cada país de entrega, qual o percentual dos pedidos online que citaram pelo menos um motivo de compra do tipo Marketing, em relação a todos os pedidos online do país no ano (incluindo os que não registraram motivo)? Retorne o nome do país (em inglês) e o percentual de 0 a 100 com 2 casas decimais.",
+  "tipo": "indicador",
+  "exige_ordem": false,
+  "gabarito_bruta": "with pedidos_marketing as (select distinct s.sales_order_id from staging.stg_sales_order_header_sales_reason s join staging.stg_sales_reason r on r.sales_reason_id = s.sales_reason_id where r.reason_type = 'Marketing') select cr.name as pais, round(100 * count(pm.sales_order_id) / count(*), 2) as pct_pedidos_marketing from staging.stg_sales_order_header h join staging.stg_address a on a.address_id = h.ship_to_address_id join staging.stg_state_province sp on sp.state_province_id = a.state_province_id join staging.stg_country_region cr on cr.country_region_code = sp.country_region_code left join pedidos_marketing pm on pm.sales_order_id = h.sales_order_id where year(h.order_date) = 2024 and h.online_order_flag = true group by cr.name",
+  "gabarito_modelada": "with pedidos_marketing as (select distinct sales_order_id from marts.bdg_sales_reason where reason_type = 'Marketing') select a.country_region_name as pais, round(100 * count(pm.sales_order_id) / count(*), 2) as pct_pedidos_marketing from marts.fct_sales_orders f join marts.dim_address a on a.address_id = f.ship_to_address_id left join pedidos_marketing pm on pm.sales_order_id = f.sales_order_id where year(f.order_date) = 2024 and f.sales_channel = 'Online' group by a.country_region_name",
+  "tema": "Promoções e motivos",
+  "quadrante": "Q4",
+  "nivel": "pedido",
+  "depende_valor_codificado": true,
+  "n_tabelas_bruta": 6,
+  "n_tabelas_modelada": 3,
+  "n_palavras_bruta": 75,
+  "n_palavras_modelada": 53,
+  "construcoes": [
+   "5 junç.",
+   "subconsulta",
+   "junç. externa"
+  ]
+ },
+ {
+  "id": "P09",
+  "pergunta": "Considerando os pedidos feitos em 2024, quantos pedidos tiveram exatamente 1 linha de item, quantos tiveram de 2 a 4 linhas de item e quantos tiveram 5 ou mais linhas de item? Retorne uma única linha com essas três contagens de pedidos, nessa ordem.",
+  "tipo": "relatorio",
+  "exige_ordem": false,
+  "gabarito_bruta": "with linhas as (select h.sales_order_id, count(*) as qtd_linhas from staging.stg_sales_order_header h join staging.stg_sales_order_detail d on d.sales_order_id = h.sales_order_id where h.order_date between '2024-01-01' and '2024-12-31' group by h.sales_order_id) select sum(case when qtd_linhas = 1 then 1 else 0 end) as pedidos_1_linha, sum(case when qtd_linhas between 2 and 4 then 1 else 0 end) as pedidos_2_a_4, sum(case when qtd_linhas >= 5 then 1 else 0 end) as pedidos_5_ou_mais from linhas",
+  "gabarito_modelada": "select sum(case when number_of_lines = 1 then 1 else 0 end) as pedidos_1_linha, sum(case when number_of_lines between 2 and 4 then 1 else 0 end) as pedidos_2_a_4, sum(case when number_of_lines >= 5 then 1 else 0 end) as pedidos_5_ou_mais from marts.fct_sales_orders where order_date between '2024-01-01' and '2024-12-31'",
+  "tema": "Produtos",
+  "quadrante": "Q1",
+  "nivel": "pedido",
+  "depende_valor_codificado": false,
+  "n_tabelas_bruta": 2,
+  "n_tabelas_modelada": 1,
+  "n_palavras_bruta": 68,
+  "n_palavras_modelada": 47,
+  "construcoes": [
+   "1 junç.",
+   "subconsulta",
+   "CASE"
+  ]
+ },
+ {
+  "id": "P10",
+  "pergunta": "Em 2024, quais foram as 3 subcategorias de produto com o maior percentual de desconto, calculado como (valor bruto − valor líquido) ÷ valor bruto × 100, sendo valor bruto = quantidade × preço unitário e valor líquido = valor dos itens com o desconto aplicado? Retorne o nome da subcategoria e o percentual (de 0 a 100, com 2 casas decimais), do maior para o menor.",
+  "tipo": "indicador",
+  "exige_ordem": true,
+  "gabarito_bruta": "select s.product_subcategory_name, round(100 * (sum(d.order_qty * d.unit_price) - sum(d.line_total)) / sum(d.order_qty * d.unit_price), 2) as pct_desconto from staging.stg_sales_order_detail d join staging.stg_sales_order_header h on h.sales_order_id = d.sales_order_id join staging.stg_product p on p.product_id = d.product_id join staging.stg_product_subcategory s on s.product_subcategory_id = p.product_subcategory_id where h.order_date between '2024-01-01' and '2024-12-31' group by s.product_subcategory_name order by pct_desconto desc limit 3",
+  "gabarito_modelada": "select p.subcategory_name, round(100 * (sum(f.gross_amount) - sum(f.net_amount)) / sum(f.gross_amount), 2) as pct_desconto from marts.fct_sales_order_lines f join marts.dim_product p on p.product_id = f.product_id where f.order_date between '2024-01-01' and '2024-12-31' group by p.subcategory_name order by pct_desconto desc limit 3",
+  "tema": "Produtos",
+  "quadrante": "Q2",
+  "nivel": "item",
+  "depende_valor_codificado": false,
+  "n_tabelas_bruta": 4,
+  "n_tabelas_modelada": 2,
+  "n_palavras_bruta": 55,
+  "n_palavras_modelada": 37,
+  "construcoes": [
+   "3 junç.",
+   "top-N"
+  ]
+ },
+ {
+  "id": "P11",
+  "pergunta": "Qual foi o frete total dos pedidos feitos em 2024 que incluíram pelo menos um produto da categoria Bikes? Considere o frete integral de cada pedido, contado uma única vez por pedido, mesmo que o pedido tenha também produtos de outras categorias. Retorne o valor com 2 casas decimais.",
+  "tipo": "relatorio",
+  "exige_ordem": false,
+  "gabarito_bruta": "select round(sum(h.freight), 2) as frete_total from staging.stg_sales_order_header h where h.order_date between '2024-01-01' and '2024-12-31' and h.sales_order_id in (select d.sales_order_id from staging.stg_sales_order_detail d join staging.stg_product p on p.product_id = d.product_id join staging.stg_product_subcategory s on s.product_subcategory_id = p.product_subcategory_id join staging.stg_product_category c on c.product_category_id = s.product_category_id where c.product_category_name = 'Bikes')",
+  "gabarito_modelada": "select round(sum(o.freight), 2) as frete_total from marts.fct_sales_orders o where o.order_date between '2024-01-01' and '2024-12-31' and o.sales_order_id in (select l.sales_order_id from marts.fct_sales_order_lines l join marts.dim_product p on p.product_id = l.product_id where p.product_category_name = 'Bikes')",
+  "tema": "Produtos",
+  "quadrante": "Q3",
+  "nivel": "pedido",
+  "depende_valor_codificado": false,
+  "n_tabelas_bruta": 5,
+  "n_tabelas_modelada": 3,
+  "n_palavras_bruta": 47,
+  "n_palavras_modelada": 33,
+  "construcoes": [
+   "3 junç.",
+   "subconsulta"
+  ]
+ },
+ {
+  "id": "P12",
+  "pergunta": "Para cada categoria de produto, qual foi a variação percentual das unidades vendidas do 1º semestre de 2024 (01/01/2024 a 30/06/2024) para o 1º semestre de 2025 (01/01/2025 a 30/06/2025)? Calcule (unidades de 2025 − unidades de 2024) ÷ unidades de 2024 × 100 e retorne o nome da categoria e a variação percentual com 2 casas decimais (pode ser negativa).",
+  "tipo": "indicador",
+  "exige_ordem": false,
+  "gabarito_bruta": "select c.product_category_name, round(100 * (sum(case when h.order_date between '2025-01-01' and '2025-06-30' then d.order_qty else 0 end) - sum(case when h.order_date between '2024-01-01' and '2024-06-30' then d.order_qty else 0 end)) / sum(case when h.order_date between '2024-01-01' and '2024-06-30' then d.order_qty else 0 end), 2) as variacao_pct from staging.stg_sales_order_detail d join staging.stg_sales_order_header h on h.sales_order_id = d.sales_order_id join staging.stg_product p on p.product_id = d.product_id join staging.stg_product_subcategory s on s.product_subcategory_id = p.product_subcategory_id join staging.stg_product_category c on c.product_category_id = s.product_category_id group by c.product_category_name",
+  "gabarito_modelada": "select p.product_category_name, round(100 * (sum(case when f.order_date between '2025-01-01' and '2025-06-30' then f.order_qty else 0 end) - sum(case when f.order_date between '2024-01-01' and '2024-06-30' then f.order_qty else 0 end)) / sum(case when f.order_date between '2024-01-01' and '2024-06-30' then f.order_qty else 0 end), 2) as variacao_pct from marts.fct_sales_order_lines f join marts.dim_product p on p.product_id = f.product_id group by p.product_category_name",
+  "tema": "Produtos",
+  "quadrante": "Q4",
+  "nivel": "item",
+  "depende_valor_codificado": false,
+  "n_tabelas_bruta": 5,
+  "n_tabelas_modelada": 2,
+  "n_palavras_bruta": 79,
+  "n_palavras_modelada": 58,
+  "construcoes": [
+   "4 junç.",
+   "CASE"
+  ]
+ },
+ {
+  "id": "P13",
+  "pergunta": "Quais foram as 5 cidades de entrega com mais pedidos em 2024? Use a cidade do endereço de entrega do pedido e retorne o nome da cidade, o nome do estado/província e o número de pedidos, do maior para o menor.",
+  "tipo": "relatorio",
+  "exige_ordem": true,
+  "gabarito_bruta": "select a.city, sp.name as estado_provincia, count(*) as pedidos from staging.stg_sales_order_header h join staging.stg_address a on a.address_id = h.ship_to_address_id join staging.stg_state_province sp on sp.state_province_id = a.state_province_id where h.order_date between '2024-01-01' and '2024-12-31' group by a.city, sp.name order by pedidos desc limit 5",
+  "gabarito_modelada": "select a.city, a.state_province_name, count(*) as pedidos from marts.fct_sales_orders o join marts.dim_address a on a.address_id = o.ship_to_address_id where o.order_date between '2024-01-01' and '2024-12-31' group by a.city, a.state_province_name order by pedidos desc limit 5",
+  "tema": "Geografia",
+  "quadrante": "Q1",
+  "nivel": "pedido",
+  "depende_valor_codificado": false,
+  "n_tabelas_bruta": 3,
+  "n_tabelas_modelada": 2,
+  "n_palavras_bruta": 41,
+  "n_palavras_modelada": 32,
+  "construcoes": [
+   "2 junç.",
+   "top-N"
+  ]
+ },
+ {
+  "id": "P14",
+  "pergunta": "Em 2024, qual foi a participação percentual de cada país de entrega no valor líquido total das vendas (soma dos pedidos com desconto, antes de imposto e frete)? Use o país do endereço de entrega do pedido e retorne o nome do país e o percentual (de 0 a 100, com 2 casas decimais).",
+  "tipo": "indicador",
+  "exige_ordem": false,
+  "gabarito_bruta": "select cr.name as pais, round(100 * sum(h.sub_total) / sum(sum(h.sub_total)) over (), 2) as pct_valor_liquido from staging.stg_sales_order_header h join staging.stg_address a on a.address_id = h.ship_to_address_id join staging.stg_state_province sp on sp.state_province_id = a.state_province_id join staging.stg_country_region cr on cr.country_region_code = sp.country_region_code where h.order_date between '2024-01-01' and '2024-12-31' group by cr.name",
+  "gabarito_modelada": "select a.country_region_name as pais, round(100 * sum(o.net_amount) / sum(sum(o.net_amount)) over (), 2) as pct_valor_liquido from marts.fct_sales_orders o join marts.dim_address a on a.address_id = o.ship_to_address_id where o.order_date between '2024-01-01' and '2024-12-31' group by a.country_region_name",
+  "tema": "Geografia",
+  "quadrante": "Q2",
+  "nivel": "pedido",
+  "depende_valor_codificado": false,
+  "n_tabelas_bruta": 4,
+  "n_tabelas_modelada": 2,
+  "n_palavras_bruta": 47,
+  "n_palavras_modelada": 33,
+  "construcoes": [
+   "3 junç.",
+   "janela"
+  ]
+ },
+ {
+  "id": "P15",
+  "pergunta": "Quantas unidades de cada categoria de produto foram vendidas em 2024 em pedidos com endereço de entrega no estado da Califórnia (California)? Retorne o nome da categoria e o total de unidades.",
+  "tipo": "relatorio",
+  "exige_ordem": false,
+  "gabarito_bruta": "select c.product_category_name, sum(d.order_qty) as unidades from staging.stg_sales_order_detail d join staging.stg_sales_order_header h on h.sales_order_id = d.sales_order_id join staging.stg_address a on a.address_id = h.ship_to_address_id join staging.stg_state_province sp on sp.state_province_id = a.state_province_id join staging.stg_product p on p.product_id = d.product_id join staging.stg_product_subcategory s on s.product_subcategory_id = p.product_subcategory_id join staging.stg_product_category c on c.product_category_id = s.product_category_id where sp.name = 'California' and h.order_date between '2024-01-01' and '2024-12-31' group by c.product_category_name",
+  "gabarito_modelada": "select p.product_category_name, sum(f.order_qty) as unidades from marts.fct_sales_order_lines f join marts.dim_address a on a.address_id = f.ship_to_address_id join marts.dim_product p on p.product_id = f.product_id where a.state_province_name = 'California' and f.order_date between '2024-01-01' and '2024-12-31' group by p.product_category_name",
+  "tema": "Geografia",
+  "quadrante": "Q3",
+  "nivel": "item",
+  "depende_valor_codificado": false,
+  "n_tabelas_bruta": 7,
+  "n_tabelas_modelada": 3,
+  "n_palavras_bruta": 63,
+  "n_palavras_modelada": 35,
+  "construcoes": [
+   "6 junç."
+  ]
+ },
+ {
+  "id": "P16",
+  "pergunta": "Em 2024, qual foi o imposto médio por pedido em cada território de venda, considerando apenas os pedidos que incluíram pelo menos um produto da categoria Components? Use o imposto integral de cada pedido e o território de venda do pedido; retorne o nome do território e o imposto médio com 2 casas decimais.",
+  "tipo": "indicador",
+  "exige_ordem": false,
+  "gabarito_bruta": "select t.territory_name, round(avg(h.tax_amt), 2) as imposto_medio from staging.stg_sales_order_header h join staging.stg_sales_territory t on t.territory_id = h.territory_id where h.order_date between '2024-01-01' and '2024-12-31' and h.sales_order_id in (select d.sales_order_id from staging.stg_sales_order_detail d join staging.stg_product p on p.product_id = d.product_id join staging.stg_product_subcategory s on s.product_subcategory_id = p.product_subcategory_id join staging.stg_product_category c on c.product_category_id = s.product_category_id where c.product_category_name = 'Components') group by t.territory_name",
+  "gabarito_modelada": "select t.territory_name, round(avg(o.tax_amt), 2) as imposto_medio from marts.fct_sales_orders o join marts.dim_territory t on t.territory_id = o.territory_id where o.order_date between '2024-01-01' and '2024-12-31' and o.sales_order_id in (select l.sales_order_id from marts.fct_sales_order_lines l join marts.dim_product p on p.product_id = l.product_id where p.product_category_name = 'Components') group by t.territory_name",
+  "tema": "Geografia",
+  "quadrante": "Q4",
+  "nivel": "pedido",
+  "depende_valor_codificado": false,
+  "n_tabelas_bruta": 6,
+  "n_tabelas_modelada": 4,
+  "n_palavras_bruta": 58,
+  "n_palavras_modelada": 44,
+  "construcoes": [
+   "4 junç.",
+   "subconsulta"
+  ]
+ },
+ {
+  "id": "P17",
+  "pergunta": "Quantas lojas (revendedores) fizeram pelo menos um pedido em 2023 e nenhum pedido em 2024? Retorne apenas a quantidade de lojas.",
+  "tipo": "relatorio",
+  "exige_ordem": false,
+  "gabarito_bruta": "select count(distinct c.store_id) as lojas from staging.stg_sales_order_header h join staging.stg_customer c on c.customer_id = h.customer_id where c.store_id is not null and year(h.order_date) = 2023 and c.store_id not in (select c2.store_id from staging.stg_sales_order_header h2 join staging.stg_customer c2 on c2.customer_id = h2.customer_id where c2.store_id is not null and year(h2.order_date) = 2024)",
+  "gabarito_modelada": "select count(distinct o.store_id) as lojas from marts.fct_sales_orders o where o.store_id is not null and year(o.order_date) = 2023 and o.store_id not in (select o2.store_id from marts.fct_sales_orders o2 where o2.store_id is not null and year(o2.order_date) = 2024)",
+  "tema": "Clientes e lojas",
+  "quadrante": "Q1",
+  "nivel": "pedido",
+  "depende_valor_codificado": false,
+  "n_tabelas_bruta": 2,
+  "n_tabelas_modelada": 1,
+  "n_palavras_bruta": 49,
+  "n_palavras_modelada": 35,
+  "construcoes": [
+   "2 junç.",
+   "exclusão",
+   "subconsulta",
+   "COUNT DISTINCT"
+  ]
+ },
+ {
+  "id": "P18",
+  "pergunta": "Dos clientes pessoa física que fizeram pelo menos um pedido em 2024, que percentual voltou a comprar no 1º semestre de 2025 (de 01/01/2025 a 30/06/2025)? Retorne o percentual de 0 a 100 com 2 casas decimais.",
+  "tipo": "indicador",
+  "exige_ordem": false,
+  "gabarito_bruta": "select round(100.0 * count(distinct case when b.customer_id is not null then a.customer_id end) / count(distinct a.customer_id), 2) as pct_recompra from (select distinct h.customer_id from staging.stg_sales_order_header h join staging.stg_customer c on c.customer_id = h.customer_id where c.store_id is null and year(h.order_date) = 2024) a left join (select distinct h.customer_id from staging.stg_sales_order_header h where h.order_date between '2025-01-01' and '2025-06-30') b on b.customer_id = a.customer_id",
+  "gabarito_modelada": "select round(100.0 * count(distinct case when b.customer_id is not null then a.customer_id end) / count(distinct a.customer_id), 2) as pct_recompra from (select distinct customer_id from marts.fct_sales_orders where store_id is null and year(order_date) = 2024) a left join (select distinct customer_id from marts.fct_sales_orders where order_date between '2025-01-01' and '2025-06-30') b on b.customer_id = a.customer_id",
+  "tema": "Clientes e lojas",
+  "quadrante": "Q2",
+  "nivel": "pedido",
+  "depende_valor_codificado": false,
+  "n_tabelas_bruta": 2,
+  "n_tabelas_modelada": 1,
+  "n_palavras_bruta": 61,
+  "n_palavras_modelada": 52,
+  "construcoes": [
+   "2 junç.",
+   "subconsulta",
+   "junç. externa",
+   "CASE",
+   "COUNT DISTINCT"
+  ]
+ },
+ {
+  "id": "P19",
+  "pergunta": "Em 2024, para cada categoria de produto, quantos clientes pessoa física distintos compraram pelo menos um item da categoria? Retorne o nome da categoria e o número de clientes distintos.",
+  "tipo": "relatorio",
+  "exige_ordem": false,
+  "gabarito_bruta": "select pc.product_category_name, count(distinct h.customer_id) as clientes from staging.stg_sales_order_header h join staging.stg_customer c on c.customer_id = h.customer_id join staging.stg_sales_order_detail d on d.sales_order_id = h.sales_order_id join staging.stg_product p on p.product_id = d.product_id join staging.stg_product_subcategory ps on ps.product_subcategory_id = p.product_subcategory_id join staging.stg_product_category pc on pc.product_category_id = ps.product_category_id where c.store_id is null and year(h.order_date) = 2024 group by pc.product_category_name",
+  "gabarito_modelada": "select p.product_category_name, count(distinct f.customer_id) as clientes from marts.fct_sales_order_lines f join marts.dim_product p on p.product_id = f.product_id where f.store_id is null and year(f.order_date) = 2024 group by p.product_category_name",
+  "tema": "Clientes e lojas",
+  "quadrante": "Q3",
+  "nivel": "item",
+  "depende_valor_codificado": false,
+  "n_tabelas_bruta": 6,
+  "n_tabelas_modelada": 2,
+  "n_palavras_bruta": 55,
+  "n_palavras_modelada": 27,
+  "construcoes": [
+   "5 junç.",
+   "COUNT DISTINCT"
+  ]
+ },
+ {
+  "id": "P20",
+  "pergunta": "Em 2024, que percentual do valor líquido (com desconto, sem imposto e frete) comprado por clientes pessoa física veio de produtos da categoria Accessories? Retorne o percentual de 0 a 100 com 2 casas decimais.",
+  "tipo": "indicador",
+  "exige_ordem": false,
+  "gabarito_bruta": "select round(100.0 * sum(case when pc.product_category_name = 'Accessories' then d.line_total else 0 end) / sum(d.line_total), 2) as pct_accessories from staging.stg_sales_order_header h join staging.stg_customer c on c.customer_id = h.customer_id join staging.stg_sales_order_detail d on d.sales_order_id = h.sales_order_id join staging.stg_product p on p.product_id = d.product_id join staging.stg_product_subcategory ps on ps.product_subcategory_id = p.product_subcategory_id join staging.stg_product_category pc on pc.product_category_id = ps.product_category_id where c.store_id is null and year(h.order_date) = 2024",
+  "gabarito_modelada": "select round(100.0 * sum(case when p.product_category_name = 'Accessories' then f.net_amount else 0 end) / sum(f.net_amount), 2) as pct_accessories from marts.fct_sales_order_lines f join marts.dim_product p on p.product_id = f.product_id where f.store_id is null and year(f.order_date) = 2024",
+  "tema": "Clientes e lojas",
+  "quadrante": "Q4",
+  "nivel": "item",
+  "depende_valor_codificado": false,
+  "n_tabelas_bruta": 6,
+  "n_tabelas_modelada": 2,
+  "n_palavras_bruta": 64,
+  "n_palavras_modelada": 36,
+  "construcoes": [
+   "5 junç.",
+   "CASE"
+  ]
+ },
+ {
+  "id": "P21",
+  "pergunta": "Quais foram os 3 vendedores com maior valor líquido de vendas (com desconto, sem imposto e frete) de 01/01/2025 a 30/06/2025? Retorne o código do vendedor, o sobrenome e o valor com 2 casas decimais, em ordem decrescente de valor.",
+  "tipo": "relatorio",
+  "exige_ordem": true,
+  "gabarito_bruta": "select h.sales_person_id, p.last_name, round(sum(h.sub_total), 2) as valor_liquido from staging.stg_sales_order_header h join staging.stg_person p on p.business_entity_id = h.sales_person_id where h.order_date between '2025-01-01' and '2025-06-30' group by h.sales_person_id, p.last_name order by valor_liquido desc limit 3",
+  "gabarito_modelada": "select o.sales_person_id, sp.last_name, round(sum(o.net_amount), 2) as valor_liquido from marts.fct_sales_orders o join marts.dim_sales_person sp on sp.business_entity_id = o.sales_person_id where o.order_date between '2025-01-01' and '2025-06-30' group by o.sales_person_id, sp.last_name order by valor_liquido desc limit 3",
+  "tema": "Vendedores",
+  "quadrante": "Q1",
+  "nivel": "pedido",
+  "depende_valor_codificado": false,
+  "n_tabelas_bruta": 2,
+  "n_tabelas_modelada": 2,
+  "n_palavras_bruta": 33,
+  "n_palavras_modelada": 33,
+  "construcoes": [
+   "1 junç.",
+   "top-N"
+  ]
+ },
+ {
+  "id": "P22",
+  "pergunta": "Em 2024, considerando apenas os vendedores que registraram pelo menos 100 pedidos no ano, qual foi o ticket médio por pedido (valor líquido médio, com desconto, sem imposto e frete) de cada um? Retorne o código do vendedor, o sobrenome, o número de pedidos e o ticket médio com 2 casas decimais.",
+  "tipo": "indicador",
+  "exige_ordem": false,
+  "gabarito_bruta": "select h.sales_person_id, p.last_name, count(*) as pedidos, round(avg(h.sub_total), 2) as ticket_medio from staging.stg_sales_order_header h join staging.stg_person p on p.business_entity_id = h.sales_person_id where year(h.order_date) = 2024 group by h.sales_person_id, p.last_name having count(*) >= 100",
+  "gabarito_modelada": "select o.sales_person_id, sp.last_name, count(*) as pedidos, round(avg(o.net_amount), 2) as ticket_medio from marts.fct_sales_orders o join marts.dim_sales_person sp on sp.business_entity_id = o.sales_person_id where year(o.order_date) = 2024 group by o.sales_person_id, sp.last_name having count(*) >= 100",
+  "tema": "Vendedores",
+  "quadrante": "Q2",
+  "nivel": "pedido",
+  "depende_valor_codificado": false,
+  "n_tabelas_bruta": 2,
+  "n_tabelas_modelada": 2,
+  "n_palavras_bruta": 32,
+  "n_palavras_modelada": 32,
+  "construcoes": [
+   "1 junç.",
+   "HAVING"
+  ]
+ },
+ {
+  "id": "P23",
+  "pergunta": "Para cada vendedor, qual subcategoria de produtos da categoria Components teve o maior valor bruto (quantidade × preço unitário, sem descontos) vendido por ele em 2024? Retorne o código do vendedor e o nome da subcategoria.",
+  "tipo": "relatorio",
+  "exige_ordem": false,
+  "gabarito_bruta": "select sales_person_id, product_subcategory_name from (select h.sales_person_id, ps.product_subcategory_name, row_number() over (partition by h.sales_person_id order by sum(d.order_qty * d.unit_price) desc) as rn from staging.stg_sales_order_header h join staging.stg_sales_order_detail d on d.sales_order_id = h.sales_order_id join staging.stg_product p on p.product_id = d.product_id join staging.stg_product_subcategory ps on ps.product_subcategory_id = p.product_subcategory_id join staging.stg_product_category pc on pc.product_category_id = ps.product_category_id where pc.product_category_name = 'Components' and year(h.order_date) = 2024 and h.sales_person_id is not null group by h.sales_person_id, ps.product_subcategory_name) x where rn = 1",
+  "gabarito_modelada": "select sales_person_id, subcategory_name from (select f.sales_person_id, p.subcategory_name, row_number() over (partition by f.sales_person_id order by sum(f.gross_amount) desc) as rn from marts.fct_sales_order_lines f join marts.dim_product p on p.product_id = f.product_id where p.product_category_name = 'Components' and year(f.order_date) = 2024 and f.sales_person_id is not null group by f.sales_person_id, p.subcategory_name) x where rn = 1",
+  "tema": "Vendedores",
+  "quadrante": "Q3",
+  "nivel": "item",
+  "depende_valor_codificado": false,
+  "n_tabelas_bruta": 5,
+  "n_tabelas_modelada": 2,
+  "n_palavras_bruta": 73,
+  "n_palavras_modelada": 50,
+  "construcoes": [
+   "4 junç.",
+   "subconsulta",
+   "janela"
+  ]
+ },
+ {
+  "id": "P24",
+  "pergunta": "Em 2024, que percentual dos pedidos registrados por cada vendedor incluiu pelo menos um produto da categoria Clothing? Conte pedidos, não itens. Retorne o código do vendedor e o percentual de 0 a 100 com 2 casas decimais.",
+  "tipo": "indicador",
+  "exige_ordem": false,
+  "gabarito_bruta": "with pedidos_clothing as (select distinct d.sales_order_id from staging.stg_sales_order_detail d join staging.stg_product p on p.product_id = d.product_id join staging.stg_product_subcategory ps on ps.product_subcategory_id = p.product_subcategory_id join staging.stg_product_category pc on pc.product_category_id = ps.product_category_id where pc.product_category_name = 'Clothing') select h.sales_person_id, round(100.0 * count(pc.sales_order_id) / count(*), 2) as pct_pedidos_clothing from staging.stg_sales_order_header h left join pedidos_clothing pc on pc.sales_order_id = h.sales_order_id where year(h.order_date) = 2024 and h.sales_person_id is not null group by h.sales_person_id",
+  "gabarito_modelada": "with pedidos_clothing as (select distinct f.sales_order_id from marts.fct_sales_order_lines f join marts.dim_product p on p.product_id = f.product_id where p.product_category_name = 'Clothing') select o.sales_person_id, round(100.0 * count(pc.sales_order_id) / count(*), 2) as pct_pedidos_clothing from marts.fct_sales_orders o left join pedidos_clothing pc on pc.sales_order_id = o.sales_order_id where year(o.order_date) = 2024 and o.sales_person_id is not null group by o.sales_person_id",
+  "tema": "Vendedores",
+  "quadrante": "Q4",
+  "nivel": "pedido",
+  "depende_valor_codificado": false,
+  "n_tabelas_bruta": 5,
+  "n_tabelas_modelada": 3,
+  "n_palavras_bruta": 67,
+  "n_palavras_modelada": 53,
+  "construcoes": [
+   "4 junç.",
+   "subconsulta",
+   "junç. externa"
+  ]
+ }
+]

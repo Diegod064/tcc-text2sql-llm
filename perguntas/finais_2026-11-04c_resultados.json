@@ -1,0 +1,815 @@
+{
+ "P01": {
+  "linhas": [
+   [
+    "Memorial Day",
+    "7",
+    "13210.04"
+   ],
+   [
+    "New Years Day",
+    "10",
+    "19623.9"
+   ],
+   [
+    "Martin Luther King Jr. Day",
+    "4",
+    "8241.04"
+   ],
+   [
+    "Presidents Day",
+    "6",
+    "12821.31"
+   ],
+   [
+    "Independence Day",
+    "46",
+    "31641.04"
+   ],
+   [
+    "Labor Day",
+    "58",
+    "40796.04"
+   ],
+   [
+    "Columbus Day",
+    "52",
+    "38193.16"
+   ],
+   [
+    "Thanksgiving",
+    "80",
+    "58523.15"
+   ],
+   [
+    "Christmas Day",
+    "55",
+    "53211.18"
+   ],
+   [
+    "Veterans Day",
+    "61",
+    "60327.8"
+   ],
+   [
+    "Black Friday",
+    "140",
+    "1695346.67"
+   ]
+  ],
+  "colunas": [
+   "feriado",
+   "pedidos",
+   "valor_liquido"
+  ],
+  "assinatura": "db44c7714bc08626",
+  "hash_sql": "649457633aa8c5f4"
+ },
+ "P02": {
+  "linhas": [
+   [
+    "942.08",
+    "23220.83"
+   ]
+  ],
+  "colunas": [
+   "ticket_online",
+   "ticket_vendedor"
+  ],
+  "assinatura": "c2cb016455abaffa",
+  "hash_sql": "3880add50d094110"
+ },
+ "P03": {
+  "linhas": [
+   [
+    "1",
+    "Road Bikes",
+    "611"
+   ],
+   [
+    "2",
+    "Touring Bikes",
+    "934"
+   ],
+   [
+    "3",
+    "Tires and Tubes",
+    "1323"
+   ],
+   [
+    "4",
+    "Tires and Tubes",
+    "1305"
+   ]
+  ],
+  "colunas": [
+   "trimestre",
+   "subcategoria",
+   "unidades"
+  ],
+  "assinatura": "e521d2c7e2a2a28f",
+  "hash_sql": "ef328a2b324d5255"
+ },
+ "P04": {
+  "linhas": [
+   [
+    "Bikes",
+    "33.37"
+   ],
+   [
+    "Components",
+    "31.87"
+   ],
+   [
+    "Accessories",
+    "34.5"
+   ],
+   [
+    "Clothing",
+    "32.71"
+   ]
+  ],
+  "colunas": [
+   "categoria",
+   "pct_dia_nao_util"
+  ],
+  "assinatura": "700968694b2ba233",
+  "hash_sql": "e8fa13f82ee95bf5"
+ },
+ "P05": {
+  "linhas": [
+   [
+    "2024",
+    "New Product",
+    "768",
+    "223552.47"
+   ],
+   [
+    "2024",
+    "Seasonal Discount",
+    "84",
+    "1606.04"
+   ],
+   [
+    "2024",
+    "Volume Discount",
+    "2205",
+    "74413.15"
+   ],
+   [
+    "2023",
+    "Discontinued Product",
+    "137",
+    "135114.91"
+   ],
+   [
+    "2023",
+    "Volume Discount",
+    "668",
+    "29222.84"
+   ],
+   [
+    "2023",
+    "Excess Inventory",
+    "61",
+    "21422.61"
+   ],
+   [
+    "2023",
+    "Seasonal Discount",
+    "98",
+    "827.65"
+   ]
+  ],
+  "colunas": [
+   "ano",
+   "tipo_oferta",
+   "itens",
+   "valor_desconto"
+  ],
+  "assinatura": "d10546514e953b9d",
+  "hash_sql": "de00d086e27dfa81"
+ },
+ "P06": {
+  "linhas": [
+   [
+    "Review",
+    "633",
+    "1375.49",
+    "34.39"
+   ],
+   [
+    "Other",
+    "706",
+    "166.01",
+    "4.15"
+   ],
+   [
+    "Manufacturer",
+    "89",
+    "2280.24",
+    "57.01"
+   ],
+   [
+    "Price",
+    "8828",
+    "621.56",
+    "15.54"
+   ],
+   [
+    "On Promotion",
+    "1728",
+    "1791.46",
+    "44.79"
+   ],
+   [
+    "Television  Advertisement",
+    "371",
+    "38.5",
+    "0.96"
+   ]
+  ],
+  "colunas": [
+   "motivo",
+   "pedidos",
+   "ticket_medio_liquido",
+   "frete_medio"
+  ],
+  "assinatura": "3783ae249a20aa49",
+  "hash_sql": "2280d144208f08b4"
+ },
+ "P07": {
+  "linhas": [
+   [
+    "Bikes",
+    "Mountain Bikes",
+    "810"
+   ],
+   [
+    "Bikes",
+    "Road Bikes",
+    "657"
+   ],
+   [
+    "Accessories",
+    "Bottles and Cages",
+    "613"
+   ],
+   [
+    "Accessories",
+    "Tires and Tubes",
+    "487"
+   ],
+   [
+    "Bikes",
+    "Touring Bikes",
+    "261"
+   ]
+  ],
+  "colunas": [
+   "categoria",
+   "subcategoria",
+   "unidades"
+  ],
+  "assinatura": "3e48858b81840c74",
+  "hash_sql": "e2fc4f373ed435c4"
+ },
+ "P08": {
+  "linhas": [
+   [
+    "Australia",
+    "3.15"
+   ],
+   [
+    "United Kingdom",
+    "1.25"
+   ],
+   [
+    "United States",
+    "3.37"
+   ],
+   [
+    "Canada",
+    "4.6"
+   ],
+   [
+    "Germany",
+    "1.22"
+   ],
+   [
+    "France",
+    "2.21"
+   ]
+  ],
+  "colunas": [
+   "pais",
+   "pct_pedidos_marketing"
+  ],
+  "assinatura": "773e0056afa3ac1b",
+  "hash_sql": "a1155e04ecd2d52f"
+ },
+ "P09": {
+  "linhas": [
+   [
+    "3871",
+    "8948",
+    "1425"
+   ]
+  ],
+  "colunas": [
+   "pedidos_1_linha",
+   "pedidos_2_a_4",
+   "pedidos_5_ou_mais"
+  ],
+  "assinatura": "a82628bd3c6aa186",
+  "hash_sql": "55037449789ffef7"
+ },
+ "P10": {
+  "linhas": [
+   [
+    "Touring Bikes",
+    "2.82"
+   ],
+   [
+    "Shorts",
+    "2.07"
+   ],
+   [
+    "Vests",
+    "1.76"
+   ]
+  ],
+  "colunas": [
+   "product_subcategory_name",
+   "pct_desconto"
+  ],
+  "assinatura": "f3394f3b614dbf41",
+  "hash_sql": "2b278612d628ef3e"
+ },
+ "P11": {
+  "linhas": [
+   [
+    "1259828.79"
+   ]
+  ],
+  "colunas": [
+   "frete_total"
+  ],
+  "assinatura": "afb81115ccc3ed85",
+  "hash_sql": "08caff38ec995657"
+ },
+ "P12": {
+  "linhas": [
+   [
+    "Bikes",
+    "-4.27"
+   ],
+   [
+    "Components",
+    "-36.81"
+   ],
+   [
+    "Accessories",
+    "232.25"
+   ],
+   [
+    "Clothing",
+    "-5.36"
+   ]
+  ],
+  "colunas": [
+   "product_category_name",
+   "variacao_pct"
+  ],
+  "assinatura": "33ea7330306aa779",
+  "hash_sql": "b04688f268a5cd9b"
+ },
+ "P13": {
+  "linhas": [
+   [
+    "London",
+    "England",
+    "361"
+   ],
+   [
+    "Paris",
+    "Seine (Paris)",
+    "277"
+   ],
+   [
+    "Cliffside",
+    "British Columbia",
+    "220"
+   ],
+   [
+    "Burien",
+    "Washington",
+    "129"
+   ],
+   [
+    "Bellingham",
+    "Washington",
+    "125"
+   ]
+  ],
+  "colunas": [
+   "city",
+   "estado_provincia",
+   "pedidos"
+  ],
+  "assinatura": "bbdbb6b3d9f09a09",
+  "hash_sql": "cac7eeef59cc9bcf"
+ },
+ "P14": {
+  "linhas": [
+   [
+    "Australia",
+    "9.72"
+   ],
+   [
+    "United States",
+    "53.05"
+   ],
+   [
+    "United Kingdom",
+    "8.34"
+   ],
+   [
+    "Canada",
+    "14.27"
+   ],
+   [
+    "France",
+    "8.74"
+   ],
+   [
+    "Germany",
+    "5.89"
+   ]
+  ],
+  "colunas": [
+   "pais",
+   "pct_valor_liquido"
+  ],
+  "assinatura": "cca15c36d323bdb0",
+  "hash_sql": "fa31b4f6190744d3"
+ },
+ "P15": {
+  "linhas": [
+   [
+    "Bikes",
+    "4807"
+   ],
+   [
+    "Components",
+    "2353"
+   ],
+   [
+    "Clothing",
+    "4385"
+   ],
+   [
+    "Accessories",
+    "5026"
+   ]
+  ],
+  "colunas": [
+   "product_category_name",
+   "unidades"
+  ],
+  "assinatura": "9f97d4ea0b40f524",
+  "hash_sql": "c3cfab25a7b294a1"
+ },
+ "P16": {
+  "linhas": [
+   [
+    "Australia",
+    "1729.18"
+   ],
+   [
+    "United Kingdom",
+    "3138.16"
+   ],
+   [
+    "Southwest",
+    "2890.96"
+   ],
+   [
+    "Canada",
+    "2699.39"
+   ],
+   [
+    "Northwest",
+    "2943.83"
+   ],
+   [
+    "Central",
+    "2645.62"
+   ],
+   [
+    "Northeast",
+    "2248.61"
+   ],
+   [
+    "France",
+    "3348.68"
+   ],
+   [
+    "Germany",
+    "1925.73"
+   ],
+   [
+    "Southeast",
+    "1752.34"
+   ]
+  ],
+  "colunas": [
+   "territory_name",
+   "imposto_medio"
+  ],
+  "assinatura": "2913cbeb2266eb1b",
+  "hash_sql": "ef249a055d972552"
+ },
+ "P17": {
+  "linhas": [
+   [
+    "72"
+   ]
+  ],
+  "colunas": [
+   "lojas"
+  ],
+  "assinatura": "6f9185dac2118eb4",
+  "hash_sql": "166d463c2f6f3378"
+ },
+ "P18": {
+  "linhas": [
+   [
+    "22.04"
+   ]
+  ],
+  "colunas": [
+   "pct_recompra"
+  ],
+  "assinatura": "6d241cf72ad1c3f1",
+  "hash_sql": "e4e063442861cfef"
+ },
+ "P19": {
+  "linhas": [
+   [
+    "Bikes",
+    "5307"
+   ],
+   [
+    "Accessories",
+    "8121"
+   ],
+   [
+    "Clothing",
+    "3476"
+   ]
+  ],
+  "colunas": [
+   "product_category_name",
+   "clientes"
+  ],
+  "assinatura": "7c691e9934b85109",
+  "hash_sql": "012ac6e917125f81"
+ },
+ "P20": {
+  "linhas": [
+   [
+    "3.29"
+   ]
+  ],
+  "colunas": [
+   "pct_accessories"
+  ],
+  "assinatura": "c6f36a5d3268a0d6",
+  "hash_sql": "ca1975f15a3e6862"
+ },
+ "P21": {
+  "linhas": [
+   [
+    "289",
+    "Pak",
+    "1382996.58"
+   ],
+   [
+    "276",
+    "Mitchell",
+    "1271088.52"
+   ],
+   [
+    "275",
+    "Blythe",
+    "1057247.38"
+   ]
+  ],
+  "colunas": [
+   "sales_person_id",
+   "last_name",
+   "valor_liquido"
+  ],
+  "assinatura": "b6847e277381890b",
+  "hash_sql": "58b9a4312a05654c"
+ },
+ "P22": {
+  "linhas": [
+   [
+    "276",
+    "Mitchell",
+    "162",
+    "25378.36"
+   ],
+   [
+    "279",
+    "Reiter",
+    "159",
+    "13761.53"
+   ],
+   [
+    "289",
+    "Pak",
+    "170",
+    "24153.32"
+   ],
+   [
+    "275",
+    "Blythe",
+    "175",
+    "22773.57"
+   ],
+   [
+    "277",
+    "Carson",
+    "185",
+    "18360.95"
+   ]
+  ],
+  "colunas": [
+   "sales_person_id",
+   "last_name",
+   "pedidos",
+   "ticket_medio"
+  ],
+  "assinatura": "9d9de80b4d03d61b",
+  "hash_sql": "324e726841bf6953"
+ },
+ "P23": {
+  "linhas": [
+   [
+    "274",
+    "Road Frames"
+   ],
+   [
+    "275",
+    "Mountain Frames"
+   ],
+   [
+    "276",
+    "Mountain Frames"
+   ],
+   [
+    "277",
+    "Road Frames"
+   ],
+   [
+    "278",
+    "Road Frames"
+   ],
+   [
+    "279",
+    "Road Frames"
+   ],
+   [
+    "280",
+    "Mountain Frames"
+   ],
+   [
+    "281",
+    "Road Frames"
+   ],
+   [
+    "282",
+    "Mountain Frames"
+   ],
+   [
+    "283",
+    "Mountain Frames"
+   ],
+   [
+    "284",
+    "Touring Frames"
+   ],
+   [
+    "285",
+    "Touring Frames"
+   ],
+   [
+    "286",
+    "Touring Frames"
+   ],
+   [
+    "287",
+    "Touring Frames"
+   ],
+   [
+    "288",
+    "Touring Frames"
+   ],
+   [
+    "289",
+    "Mountain Frames"
+   ],
+   [
+    "290",
+    "Mountain Frames"
+   ]
+  ],
+  "colunas": [
+   "sales_person_id",
+   "product_subcategory_name"
+  ],
+  "assinatura": "920974c517a9d14d",
+  "hash_sql": "0e6b656d242af81f"
+ },
+ "P24": {
+  "linhas": [
+   [
+    "289",
+    "78.24"
+   ],
+   [
+    "283",
+    "48.61"
+   ],
+   [
+    "276",
+    "61.11"
+   ],
+   [
+    "278",
+    "66.29"
+   ],
+   [
+    "284",
+    "52.44"
+   ],
+   [
+    "277",
+    "64.32"
+   ],
+   [
+    "287",
+    "62.07"
+   ],
+   [
+    "282",
+    "66.28"
+   ],
+   [
+    "286",
+    "48.48"
+   ],
+   [
+    "275",
+    "65.71"
+   ],
+   [
+    "288",
+    "55.81"
+   ],
+   [
+    "290",
+    "72.34"
+   ],
+   [
+    "274",
+    "64.29"
+   ],
+   [
+    "279",
+    "59.12"
+   ],
+   [
+    "281",
+    "68.37"
+   ],
+   [
+    "280",
+    "89.47"
+   ],
+   [
+    "285",
+    "41.67"
+   ]
+  ],
+  "colunas": [
+   "sales_person_id",
+   "pct_pedidos_clothing"
+  ],
+  "assinatura": "9f145c657cecb44f",
+  "hash_sql": "6c30c20d992ff67d"
+ }
+}
