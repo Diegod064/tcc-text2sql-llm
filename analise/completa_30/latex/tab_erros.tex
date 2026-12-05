@@ -1,0 +1,21 @@
+\begin{table}[H]
+\centering
+\caption{Tipos de erro por configuração de contexto, nos seis modelos: quantidade e \% dos erros do contexto.}
+\label{tab:erros}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\hline
+Tipo de erro & B & BD & M & MD \\
+\hline
+Resultado diferente & 1.052 (42,7) & 882 (41,2) & 912 (46,5) & 494 (37,6) \\
+Erro de esquema & 815 (33,1) & 785 (36,7) & 562 (28,7) & 431 (32,8) \\
+Erro de dialeto & 383 (15,6) & 301 (14,1) & 183 (9,3) & 210 (16,0) \\
+Erro de lógica & 150 (6,1) & 109 (5,1) & 262 (13,4) & 129 (9,8) \\
+SQL ausente ou malformado & 63 (2,6) & 63 (2,9) & 41 (2,1) & 50 (3,8) \\
+\hline
+Total de erros & 2.463 & 2.140 & 1.960 & 1.314 \\
+\hline
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\footnotesize Nota: Classificação automática pela mensagem de erro do Databricks e pelo SQL gerado, conferida em amostra estratificada de 40 erros, oito por tipo (38 concordâncias). Cada contexto tem 4.320 respostas.\\Fonte: Autoria própria.}
+\end{table}

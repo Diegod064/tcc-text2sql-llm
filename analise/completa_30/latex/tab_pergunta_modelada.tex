@@ -1,0 +1,45 @@
+\begin{table}[H]
+\centering
+\caption{Taxa de acerto por pergunta na camada modelada (\% das 30 execuções).}
+\label{tab:pergunta_modelada}
+\scriptsize\renewcommand{\arraystretch}{0.88}
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{lccccccc|ccccccc}
+\hline
+\multirow{3}{*}{Perg.} & \multicolumn{7}{c|}{Sem documentação (M)} & \multicolumn{7}{c}{Com documentação (MD)} \\
+\cline{2-15}
+ & \multicolumn{2}{c}{Gemini} & \multicolumn{2}{c}{Gemma 4} & \multicolumn{2}{c}{Qwen3.5} & \multirow{2}{*}{\textit{Méd.}} & \multicolumn{2}{c}{Gemini} & \multicolumn{2}{c}{Gemma 4} & \multicolumn{2}{c}{Qwen3.5} & \multirow{2}{*}{\textit{Méd.}} \\
+\cline{2-3}\cline{4-5}\cline{6-7}\cline{9-10}\cline{11-12}\cline{13-14}
+ & Lite & Flash & E4B & 26B & 4B & 35B & & Lite & Flash & E4B & 26B & 4B & 35B & \\
+\hline
+P01 & 100 & 100 & 87 & 100 & 23 & 97 & \textit{84,4} & 100 & 100 & 90 & 100 & 60 & 100 & \textit{91,7} \\
+P02 & 53 & 17 & 57 & 53 & 3 & 0 & \textit{30,6} & 100 & 100 & 67 & 100 & 7 & 23 & \textit{66,1} \\
+P03 & 100 & 100 & 63 & 0 & 7 & 23 & \textit{48,9} & 100 & 100 & 13 & 7 & 3 & 33 & \textit{42,8} \\
+P04 & 100 & 100 & 43 & 100 & 20 & 100 & \textit{77,2} & 100 & 100 & 57 & 100 & 23 & 50 & \textit{71,7} \\
+P05 & 100 & 100 & 0 & 50 & 3 & 43 & \textit{49,4} & 100 & 100 & 20 & 100 & 10 & 63 & \textit{65,6} \\
+P06 & 100 & 100 & 20 & 100 & 13 & 80 & \textit{68,9} & 97 & 100 & 43 & 100 & 73 & 100 & \textit{85,6} \\
+P07 & 100 & 100 & 30 & 100 & 53 & 100 & \textit{80,6} & 100 & 100 & 53 & 100 & 90 & 87 & \textit{88,3} \\
+P08 & 100 & 100 & 13 & 100 & 0 & 20 & \textit{55,6} & 100 & 100 & 40 & 100 & 0 & 50 & \textit{65,0} \\
+P09 & 100 & 100 & 87 & 100 & 87 & 23 & \textit{82,8} & 100 & 100 & 60 & 100 & 90 & 3 & \textit{75,6} \\
+P10 & 100 & 100 & 47 & 100 & 7 & 20 & \textit{62,2} & 100 & 100 & 27 & 100 & 10 & 57 & \textit{65,6} \\
+P11 & 20 & 97 & 0 & 100 & 3 & 20 & \textit{40,0} & 100 & 97 & 0 & 100 & 0 & 13 & \textit{51,7} \\
+P12 & 97 & 100 & 70 & 100 & 23 & 73 & \textit{77,2} & 100 & 100 & 57 & 100 & 3 & 93 & \textit{75,6} \\
+P13 & 100 & 100 & 17 & 100 & 0 & 100 & \textit{69,4} & 100 & 100 & 77 & 100 & 10 & 100 & \textit{81,1} \\
+P14 & 100 & 100 & 63 & 83 & 27 & 77 & \textit{75,0} & 100 & 100 & 33 & 100 & 17 & 73 & \textit{70,6} \\
+P15 & 100 & 100 & 67 & 100 & 93 & 100 & \textit{93,3} & 100 & 100 & 67 & 100 & 97 & 100 & \textit{93,9} \\
+P16 & 100 & 100 & 0 & 100 & 0 & 7 & \textit{51,1} & 100 & 100 & 0 & 87 & 0 & 0 & \textit{47,8} \\
+P17 & 20 & 87 & 0 & 67 & 30 & 23 & \textit{37,8} & 100 & 100 & 0 & 87 & 23 & 50 & \textit{60,0} \\
+P18 & 10 & 20 & 0 & 0 & 0 & 0 & \textit{5,0} & 100 & 100 & 83 & 100 & 0 & 73 & \textit{76,1} \\
+P19 & 17 & 10 & 0 & 0 & 0 & 0 & \textit{4,4} & 100 & 100 & 30 & 100 & 33 & 57 & \textit{70,0} \\
+P20 & 10 & 0 & 0 & 0 & 0 & 0 & \textit{1,7} & 100 & 100 & 67 & 100 & 17 & 20 & \textit{67,2} \\
+P21 & 100 & 100 & 20 & 100 & 7 & 87 & \textit{68,9} & 100 & 100 & 80 & 100 & 33 & 80 & \textit{82,2} \\
+P22 & 100 & 100 & 3 & 100 & 0 & 80 & \textit{63,9} & 100 & 100 & 27 & 100 & 7 & 87 & \textit{70,0} \\
+P23 & 100 & 100 & 33 & 0 & 0 & 47 & \textit{46,7} & 100 & 100 & 20 & 73 & 0 & 37 & \textit{55,0} \\
+P24 & 100 & 97 & 7 & 0 & 0 & 13 & \textit{36,1} & 100 & 100 & 7 & 57 & 7 & 37 & \textit{51,1} \\
+\hline
+Média & 80,3 & 84,4 & 30,3 & 68,9 & 16,7 & 47,2 & \textit{54,6} & 99,9 & 99,9 & 42,4 & 92,1 & 25,6 & 57,8 & \textit{69,6} \\
+(DP) & (3,8) & (3,3) & (5,5) & (4,7) & (6,9) & (6,2) & -- & (0,8) & (0,8) & (7,9) & (4,3) & (7,4) & (8,1) & -- \\
+\hline
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\footnotesize Nota: Leitura igual à da Tabela~\ref{tab:pergunta_bruta}.\\Fonte: Autoria própria.}
+\end{table}

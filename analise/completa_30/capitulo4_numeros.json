@@ -1,0 +1,848 @@
+{
+ "acuracia": {
+  "gemini-3.5-flash-lite|bruta_sem_doc": [
+   79.44,
+   4.5
+  ],
+  "gemini-3.5-flash-lite|bruta_com_doc": [
+   83.47,
+   3.87
+  ],
+  "gemini-3.5-flash-lite|modelada_sem_doc": [
+   80.28,
+   3.78
+  ],
+  "gemini-3.5-flash-lite|modelada_com_doc": [
+   99.86,
+   0.76
+  ],
+  "gemini-3.6-flash|bruta_sem_doc": [
+   81.67,
+   3.88
+  ],
+  "gemini-3.6-flash|bruta_com_doc": [
+   87.22,
+   4.23
+  ],
+  "gemini-3.6-flash|modelada_sem_doc": [
+   84.44,
+   3.27
+  ],
+  "gemini-3.6-flash|modelada_com_doc": [
+   99.86,
+   0.76
+  ],
+  "gemma4:e4b|bruta_sem_doc": [
+   7.64,
+   4.11
+  ],
+  "gemma4:e4b|bruta_com_doc": [
+   11.94,
+   6.54
+  ],
+  "gemma4:e4b|modelada_sem_doc": [
+   30.28,
+   5.46
+  ],
+  "gemma4:e4b|modelada_com_doc": [
+   42.36,
+   7.9
+  ],
+  "gemma4:26b|bruta_sem_doc": [
+   53.33,
+   5.62
+  ],
+  "gemma4:26b|bruta_com_doc": [
+   66.39,
+   5.24
+  ],
+  "gemma4:26b|modelada_sem_doc": [
+   68.89,
+   4.74
+  ],
+  "gemma4:26b|modelada_com_doc": [
+   92.08,
+   4.29
+  ],
+  "qwen3.5:4b|bruta_sem_doc": [
+   5.83,
+   4.04
+  ],
+  "qwen3.5:4b|bruta_com_doc": [
+   13.61,
+   5.78
+  ],
+  "qwen3.5:4b|modelada_sem_doc": [
+   16.67,
+   6.92
+  ],
+  "qwen3.5:4b|modelada_com_doc": [
+   25.56,
+   7.4
+  ],
+  "qwen3.5:35b-a3b|bruta_sem_doc": [
+   30.0,
+   7.04
+  ],
+  "qwen3.5:35b-a3b|bruta_com_doc": [
+   40.14,
+   6.79
+  ],
+  "qwen3.5:35b-a3b|modelada_sem_doc": [
+   47.22,
+   6.22
+  ],
+  "qwen3.5:35b-a3b|modelada_com_doc": [
+   57.78,
+   8.1
+  ]
+ },
+ "efeitos": {
+  "gemini-3.5-flash-lite": {
+   "doc_b": 4.03,
+   "doc_m": 19.58,
+   "cam_s": 0.83,
+   "cam_c": 16.39,
+   "total": 20.42
+  },
+  "gemini-3.6-flash": {
+   "doc_b": 5.56,
+   "doc_m": 15.42,
+   "cam_s": 2.78,
+   "cam_c": 12.64,
+   "total": 18.19
+  },
+  "gemma4:e4b": {
+   "doc_b": 4.31,
+   "doc_m": 12.08,
+   "cam_s": 22.64,
+   "cam_c": 30.42,
+   "total": 34.72
+  },
+  "gemma4:26b": {
+   "doc_b": 13.06,
+   "doc_m": 23.19,
+   "cam_s": 15.56,
+   "cam_c": 25.69,
+   "total": 38.75
+  },
+  "qwen3.5:4b": {
+   "doc_b": 7.78,
+   "doc_m": 8.89,
+   "cam_s": 10.83,
+   "cam_c": 11.94,
+   "total": 19.72
+  },
+  "qwen3.5:35b-a3b": {
+   "doc_b": 10.14,
+   "doc_m": 10.56,
+   "cam_s": 17.22,
+   "cam_c": 17.64,
+   "total": 27.78
+  }
+ },
+ "familias": {
+  "Gemini": {
+   "menor_md": 99.86,
+   "dp_menor_md": 0.76,
+   "maior_b": 81.67,
+   "dp_maior_b": 3.88,
+   "h4": 18.19,
+   "ganho_porte_b": 2.22,
+   "ganho_porte_md": 0.0,
+   "ganho_dados_menor": 20.42,
+   "ganho_dados_maior": 18.19,
+   "h5": 2.22
+  },
+  "Gemma 4": {
+   "menor_md": 42.36,
+   "dp_menor_md": 7.9,
+   "maior_b": 53.33,
+   "dp_maior_b": 5.62,
+   "h4": -10.97,
+   "ganho_porte_b": 45.69,
+   "ganho_porte_md": 49.72,
+   "ganho_dados_menor": 34.72,
+   "ganho_dados_maior": 38.75,
+   "h5": -4.03
+  },
+  "Qwen3.5": {
+   "menor_md": 25.56,
+   "dp_menor_md": 7.4,
+   "maior_b": 30.0,
+   "dp_maior_b": 7.04,
+   "h4": -4.44,
+   "ganho_porte_b": 24.17,
+   "ganho_porte_md": 32.22,
+   "ganho_dados_menor": 19.72,
+   "ganho_dados_maior": 27.78,
+   "h5": -8.06
+  }
+ },
+ "caracteristicas": {
+  "Até 4 tabelas": {
+   "n": 12,
+   "B": {
+    "gemini-3.5-flash-lite": 90.56,
+    "gemini-3.6-flash": 78.61,
+    "gemma4:e4b": 11.67,
+    "gemma4:26b": 64.44,
+    "qwen3.5:4b": 11.11,
+    "qwen3.5:35b-a3b": 38.06
+   },
+   "BD": {
+    "gemini-3.5-flash-lite": 90.0,
+    "gemini-3.6-flash": 86.39,
+    "gemma4:e4b": 16.67,
+    "gemma4:26b": 68.33,
+    "qwen3.5:4b": 26.67,
+    "qwen3.5:35b-a3b": 48.61
+   },
+   "M": {
+    "gemini-3.5-flash-lite": 81.94,
+    "gemini-3.6-flash": 85.28,
+    "gemma4:e4b": 33.33,
+    "gemma4:26b": 79.44,
+    "qwen3.5:4b": 16.67,
+    "qwen3.5:35b-a3b": 52.5
+   },
+   "MD": {
+    "gemini-3.5-flash-lite": 99.72,
+    "gemini-3.6-flash": 100.0,
+    "gemma4:e4b": 50.56,
+    "gemma4:26b": 98.89,
+    "qwen3.5:4b": 28.33,
+    "qwen3.5:35b-a3b": 67.5
+   }
+  },
+  "Mais de 4 tabelas": {
+   "n": 12,
+   "B": {
+    "gemini-3.5-flash-lite": 68.33,
+    "gemini-3.6-flash": 84.72,
+    "gemma4:e4b": 3.61,
+    "gemma4:26b": 42.22,
+    "qwen3.5:4b": 0.56,
+    "qwen3.5:35b-a3b": 21.94
+   },
+   "BD": {
+    "gemini-3.5-flash-lite": 76.94,
+    "gemini-3.6-flash": 88.06,
+    "gemma4:e4b": 7.22,
+    "gemma4:26b": 64.44,
+    "qwen3.5:4b": 0.56,
+    "qwen3.5:35b-a3b": 31.67
+   },
+   "M": {
+    "gemini-3.5-flash-lite": 78.61,
+    "gemini-3.6-flash": 83.61,
+    "gemma4:e4b": 27.22,
+    "gemma4:26b": 58.33,
+    "qwen3.5:4b": 16.67,
+    "qwen3.5:35b-a3b": 41.94
+   },
+   "MD": {
+    "gemini-3.5-flash-lite": 100.0,
+    "gemini-3.6-flash": 99.72,
+    "gemma4:e4b": 34.17,
+    "gemma4:26b": 85.28,
+    "qwen3.5:4b": 22.78,
+    "qwen3.5:35b-a3b": 48.06
+   }
+  },
+  "Relatório": {
+   "n": 12,
+   "B": {
+    "gemini-3.5-flash-lite": 85.56,
+    "gemini-3.6-flash": 85.0,
+    "gemma4:e4b": 8.33,
+    "gemma4:26b": 61.67,
+    "qwen3.5:4b": 9.44,
+    "qwen3.5:35b-a3b": 33.33
+   },
+   "BD": {
+    "gemini-3.5-flash-lite": 86.39,
+    "gemini-3.6-flash": 85.28,
+    "gemma4:e4b": 8.33,
+    "gemma4:26b": 61.94,
+    "qwen3.5:4b": 18.33,
+    "qwen3.5:35b-a3b": 46.11
+   },
+   "M": {
+    "gemini-3.5-flash-lite": 79.72,
+    "gemini-3.6-flash": 91.11,
+    "gemma4:e4b": 33.61,
+    "gemma4:26b": 68.06,
+    "qwen3.5:4b": 25.56,
+    "qwen3.5:35b-a3b": 55.28
+   },
+   "MD": {
+    "gemini-3.5-flash-lite": 100.0,
+    "gemini-3.6-flash": 99.72,
+    "gemma4:e4b": 42.5,
+    "gemma4:26b": 88.89,
+    "qwen3.5:4b": 37.5,
+    "qwen3.5:35b-a3b": 60.28
+   }
+  },
+  "Indicador": {
+   "n": 12,
+   "B": {
+    "gemini-3.5-flash-lite": 73.33,
+    "gemini-3.6-flash": 78.33,
+    "gemma4:e4b": 6.94,
+    "gemma4:26b": 45.0,
+    "qwen3.5:4b": 2.22,
+    "qwen3.5:35b-a3b": 26.67
+   },
+   "BD": {
+    "gemini-3.5-flash-lite": 80.56,
+    "gemini-3.6-flash": 89.17,
+    "gemma4:e4b": 15.56,
+    "gemma4:26b": 70.83,
+    "qwen3.5:4b": 8.89,
+    "qwen3.5:35b-a3b": 34.17
+   },
+   "M": {
+    "gemini-3.5-flash-lite": 80.83,
+    "gemini-3.6-flash": 77.78,
+    "gemma4:e4b": 26.94,
+    "gemma4:26b": 69.72,
+    "qwen3.5:4b": 7.78,
+    "qwen3.5:35b-a3b": 39.17
+   },
+   "MD": {
+    "gemini-3.5-flash-lite": 99.72,
+    "gemini-3.6-flash": 100.0,
+    "gemma4:e4b": 42.22,
+    "gemma4:26b": 95.28,
+    "qwen3.5:4b": 13.61,
+    "qwen3.5:35b-a3b": 55.28
+   }
+  }
+ },
+ "perguntas": {
+  "P01": {
+   "B": 52.22,
+   "BD": 57.78,
+   "M": 84.44,
+   "MD": 91.67
+  },
+  "P02": {
+   "B": 74.44,
+   "BD": 83.33,
+   "M": 30.56,
+   "MD": 66.11
+  },
+  "P03": {
+   "B": 44.44,
+   "BD": 45.56,
+   "M": 48.89,
+   "MD": 42.78
+  },
+  "P04": {
+   "B": 52.78,
+   "BD": 55.56,
+   "M": 77.22,
+   "MD": 71.67
+  },
+  "P05": {
+   "B": 54.44,
+   "BD": 53.89,
+   "M": 49.44,
+   "MD": 65.56
+  },
+  "P06": {
+   "B": 39.44,
+   "BD": 58.89,
+   "M": 68.89,
+   "MD": 85.56
+  },
+  "P07": {
+   "B": 60.0,
+   "BD": 66.67,
+   "M": 80.56,
+   "MD": 88.33
+  },
+  "P08": {
+   "B": 38.33,
+   "BD": 50.0,
+   "M": 55.56,
+   "MD": 65.0
+  },
+  "P09": {
+   "B": 68.89,
+   "BD": 73.89,
+   "M": 82.78,
+   "MD": 75.56
+  },
+  "P10": {
+   "B": 52.78,
+   "BD": 60.0,
+   "M": 62.22,
+   "MD": 65.56
+  },
+  "P11": {
+   "B": 39.44,
+   "BD": 44.44,
+   "M": 40.0,
+   "MD": 51.67
+  },
+  "P12": {
+   "B": 50.56,
+   "BD": 52.78,
+   "M": 77.22,
+   "MD": 75.56
+  },
+  "P13": {
+   "B": 70.0,
+   "BD": 81.11,
+   "M": 69.44,
+   "MD": 81.11
+  },
+  "P14": {
+   "B": 57.22,
+   "BD": 66.11,
+   "M": 75.0,
+   "MD": 70.56
+  },
+  "P15": {
+   "B": 58.89,
+   "BD": 66.67,
+   "M": 93.33,
+   "MD": 93.89
+  },
+  "P16": {
+   "B": 23.33,
+   "BD": 35.0,
+   "M": 51.11,
+   "MD": 47.78
+  },
+  "P17": {
+   "B": 28.33,
+   "BD": 30.0,
+   "M": 37.78,
+   "MD": 60.0
+  },
+  "P18": {
+   "B": 0.56,
+   "BD": 32.22,
+   "M": 5.0,
+   "MD": 76.11
+  },
+  "P19": {
+   "B": 0.56,
+   "BD": 17.78,
+   "M": 4.44,
+   "MD": 70.0
+  },
+  "P20": {
+   "B": 2.78,
+   "BD": 32.78,
+   "M": 1.67,
+   "MD": 67.22
+  },
+  "P21": {
+   "B": 53.89,
+   "BD": 41.67,
+   "M": 68.89,
+   "MD": 82.22
+  },
+  "P22": {
+   "B": 36.67,
+   "BD": 34.44,
+   "M": 63.89,
+   "MD": 70.0
+  },
+  "P23": {
+   "B": 35.56,
+   "BD": 33.33,
+   "M": 46.67,
+   "MD": 55.0
+  },
+  "P24": {
+   "B": 36.11,
+   "BD": 37.22,
+   "M": 36.11,
+   "MD": 51.11
+  }
+ },
+ "tempo_custo": {
+  "gemini-3.5-flash-lite|bruta_sem_doc": {
+   "tempo_mediana_s": 1.372,
+   "custo_total_usd": 1.2745,
+   "custo_por_mil_respostas": 1.77,
+   "custo_por_mil_acertos": 2.228,
+   "acertos": 572
+  },
+  "gemini-3.5-flash-lite|bruta_com_doc": {
+   "tempo_mediana_s": 1.417,
+   "custo_total_usd": 2.5398,
+   "custo_por_mil_respostas": 3.528,
+   "custo_por_mil_acertos": 4.226,
+   "acertos": 601
+  },
+  "gemini-3.5-flash-lite|modelada_sem_doc": {
+   "tempo_mediana_s": 1.214,
+   "custo_total_usd": 0.6959,
+   "custo_por_mil_respostas": 0.967,
+   "custo_por_mil_acertos": 1.204,
+   "acertos": 578
+  },
+  "gemini-3.5-flash-lite|modelada_com_doc": {
+   "tempo_mediana_s": 1.304,
+   "custo_total_usd": 1.3349,
+   "custo_por_mil_respostas": 1.854,
+   "custo_por_mil_acertos": 1.857,
+   "acertos": 719
+  },
+  "gemini-3.6-flash|bruta_sem_doc": {
+   "tempo_mediana_s": 2.316,
+   "custo_total_usd": 5.3275,
+   "custo_por_mil_respostas": 7.399,
+   "custo_por_mil_acertos": 9.06,
+   "acertos": 588
+  },
+  "gemini-3.6-flash|bruta_com_doc": {
+   "tempo_mediana_s": 2.498,
+   "custo_total_usd": 11.6843,
+   "custo_por_mil_respostas": 16.228,
+   "custo_por_mil_acertos": 18.606,
+   "acertos": 628
+  },
+  "gemini-3.6-flash|modelada_sem_doc": {
+   "tempo_mediana_s": 1.96,
+   "custo_total_usd": 2.6079,
+   "custo_por_mil_respostas": 3.622,
+   "custo_por_mil_acertos": 4.289,
+   "acertos": 608
+  },
+  "gemini-3.6-flash|modelada_com_doc": {
+   "tempo_mediana_s": 1.95,
+   "custo_total_usd": 5.8201,
+   "custo_por_mil_respostas": 8.084,
+   "custo_por_mil_acertos": 8.095,
+   "acertos": 719
+  },
+  "gemma4:e4b|bruta_sem_doc": {
+   "tempo_mediana_s": 4.72,
+   "custo_total_usd": 1.0483,
+   "custo_por_mil_respostas": 1.456,
+   "custo_por_mil_acertos": 19.059,
+   "acertos": 55
+  },
+  "gemma4:e4b|bruta_com_doc": {
+   "tempo_mediana_s": 5.175,
+   "custo_total_usd": 1.127,
+   "custo_por_mil_respostas": 1.565,
+   "custo_por_mil_acertos": 13.104,
+   "acertos": 86
+  },
+  "gemma4:e4b|modelada_sem_doc": {
+   "tempo_mediana_s": 3.025,
+   "custo_total_usd": 0.6865,
+   "custo_por_mil_respostas": 0.953,
+   "custo_por_mil_acertos": 3.149,
+   "acertos": 218
+  },
+  "gemma4:e4b|modelada_com_doc": {
+   "tempo_mediana_s": 3.165,
+   "custo_total_usd": 0.701,
+   "custo_por_mil_respostas": 0.974,
+   "custo_por_mil_acertos": 2.298,
+   "acertos": 305
+  },
+  "gemma4:26b|bruta_sem_doc": {
+   "tempo_mediana_s": 4.415,
+   "custo_total_usd": 0.9579,
+   "custo_por_mil_respostas": 1.33,
+   "custo_por_mil_acertos": 2.495,
+   "acertos": 384
+  },
+  "gemma4:26b|bruta_com_doc": {
+   "tempo_mediana_s": 4.57,
+   "custo_total_usd": 0.9556,
+   "custo_por_mil_respostas": 1.327,
+   "custo_por_mil_acertos": 1.999,
+   "acertos": 478
+  },
+  "gemma4:26b|modelada_sem_doc": {
+   "tempo_mediana_s": 3.19,
+   "custo_total_usd": 0.6444,
+   "custo_por_mil_respostas": 0.895,
+   "custo_por_mil_acertos": 1.299,
+   "acertos": 496
+  },
+  "gemma4:26b|modelada_com_doc": {
+   "tempo_mediana_s": 3.45,
+   "custo_total_usd": 0.6903,
+   "custo_por_mil_respostas": 0.959,
+   "custo_por_mil_acertos": 1.041,
+   "acertos": 663
+  },
+  "qwen3.5:4b|bruta_sem_doc": {
+   "tempo_mediana_s": 5.29,
+   "custo_total_usd": 1.274,
+   "custo_por_mil_respostas": 1.769,
+   "custo_por_mil_acertos": 30.334,
+   "acertos": 42
+  },
+  "qwen3.5:4b|bruta_com_doc": {
+   "tempo_mediana_s": 5.47,
+   "custo_total_usd": 1.254,
+   "custo_por_mil_respostas": 1.742,
+   "custo_por_mil_acertos": 12.796,
+   "acertos": 98
+  },
+  "qwen3.5:4b|modelada_sem_doc": {
+   "tempo_mediana_s": 4.11,
+   "custo_total_usd": 0.9352,
+   "custo_por_mil_respostas": 1.299,
+   "custo_por_mil_acertos": 7.794,
+   "acertos": 120
+  },
+  "qwen3.5:4b|modelada_com_doc": {
+   "tempo_mediana_s": 4.09,
+   "custo_total_usd": 0.878,
+   "custo_por_mil_respostas": 1.219,
+   "custo_por_mil_acertos": 4.772,
+   "acertos": 184
+  },
+  "qwen3.5:35b-a3b|bruta_sem_doc": {
+   "tempo_mediana_s": 5.345,
+   "custo_total_usd": 1.2579,
+   "custo_por_mil_respostas": 1.747,
+   "custo_por_mil_acertos": 5.824,
+   "acertos": 216
+  },
+  "qwen3.5:35b-a3b|bruta_com_doc": {
+   "tempo_mediana_s": 5.415,
+   "custo_total_usd": 1.2049,
+   "custo_por_mil_respostas": 1.673,
+   "custo_por_mil_acertos": 4.169,
+   "acertos": 289
+  },
+  "qwen3.5:35b-a3b|modelada_sem_doc": {
+   "tempo_mediana_s": 3.82,
+   "custo_total_usd": 0.8433,
+   "custo_por_mil_respostas": 1.171,
+   "custo_por_mil_acertos": 2.48,
+   "acertos": 340
+  },
+  "qwen3.5:35b-a3b|modelada_com_doc": {
+   "tempo_mediana_s": 4.01,
+   "custo_total_usd": 0.9339,
+   "custo_por_mil_respostas": 1.297,
+   "custo_por_mil_acertos": 2.245,
+   "acertos": 416
+  }
+ },
+ "tempo_extremos": {
+  "gemini-3.6-flash_mais_de_60s": 75,
+  "respostas": 2880
+ },
+ "tipos_por_contexto": {
+  "B": {
+   "Acerto": 1857,
+   "Resultado diferente": 1052,
+   "Erro de esquema": 815,
+   "Erro de dialeto": 383,
+   "Erro de lógica": 150,
+   "SQL ausente ou malformado": 63
+  },
+  "BD": {
+   "Acerto": 2180,
+   "Resultado diferente": 882,
+   "Erro de esquema": 785,
+   "Erro de dialeto": 301,
+   "Erro de lógica": 109,
+   "SQL ausente ou malformado": 63
+  },
+  "M": {
+   "Acerto": 2360,
+   "Resultado diferente": 912,
+   "Erro de esquema": 562,
+   "Erro de dialeto": 183,
+   "Erro de lógica": 262,
+   "SQL ausente ou malformado": 41
+  },
+  "MD": {
+   "Acerto": 3006,
+   "Resultado diferente": 494,
+   "Erro de esquema": 431,
+   "Erro de dialeto": 210,
+   "Erro de lógica": 129,
+   "SQL ausente ou malformado": 50
+  }
+ },
+ "tipos_por_modelo_contexto": {
+  "gemini-3.5-flash-lite|bruta_sem_doc": {
+   "Acerto": 572,
+   "Resultado diferente": 140,
+   "Erro de lógica": 2,
+   "SQL ausente ou malformado": 2,
+   "Erro de esquema": 4
+  },
+  "gemini-3.5-flash-lite|bruta_com_doc": {
+   "Acerto": 601,
+   "Resultado diferente": 111,
+   "Erro de lógica": 1,
+   "Erro de esquema": 4,
+   "SQL ausente ou malformado": 3
+  },
+  "gemini-3.5-flash-lite|modelada_sem_doc": {
+   "Resultado diferente": 128,
+   "Acerto": 578,
+   "Erro de lógica": 13,
+   "Erro de esquema": 1
+  },
+  "gemini-3.5-flash-lite|modelada_com_doc": {
+   "Acerto": 719,
+   "Erro de esquema": 1
+  },
+  "gemini-3.6-flash|bruta_sem_doc": {
+   "Acerto": 588,
+   "Resultado diferente": 126,
+   "Erro de esquema": 6
+  },
+  "gemini-3.6-flash|bruta_com_doc": {
+   "Acerto": 628,
+   "Resultado diferente": 80,
+   "Erro de esquema": 12
+  },
+  "gemini-3.6-flash|modelada_sem_doc": {
+   "Resultado diferente": 95,
+   "Acerto": 608,
+   "Erro de lógica": 16,
+   "Erro de esquema": 1
+  },
+  "gemini-3.6-flash|modelada_com_doc": {
+   "Acerto": 719,
+   "Resultado diferente": 1
+  },
+  "gemma4:e4b|bruta_sem_doc": {
+   "Acerto": 55,
+   "Erro de dialeto": 363,
+   "Erro de esquema": 147,
+   "Resultado diferente": 125,
+   "Erro de lógica": 24,
+   "SQL ausente ou malformado": 6
+  },
+  "gemma4:e4b|bruta_com_doc": {
+   "Acerto": 86,
+   "Erro de dialeto": 284,
+   "Resultado diferente": 153,
+   "Erro de esquema": 171,
+   "Erro de lógica": 19,
+   "SQL ausente ou malformado": 7
+  },
+  "gemma4:e4b|modelada_sem_doc": {
+   "Resultado diferente": 180,
+   "Erro de esquema": 110,
+   "Acerto": 218,
+   "Erro de lógica": 29,
+   "Erro de dialeto": 177,
+   "SQL ausente ou malformado": 6
+  },
+  "gemma4:e4b|modelada_com_doc": {
+   "Erro de dialeto": 207,
+   "Erro de esquema": 69,
+   "Acerto": 305,
+   "Resultado diferente": 121,
+   "Erro de lógica": 15,
+   "SQL ausente ou malformado": 3
+  },
+  "gemma4:26b|bruta_sem_doc": {
+   "Acerto": 384,
+   "Erro de lógica": 81,
+   "Resultado diferente": 213,
+   "Erro de esquema": 41,
+   "Erro de dialeto": 1
+  },
+  "gemma4:26b|bruta_com_doc": {
+   "Acerto": 478,
+   "Erro de lógica": 50,
+   "Resultado diferente": 165,
+   "Erro de esquema": 17,
+   "SQL ausente ou malformado": 6,
+   "Erro de dialeto": 4
+  },
+  "gemma4:26b|modelada_sem_doc": {
+   "Resultado diferente": 130,
+   "Erro de lógica": 89,
+   "Acerto": 496,
+   "SQL ausente ou malformado": 1,
+   "Erro de esquema": 4
+  },
+  "gemma4:26b|modelada_com_doc": {
+   "Acerto": 663,
+   "Erro de lógica": 31,
+   "Erro de esquema": 4,
+   "Resultado diferente": 20,
+   "SQL ausente ou malformado": 2
+  },
+  "qwen3.5:4b|bruta_sem_doc": {
+   "Resultado diferente": 164,
+   "Erro de esquema": 450,
+   "Acerto": 42,
+   "Erro de lógica": 20,
+   "SQL ausente ou malformado": 26,
+   "Erro de dialeto": 18
+  },
+  "qwen3.5:4b|bruta_com_doc": {
+   "Erro de esquema": 432,
+   "Erro de dialeto": 11,
+   "Erro de lógica": 27,
+   "Acerto": 98,
+   "SQL ausente ou malformado": 30,
+   "Resultado diferente": 122
+  },
+  "qwen3.5:4b|modelada_sem_doc": {
+   "Resultado diferente": 196,
+   "Erro de esquema": 309,
+   "Erro de lógica": 75,
+   "Acerto": 120,
+   "SQL ausente ou malformado": 15,
+   "Erro de dialeto": 5
+  },
+  "qwen3.5:4b|modelada_com_doc": {
+   "Erro de esquema": 221,
+   "Resultado diferente": 232,
+   "Erro de lógica": 63,
+   "Acerto": 184,
+   "SQL ausente ou malformado": 17,
+   "Erro de dialeto": 3
+  },
+  "qwen3.5:35b-a3b|bruta_sem_doc": {
+   "Acerto": 216,
+   "Erro de esquema": 167,
+   "Resultado diferente": 284,
+   "Erro de lógica": 23,
+   "SQL ausente ou malformado": 29,
+   "Erro de dialeto": 1
+  },
+  "qwen3.5:35b-a3b|bruta_com_doc": {
+   "Acerto": 289,
+   "Erro de esquema": 149,
+   "Resultado diferente": 251,
+   "SQL ausente ou malformado": 17,
+   "Erro de lógica": 12,
+   "Erro de dialeto": 2
+  },
+  "qwen3.5:35b-a3b|modelada_sem_doc": {
+   "Erro de esquema": 137,
+   "Erro de lógica": 40,
+   "Resultado diferente": 183,
+   "Acerto": 340,
+   "SQL ausente ou malformado": 19,
+   "Erro de dialeto": 1
+  },
+  "qwen3.5:35b-a3b|modelada_com_doc": {
+   "Erro de esquema": 136,
+   "Acerto": 416,
+   "Resultado diferente": 120,
+   "Erro de lógica": 20,
+   "SQL ausente ou malformado": 28
+  }
+ }
+}

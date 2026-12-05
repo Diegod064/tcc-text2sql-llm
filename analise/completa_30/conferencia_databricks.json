@@ -1,0 +1,1139 @@
+{
+ "base": {
+  "pedidos": "31465",
+  "primeiro": "2022-05-30",
+  "ultimo": "2025-06-29"
+ },
+ "gabaritos": {
+  "P01": {
+   "bruta_ok": true,
+   "modelada_ok": true,
+   "camadas_iguais": true,
+   "igual_guardado": true,
+   "linhas": 11
+  },
+  "P02": {
+   "bruta_ok": true,
+   "modelada_ok": true,
+   "camadas_iguais": true,
+   "igual_guardado": true,
+   "linhas": 1
+  },
+  "P03": {
+   "bruta_ok": true,
+   "modelada_ok": true,
+   "camadas_iguais": true,
+   "igual_guardado": true,
+   "linhas": 4
+  },
+  "P04": {
+   "bruta_ok": true,
+   "modelada_ok": true,
+   "camadas_iguais": true,
+   "igual_guardado": true,
+   "linhas": 4
+  },
+  "P05": {
+   "bruta_ok": true,
+   "modelada_ok": true,
+   "camadas_iguais": true,
+   "igual_guardado": true,
+   "linhas": 7
+  },
+  "P06": {
+   "bruta_ok": true,
+   "modelada_ok": true,
+   "camadas_iguais": true,
+   "igual_guardado": true,
+   "linhas": 6
+  },
+  "P07": {
+   "bruta_ok": true,
+   "modelada_ok": true,
+   "camadas_iguais": true,
+   "igual_guardado": true,
+   "linhas": 5
+  },
+  "P08": {
+   "bruta_ok": true,
+   "modelada_ok": true,
+   "camadas_iguais": true,
+   "igual_guardado": true,
+   "linhas": 6
+  },
+  "P09": {
+   "bruta_ok": true,
+   "modelada_ok": true,
+   "camadas_iguais": true,
+   "igual_guardado": true,
+   "linhas": 1
+  },
+  "P10": {
+   "bruta_ok": true,
+   "modelada_ok": true,
+   "camadas_iguais": true,
+   "igual_guardado": true,
+   "linhas": 3
+  },
+  "P11": {
+   "bruta_ok": true,
+   "modelada_ok": true,
+   "camadas_iguais": true,
+   "igual_guardado": true,
+   "linhas": 1
+  },
+  "P12": {
+   "bruta_ok": true,
+   "modelada_ok": true,
+   "camadas_iguais": true,
+   "igual_guardado": true,
+   "linhas": 4
+  },
+  "P13": {
+   "bruta_ok": true,
+   "modelada_ok": true,
+   "camadas_iguais": true,
+   "igual_guardado": true,
+   "linhas": 5
+  },
+  "P14": {
+   "bruta_ok": true,
+   "modelada_ok": true,
+   "camadas_iguais": true,
+   "igual_guardado": true,
+   "linhas": 6
+  },
+  "P15": {
+   "bruta_ok": true,
+   "modelada_ok": true,
+   "camadas_iguais": true,
+   "igual_guardado": true,
+   "linhas": 4
+  },
+  "P16": {
+   "bruta_ok": true,
+   "modelada_ok": true,
+   "camadas_iguais": true,
+   "igual_guardado": true,
+   "linhas": 10
+  },
+  "P17": {
+   "bruta_ok": true,
+   "modelada_ok": true,
+   "camadas_iguais": true,
+   "igual_guardado": true,
+   "linhas": 1
+  },
+  "P18": {
+   "bruta_ok": true,
+   "modelada_ok": true,
+   "camadas_iguais": true,
+   "igual_guardado": true,
+   "linhas": 1
+  },
+  "P19": {
+   "bruta_ok": true,
+   "modelada_ok": true,
+   "camadas_iguais": true,
+   "igual_guardado": true,
+   "linhas": 3
+  },
+  "P20": {
+   "bruta_ok": true,
+   "modelada_ok": true,
+   "camadas_iguais": true,
+   "igual_guardado": true,
+   "linhas": 1
+  },
+  "P21": {
+   "bruta_ok": true,
+   "modelada_ok": true,
+   "camadas_iguais": true,
+   "igual_guardado": true,
+   "linhas": 3
+  },
+  "P22": {
+   "bruta_ok": true,
+   "modelada_ok": true,
+   "camadas_iguais": true,
+   "igual_guardado": true,
+   "linhas": 5
+  },
+  "P23": {
+   "bruta_ok": true,
+   "modelada_ok": true,
+   "camadas_iguais": true,
+   "igual_guardado": true,
+   "linhas": 17
+  },
+  "P24": {
+   "bruta_ok": true,
+   "modelada_ok": true,
+   "camadas_iguais": true,
+   "igual_guardado": true,
+   "linhas": 17
+  }
+ },
+ "reavaliacao": [
+  {
+   "chave": "gemini-3.5-flash-lite|P05|bruta_com_doc|3",
+   "modelo": "gemini-3.5-flash-lite",
+   "contexto": "bruta_com_doc",
+   "pergunta": "P05",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemini-3.5-flash-lite|P20|bruta_com_doc|8",
+   "modelo": "gemini-3.5-flash-lite",
+   "contexto": "bruta_com_doc",
+   "pergunta": "P20",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemini-3.5-flash-lite|P02|bruta_com_doc|8",
+   "modelo": "gemini-3.5-flash-lite",
+   "contexto": "bruta_com_doc",
+   "pergunta": "P02",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemini-3.5-flash-lite|P12|bruta_com_doc|19",
+   "modelo": "gemini-3.5-flash-lite",
+   "contexto": "bruta_com_doc",
+   "pergunta": "P12",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemini-3.5-flash-lite|P12|bruta_sem_doc|7",
+   "modelo": "gemini-3.5-flash-lite",
+   "contexto": "bruta_sem_doc",
+   "pergunta": "P12",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemini-3.5-flash-lite|P11|bruta_sem_doc|15",
+   "modelo": "gemini-3.5-flash-lite",
+   "contexto": "bruta_sem_doc",
+   "pergunta": "P11",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemini-3.5-flash-lite|P04|bruta_sem_doc|11",
+   "modelo": "gemini-3.5-flash-lite",
+   "contexto": "bruta_sem_doc",
+   "pergunta": "P04",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": false,
+   "confere": true
+  },
+  {
+   "chave": "gemini-3.5-flash-lite|P23|bruta_sem_doc|27",
+   "modelo": "gemini-3.5-flash-lite",
+   "contexto": "bruta_sem_doc",
+   "pergunta": "P23",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemini-3.5-flash-lite|P23|modelada_com_doc|20",
+   "modelo": "gemini-3.5-flash-lite",
+   "contexto": "modelada_com_doc",
+   "pergunta": "P23",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemini-3.5-flash-lite|P22|modelada_com_doc|4",
+   "modelo": "gemini-3.5-flash-lite",
+   "contexto": "modelada_com_doc",
+   "pergunta": "P22",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemini-3.5-flash-lite|P24|modelada_com_doc|10",
+   "modelo": "gemini-3.5-flash-lite",
+   "contexto": "modelada_com_doc",
+   "pergunta": "P24",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemini-3.5-flash-lite|P06|modelada_com_doc|30",
+   "modelo": "gemini-3.5-flash-lite",
+   "contexto": "modelada_com_doc",
+   "pergunta": "P06",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemini-3.5-flash-lite|P11|modelada_sem_doc|27",
+   "modelo": "gemini-3.5-flash-lite",
+   "contexto": "modelada_sem_doc",
+   "pergunta": "P11",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": false,
+   "confere": true
+  },
+  {
+   "chave": "gemini-3.5-flash-lite|P01|modelada_sem_doc|10",
+   "modelo": "gemini-3.5-flash-lite",
+   "contexto": "modelada_sem_doc",
+   "pergunta": "P01",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemini-3.5-flash-lite|P23|modelada_sem_doc|26",
+   "modelo": "gemini-3.5-flash-lite",
+   "contexto": "modelada_sem_doc",
+   "pergunta": "P23",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemini-3.5-flash-lite|P08|modelada_sem_doc|10",
+   "modelo": "gemini-3.5-flash-lite",
+   "contexto": "modelada_sem_doc",
+   "pergunta": "P08",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemini-3.6-flash|P04|bruta_com_doc|2",
+   "modelo": "gemini-3.6-flash",
+   "contexto": "bruta_com_doc",
+   "pergunta": "P04",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemini-3.6-flash|P23|bruta_com_doc|13",
+   "modelo": "gemini-3.6-flash",
+   "contexto": "bruta_com_doc",
+   "pergunta": "P23",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemini-3.6-flash|P09|bruta_com_doc|1",
+   "modelo": "gemini-3.6-flash",
+   "contexto": "bruta_com_doc",
+   "pergunta": "P09",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": false,
+   "confere": true
+  },
+  {
+   "chave": "gemini-3.6-flash|P12|bruta_com_doc|28",
+   "modelo": "gemini-3.6-flash",
+   "contexto": "bruta_com_doc",
+   "pergunta": "P12",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemini-3.6-flash|P22|bruta_sem_doc|22",
+   "modelo": "gemini-3.6-flash",
+   "contexto": "bruta_sem_doc",
+   "pergunta": "P22",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemini-3.6-flash|P13|bruta_sem_doc|6",
+   "modelo": "gemini-3.6-flash",
+   "contexto": "bruta_sem_doc",
+   "pergunta": "P13",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemini-3.6-flash|P10|bruta_sem_doc|10",
+   "modelo": "gemini-3.6-flash",
+   "contexto": "bruta_sem_doc",
+   "pergunta": "P10",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemini-3.6-flash|P03|bruta_sem_doc|23",
+   "modelo": "gemini-3.6-flash",
+   "contexto": "bruta_sem_doc",
+   "pergunta": "P03",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemini-3.6-flash|P20|modelada_com_doc|30",
+   "modelo": "gemini-3.6-flash",
+   "contexto": "modelada_com_doc",
+   "pergunta": "P20",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemini-3.6-flash|P18|modelada_com_doc|25",
+   "modelo": "gemini-3.6-flash",
+   "contexto": "modelada_com_doc",
+   "pergunta": "P18",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemini-3.6-flash|P20|modelada_com_doc|22",
+   "modelo": "gemini-3.6-flash",
+   "contexto": "modelada_com_doc",
+   "pergunta": "P20",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemini-3.6-flash|P22|modelada_com_doc|16",
+   "modelo": "gemini-3.6-flash",
+   "contexto": "modelada_com_doc",
+   "pergunta": "P22",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemini-3.6-flash|P01|modelada_sem_doc|6",
+   "modelo": "gemini-3.6-flash",
+   "contexto": "modelada_sem_doc",
+   "pergunta": "P01",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemini-3.6-flash|P03|modelada_sem_doc|22",
+   "modelo": "gemini-3.6-flash",
+   "contexto": "modelada_sem_doc",
+   "pergunta": "P03",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemini-3.6-flash|P07|modelada_sem_doc|5",
+   "modelo": "gemini-3.6-flash",
+   "contexto": "modelada_sem_doc",
+   "pergunta": "P07",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemini-3.6-flash|P14|modelada_sem_doc|23",
+   "modelo": "gemini-3.6-flash",
+   "contexto": "modelada_sem_doc",
+   "pergunta": "P14",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemma4:26b|P12|bruta_com_doc|14",
+   "modelo": "gemma4:26b",
+   "contexto": "bruta_com_doc",
+   "pergunta": "P12",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemma4:26b|P07|bruta_com_doc|6",
+   "modelo": "gemma4:26b",
+   "contexto": "bruta_com_doc",
+   "pergunta": "P07",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemma4:26b|P07|bruta_com_doc|19",
+   "modelo": "gemma4:26b",
+   "contexto": "bruta_com_doc",
+   "pergunta": "P07",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemma4:26b|P03|bruta_com_doc|16",
+   "modelo": "gemma4:26b",
+   "contexto": "bruta_com_doc",
+   "pergunta": "P03",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": false,
+   "confere": true
+  },
+  {
+   "chave": "gemma4:26b|P08|bruta_sem_doc|19",
+   "modelo": "gemma4:26b",
+   "contexto": "bruta_sem_doc",
+   "pergunta": "P08",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemma4:26b|P07|bruta_sem_doc|4",
+   "modelo": "gemma4:26b",
+   "contexto": "bruta_sem_doc",
+   "pergunta": "P07",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemma4:26b|P12|bruta_sem_doc|30",
+   "modelo": "gemma4:26b",
+   "contexto": "bruta_sem_doc",
+   "pergunta": "P12",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemma4:26b|P04|bruta_sem_doc|13",
+   "modelo": "gemma4:26b",
+   "contexto": "bruta_sem_doc",
+   "pergunta": "P04",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": false,
+   "confere": true
+  },
+  {
+   "chave": "gemma4:26b|P09|modelada_com_doc|4",
+   "modelo": "gemma4:26b",
+   "contexto": "modelada_com_doc",
+   "pergunta": "P09",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemma4:26b|P21|modelada_com_doc|11",
+   "modelo": "gemma4:26b",
+   "contexto": "modelada_com_doc",
+   "pergunta": "P21",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemma4:26b|P11|modelada_com_doc|26",
+   "modelo": "gemma4:26b",
+   "contexto": "modelada_com_doc",
+   "pergunta": "P11",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemma4:26b|P10|modelada_com_doc|2",
+   "modelo": "gemma4:26b",
+   "contexto": "modelada_com_doc",
+   "pergunta": "P10",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemma4:26b|P20|modelada_sem_doc|17",
+   "modelo": "gemma4:26b",
+   "contexto": "modelada_sem_doc",
+   "pergunta": "P20",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemma4:26b|P05|modelada_sem_doc|21",
+   "modelo": "gemma4:26b",
+   "contexto": "modelada_sem_doc",
+   "pergunta": "P05",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemma4:26b|P03|modelada_sem_doc|18",
+   "modelo": "gemma4:26b",
+   "contexto": "modelada_sem_doc",
+   "pergunta": "P03",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": false,
+   "confere": true
+  },
+  {
+   "chave": "gemma4:26b|P22|modelada_sem_doc|18",
+   "modelo": "gemma4:26b",
+   "contexto": "modelada_sem_doc",
+   "pergunta": "P22",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemma4:e4b|P23|bruta_com_doc|30",
+   "modelo": "gemma4:e4b",
+   "contexto": "bruta_com_doc",
+   "pergunta": "P23",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": false,
+   "confere": true
+  },
+  {
+   "chave": "gemma4:e4b|P10|bruta_com_doc|19",
+   "modelo": "gemma4:e4b",
+   "contexto": "bruta_com_doc",
+   "pergunta": "P10",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": false,
+   "confere": true
+  },
+  {
+   "chave": "gemma4:e4b|P16|bruta_com_doc|18",
+   "modelo": "gemma4:e4b",
+   "contexto": "bruta_com_doc",
+   "pergunta": "P16",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": false,
+   "confere": true
+  },
+  {
+   "chave": "gemma4:e4b|P19|bruta_com_doc|19",
+   "modelo": "gemma4:e4b",
+   "contexto": "bruta_com_doc",
+   "pergunta": "P19",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemma4:e4b|P12|bruta_sem_doc|10",
+   "modelo": "gemma4:e4b",
+   "contexto": "bruta_sem_doc",
+   "pergunta": "P12",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": false,
+   "confere": true
+  },
+  {
+   "chave": "gemma4:e4b|P05|bruta_sem_doc|17",
+   "modelo": "gemma4:e4b",
+   "contexto": "bruta_sem_doc",
+   "pergunta": "P05",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemma4:e4b|P10|bruta_sem_doc|28",
+   "modelo": "gemma4:e4b",
+   "contexto": "bruta_sem_doc",
+   "pergunta": "P10",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemma4:e4b|P02|bruta_sem_doc|21",
+   "modelo": "gemma4:e4b",
+   "contexto": "bruta_sem_doc",
+   "pergunta": "P02",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": false,
+   "confere": true
+  },
+  {
+   "chave": "gemma4:e4b|P13|modelada_com_doc|22",
+   "modelo": "gemma4:e4b",
+   "contexto": "modelada_com_doc",
+   "pergunta": "P13",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": false,
+   "confere": true
+  },
+  {
+   "chave": "gemma4:e4b|P02|modelada_com_doc|4",
+   "modelo": "gemma4:e4b",
+   "contexto": "modelada_com_doc",
+   "pergunta": "P02",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemma4:e4b|P19|modelada_com_doc|3",
+   "modelo": "gemma4:e4b",
+   "contexto": "modelada_com_doc",
+   "pergunta": "P19",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemma4:e4b|P16|modelada_com_doc|4",
+   "modelo": "gemma4:e4b",
+   "contexto": "modelada_com_doc",
+   "pergunta": "P16",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": false,
+   "confere": true
+  },
+  {
+   "chave": "gemma4:e4b|P19|modelada_sem_doc|7",
+   "modelo": "gemma4:e4b",
+   "contexto": "modelada_sem_doc",
+   "pergunta": "P19",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": false,
+   "confere": true
+  },
+  {
+   "chave": "gemma4:e4b|P07|modelada_sem_doc|7",
+   "modelo": "gemma4:e4b",
+   "contexto": "modelada_sem_doc",
+   "pergunta": "P07",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemma4:e4b|P15|modelada_sem_doc|14",
+   "modelo": "gemma4:e4b",
+   "contexto": "modelada_sem_doc",
+   "pergunta": "P15",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "gemma4:e4b|P07|modelada_sem_doc|15",
+   "modelo": "gemma4:e4b",
+   "contexto": "modelada_sem_doc",
+   "pergunta": "P07",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "qwen3.5:35b-a3b|P18|bruta_com_doc|2",
+   "modelo": "qwen3.5:35b-a3b",
+   "contexto": "bruta_com_doc",
+   "pergunta": "P18",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "qwen3.5:35b-a3b|P06|bruta_com_doc|12",
+   "modelo": "qwen3.5:35b-a3b",
+   "contexto": "bruta_com_doc",
+   "pergunta": "P06",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "qwen3.5:35b-a3b|P23|bruta_com_doc|7",
+   "modelo": "qwen3.5:35b-a3b",
+   "contexto": "bruta_com_doc",
+   "pergunta": "P23",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": false,
+   "confere": true
+  },
+  {
+   "chave": "qwen3.5:35b-a3b|P04|bruta_com_doc|23",
+   "modelo": "qwen3.5:35b-a3b",
+   "contexto": "bruta_com_doc",
+   "pergunta": "P04",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "qwen3.5:35b-a3b|P15|bruta_sem_doc|17",
+   "modelo": "qwen3.5:35b-a3b",
+   "contexto": "bruta_sem_doc",
+   "pergunta": "P15",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "qwen3.5:35b-a3b|P08|bruta_sem_doc|7",
+   "modelo": "qwen3.5:35b-a3b",
+   "contexto": "bruta_sem_doc",
+   "pergunta": "P08",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "qwen3.5:35b-a3b|P03|bruta_sem_doc|27",
+   "modelo": "qwen3.5:35b-a3b",
+   "contexto": "bruta_sem_doc",
+   "pergunta": "P03",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": false,
+   "confere": true
+  },
+  {
+   "chave": "qwen3.5:35b-a3b|P01|bruta_sem_doc|13",
+   "modelo": "qwen3.5:35b-a3b",
+   "contexto": "bruta_sem_doc",
+   "pergunta": "P01",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "qwen3.5:35b-a3b|P03|modelada_com_doc|13",
+   "modelo": "qwen3.5:35b-a3b",
+   "contexto": "modelada_com_doc",
+   "pergunta": "P03",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": false,
+   "confere": true
+  },
+  {
+   "chave": "qwen3.5:35b-a3b|P14|modelada_com_doc|6",
+   "modelo": "qwen3.5:35b-a3b",
+   "contexto": "modelada_com_doc",
+   "pergunta": "P14",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "qwen3.5:35b-a3b|P17|modelada_com_doc|22",
+   "modelo": "qwen3.5:35b-a3b",
+   "contexto": "modelada_com_doc",
+   "pergunta": "P17",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "qwen3.5:35b-a3b|P22|modelada_com_doc|23",
+   "modelo": "qwen3.5:35b-a3b",
+   "contexto": "modelada_com_doc",
+   "pergunta": "P22",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "qwen3.5:35b-a3b|P22|modelada_sem_doc|29",
+   "modelo": "qwen3.5:35b-a3b",
+   "contexto": "modelada_sem_doc",
+   "pergunta": "P22",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "qwen3.5:35b-a3b|P06|modelada_sem_doc|10",
+   "modelo": "qwen3.5:35b-a3b",
+   "contexto": "modelada_sem_doc",
+   "pergunta": "P06",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "qwen3.5:35b-a3b|P09|modelada_sem_doc|9",
+   "modelo": "qwen3.5:35b-a3b",
+   "contexto": "modelada_sem_doc",
+   "pergunta": "P09",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": false,
+   "confere": true
+  },
+  {
+   "chave": "qwen3.5:35b-a3b|P08|modelada_sem_doc|15",
+   "modelo": "qwen3.5:35b-a3b",
+   "contexto": "modelada_sem_doc",
+   "pergunta": "P08",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": false,
+   "confere": true
+  },
+  {
+   "chave": "qwen3.5:4b|P21|bruta_com_doc|7",
+   "modelo": "qwen3.5:4b",
+   "contexto": "bruta_com_doc",
+   "pergunta": "P21",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": false,
+   "confere": true
+  },
+  {
+   "chave": "qwen3.5:4b|P16|bruta_com_doc|7",
+   "modelo": "qwen3.5:4b",
+   "contexto": "bruta_com_doc",
+   "pergunta": "P16",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": false,
+   "confere": true
+  },
+  {
+   "chave": "qwen3.5:4b|P12|bruta_com_doc|22",
+   "modelo": "qwen3.5:4b",
+   "contexto": "bruta_com_doc",
+   "pergunta": "P12",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": false,
+   "confere": true
+  },
+  {
+   "chave": "qwen3.5:4b|P22|bruta_com_doc|6",
+   "modelo": "qwen3.5:4b",
+   "contexto": "bruta_com_doc",
+   "pergunta": "P22",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": false,
+   "confere": true
+  },
+  {
+   "chave": "qwen3.5:4b|P07|bruta_sem_doc|3",
+   "modelo": "qwen3.5:4b",
+   "contexto": "bruta_sem_doc",
+   "pergunta": "P07",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": false,
+   "confere": true
+  },
+  {
+   "chave": "qwen3.5:4b|P03|bruta_sem_doc|16",
+   "modelo": "qwen3.5:4b",
+   "contexto": "bruta_sem_doc",
+   "pergunta": "P03",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": false,
+   "confere": true
+  },
+  {
+   "chave": "qwen3.5:4b|P18|bruta_sem_doc|30",
+   "modelo": "qwen3.5:4b",
+   "contexto": "bruta_sem_doc",
+   "pergunta": "P18",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": false,
+   "confere": true
+  },
+  {
+   "chave": "qwen3.5:4b|P10|bruta_sem_doc|7",
+   "modelo": "qwen3.5:4b",
+   "contexto": "bruta_sem_doc",
+   "pergunta": "P10",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": false,
+   "confere": true
+  },
+  {
+   "chave": "qwen3.5:4b|P07|modelada_com_doc|5",
+   "modelo": "qwen3.5:4b",
+   "contexto": "modelada_com_doc",
+   "pergunta": "P07",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "qwen3.5:4b|P07|modelada_com_doc|16",
+   "modelo": "qwen3.5:4b",
+   "contexto": "modelada_com_doc",
+   "pergunta": "P07",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "qwen3.5:4b|P02|modelada_com_doc|4",
+   "modelo": "qwen3.5:4b",
+   "contexto": "modelada_com_doc",
+   "pergunta": "P02",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "qwen3.5:4b|P09|modelada_com_doc|11",
+   "modelo": "qwen3.5:4b",
+   "contexto": "modelada_com_doc",
+   "pergunta": "P09",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "qwen3.5:4b|P05|modelada_sem_doc|25",
+   "modelo": "qwen3.5:4b",
+   "contexto": "modelada_sem_doc",
+   "pergunta": "P05",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": false,
+   "confere": true
+  },
+  {
+   "chave": "qwen3.5:4b|P13|modelada_sem_doc|23",
+   "modelo": "qwen3.5:4b",
+   "contexto": "modelada_sem_doc",
+   "pergunta": "P13",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "qwen3.5:4b|P09|modelada_sem_doc|18",
+   "modelo": "qwen3.5:4b",
+   "contexto": "modelada_sem_doc",
+   "pergunta": "P09",
+   "acerto_registrado": 1,
+   "acerto_agora": 1,
+   "executou_agora": true,
+   "confere": true
+  },
+  {
+   "chave": "qwen3.5:4b|P13|modelada_sem_doc|2",
+   "modelo": "qwen3.5:4b",
+   "contexto": "modelada_sem_doc",
+   "pergunta": "P13",
+   "acerto_registrado": 0,
+   "acerto_agora": 0,
+   "executou_agora": true,
+   "confere": true
+  }
+ ]
+}

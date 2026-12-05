@@ -1,0 +1,48 @@
+\begin{table}[H]
+\centering
+\caption{Taxa de acerto média por característica das perguntas e por modelo (\%).}
+\label{tab:caracteristicas}
+\footnotesize
+\begin{tabular}{lcccc}
+\hline
+Perguntas e modelo & B & BD & M & MD \\
+\hline
+\multicolumn{5}{l}{\textbf{Até 4 tabelas (12 perguntas)}} \\
+\quad Gemini 3.5 Flash-Lite & 90,6 & 90,0 & 81,9 & \textbf{99,7} \\
+\quad Gemini 3.6 Flash & 78,6 & 86,4 & 85,3 & \textbf{100,0} \\
+\quad Gemma 4 E4B & 11,7 & 16,7 & 33,3 & \textbf{50,6} \\
+\quad Gemma 4 26B-A4B & 64,4 & 68,3 & 79,4 & \textbf{98,9} \\
+\quad Qwen3.5 4B & 11,1 & 26,7 & 16,7 & \textbf{28,3} \\
+\quad Qwen3.5 35B-A3B & 38,1 & 48,6 & 52,5 & \textbf{67,5} \\
+\quad \textit{Média dos seis} & \textit{49,1} & \textit{56,1} & \textit{58,2} & \textbf{\textit{74,2}} \\
+\hline
+\multicolumn{5}{l}{\textbf{Mais de 4 tabelas (12 perguntas)}} \\
+\quad Gemini 3.5 Flash-Lite & 68,3 & 76,9 & 78,6 & \textbf{100,0} \\
+\quad Gemini 3.6 Flash & 84,7 & 88,1 & 83,6 & \textbf{99,7} \\
+\quad Gemma 4 E4B & 3,6 & 7,2 & 27,2 & \textbf{34,2} \\
+\quad Gemma 4 26B-A4B & 42,2 & 64,4 & 58,3 & \textbf{85,3} \\
+\quad Qwen3.5 4B & 0,6 & 0,6 & 16,7 & \textbf{22,8} \\
+\quad Qwen3.5 35B-A3B & 21,9 & 31,7 & 41,9 & \textbf{48,1} \\
+\quad \textit{Média dos seis} & \textit{36,9} & \textit{44,8} & \textit{51,1} & \textbf{\textit{65,0}} \\
+\hline
+\multicolumn{5}{l}{\textbf{Relatório (12 perguntas)}} \\
+\quad Gemini 3.5 Flash-Lite & 85,6 & 86,4 & 79,7 & \textbf{100,0} \\
+\quad Gemini 3.6 Flash & 85,0 & 85,3 & 91,1 & \textbf{99,7} \\
+\quad Gemma 4 E4B & 8,3 & 8,3 & 33,6 & \textbf{42,5} \\
+\quad Gemma 4 26B-A4B & 61,7 & 61,9 & 68,1 & \textbf{88,9} \\
+\quad Qwen3.5 4B & 9,4 & 18,3 & 25,6 & \textbf{37,5} \\
+\quad Qwen3.5 35B-A3B & 33,3 & 46,1 & 55,3 & \textbf{60,3} \\
+\quad \textit{Média dos seis} & \textit{47,2} & \textit{51,1} & \textit{58,9} & \textbf{\textit{71,5}} \\
+\hline
+\multicolumn{5}{l}{\textbf{Indicador (12 perguntas)}} \\
+\quad Gemini 3.5 Flash-Lite & 73,3 & 80,6 & 80,8 & \textbf{99,7} \\
+\quad Gemini 3.6 Flash & 78,3 & 89,2 & 77,8 & \textbf{100,0} \\
+\quad Gemma 4 E4B & 6,9 & 15,6 & 26,9 & \textbf{42,2} \\
+\quad Gemma 4 26B-A4B & 45,0 & 70,8 & 69,7 & \textbf{95,3} \\
+\quad Qwen3.5 4B & 2,2 & 8,9 & 7,8 & \textbf{13,6} \\
+\quad Qwen3.5 35B-A3B & 26,7 & 34,2 & 39,2 & \textbf{55,3} \\
+\quad \textit{Média dos seis} & \textit{38,8} & \textit{49,9} & \textit{50,4} & \textbf{\textit{67,7}} \\
+\hline
+\end{tabular}
+\par\smallskip\parbox{\linewidth}{\footnotesize Nota: Número de tabelas contado no gabarito da camada bruta. Média simples das taxas de acerto das perguntas de cada grupo; em itálico, a média dos seis modelos; em negrito, o maior valor de cada linha.\\Fonte: Autoria própria.}
+\end{table}

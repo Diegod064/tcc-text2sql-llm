@@ -1,0 +1,146 @@
+{
+ "gemini-3.5-flash-lite|B": {
+  "n": 720,
+  "min": 3582,
+  "mediana": 3615.5,
+  "max": 3692
+ },
+ "gemini-3.5-flash-lite|BD": {
+  "n": 720,
+  "min": 9453,
+  "mediana": 9486.5,
+  "max": 9563
+ },
+ "gemini-3.5-flash-lite|M": {
+  "n": 720,
+  "min": 1469,
+  "mediana": 1502.5,
+  "max": 1579
+ },
+ "gemini-3.5-flash-lite|MD": {
+  "n": 720,
+  "min": 4427,
+  "mediana": 4460.5,
+  "max": 4537
+ },
+ "gemini-3.6-flash|B": {
+  "n": 720,
+  "min": 3582,
+  "mediana": 3615.5,
+  "max": 3692
+ },
+ "gemini-3.6-flash|BD": {
+  "n": 720,
+  "min": 9453,
+  "mediana": 9486.5,
+  "max": 9563
+ },
+ "gemini-3.6-flash|M": {
+  "n": 720,
+  "min": 1469,
+  "mediana": 1502.5,
+  "max": 1579
+ },
+ "gemini-3.6-flash|MD": {
+  "n": 720,
+  "min": 4427,
+  "mediana": 4460.5,
+  "max": 4537
+ },
+ "gemma4:26b|B": {
+  "n": 720,
+  "min": 3599,
+  "mediana": 3632.5,
+  "max": 3709
+ },
+ "gemma4:26b|BD": {
+  "n": 720,
+  "min": 9470,
+  "mediana": 9503.5,
+  "max": 9580
+ },
+ "gemma4:26b|M": {
+  "n": 720,
+  "min": 1486,
+  "mediana": 1519.5,
+  "max": 1596
+ },
+ "gemma4:26b|MD": {
+  "n": 720,
+  "min": 4444,
+  "mediana": 4477.5,
+  "max": 4554
+ },
+ "gemma4:e4b|B": {
+  "n": 720,
+  "min": 3595,
+  "mediana": 3628.5,
+  "max": 3705
+ },
+ "gemma4:e4b|BD": {
+  "n": 720,
+  "min": 9466,
+  "mediana": 9499.5,
+  "max": 9576
+ },
+ "gemma4:e4b|M": {
+  "n": 720,
+  "min": 1482,
+  "mediana": 1515.5,
+  "max": 1592
+ },
+ "gemma4:e4b|MD": {
+  "n": 720,
+  "min": 4440,
+  "mediana": 4473.5,
+  "max": 4550
+ },
+ "qwen3.5:35b-a3b|B": {
+  "n": 720,
+  "min": 3022,
+  "mediana": 3055.5,
+  "max": 3133
+ },
+ "qwen3.5:35b-a3b|BD": {
+  "n": 720,
+  "min": 8607,
+  "mediana": 8640.5,
+  "max": 8718
+ },
+ "qwen3.5:35b-a3b|M": {
+  "n": 720,
+  "min": 1233,
+  "mediana": 1266.5,
+  "max": 1344
+ },
+ "qwen3.5:35b-a3b|MD": {
+  "n": 720,
+  "min": 4024,
+  "mediana": 4057.5,
+  "max": 4135
+ },
+ "qwen3.5:4b|B": {
+  "n": 720,
+  "min": 3022,
+  "mediana": 3055.5,
+  "max": 3133
+ },
+ "qwen3.5:4b|BD": {
+  "n": 720,
+  "min": 8607,
+  "mediana": 8640.5,
+  "max": 8718
+ },
+ "qwen3.5:4b|M": {
+  "n": 720,
+  "min": 1233,
+  "mediana": 1266.5,
+  "max": 1344
+ },
+ "qwen3.5:4b|MD": {
+  "n": 720,
+  "min": 4024,
+  "mediana": 4057.5,
+  "max": 4135
+ }
+}
