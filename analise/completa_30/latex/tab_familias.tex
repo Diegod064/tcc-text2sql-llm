@@ -3,17 +3,17 @@
 \caption{Comparação dentro de cada família: modelo menor com os dados preparados (MD) e modelo maior com os dados brutos (B).}
 \label{tab:familias}
 \footnotesize
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{lcccccc}
 \hline
-\multirow{2}{*}{Família} & Menor em MD & Maior em B & Diferença & Ganho do maior & \multicolumn{2}{c}{Ganho da preparação dos dados (MD $-$ B)} \\
+\multirow{2}{*}{Família} & Menor em MD & Maior em B & Diferença & Ganho do maior & \multicolumn{2}{c}{Ganho (MD $-$ B)} \\
 \cline{6-7}
- & média (DP) & média (DP) & (H4) & em B & menor & maior \\
+ & média (DP) & média (DP) & (QP4) & em B & menor & maior \\
 \hline
 Gemini & 99,9 (0,8) & 81,7 (3,9) & +18,2 & +2,2 & +20,4 & +18,2 \\
 Gemma 4 & 42,4 (7,9) & 53,3 (5,6) & $-$11,0 & +45,7 & +34,7 & +38,8 \\
 Qwen3.5 & 25,6 (7,4) & 30,0 (7,0) & $-$4,4 & +24,2 & +19,7 & +27,8 \\
 \hline
 \end{tabular}
-\par\smallskip\parbox{\linewidth}{\footnotesize Nota: Acurácia em \%; diferenças em pontos percentuais, calculadas antes do arredondamento. Diferença (H4): menor em MD menos maior em B. Ganho do maior em B: maior em B menos menor em B. A comparação dos dois ganhos da preparação dos dados corresponde à H5.\\Fonte: Autoria própria.}
+\par\smallskip\parbox{\linewidth}{\footnotesize Nota: Acurácia em \%; diferenças em pontos percentuais, calculadas antes do arredondamento. No Gemini, ``menor'' é o Flash-Lite e ``maior'' é o Flash, categorias do fornecedor, e não número de parâmetros. Diferença (QP4): menor em MD menos maior em B. Ganho do maior em B: maior em B menos menor em B. Ganho (MD $-$ B): ganho da preparação dos dados no menor e no maior (QP5).\\Fonte: Autoria própria.}
 \end{table}

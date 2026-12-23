@@ -1,6 +1,6 @@
 # tcc-text2sql-llm
 
-Repositório de código, perguntas, contextos, dados brutos e resultados do Trabalho de Conclusão de Curso **"LLMs na Geração de SQL a partir de Linguagem Natural: o Efeito da Modelagem e da Documentação dos Dados em uma Avaliação Comparativa de Modelos"** (Diego Diniz da Cruz Gomes, Bacharelado em Sistemas de Informação, UFRPE; orientação: Profa. Rafaella Leandra Souza do Nascimento).
+Repositório de código, perguntas, contextos, dados brutos e resultados do Trabalho de Conclusão de Curso **"Avaliação Comparativa de Modelos de Linguagem na Geração de SQL: Influência da Modelagem e da Documentação dos Dados"** (Diego Diniz da Cruz Gomes, Bacharelado em Sistemas de Informação, UFRPE; orientação: Profa. Rafaella Leandra Souza do Nascimento).
 
 Este estudo investiga experimentalmente em que medida a preparação dos dados — passar de uma camada bruta normalizada para uma camada modelada em esquema estrela com dbt e acrescentar documentação de tabelas, colunas e valores categóricos — melhora a acurácia de modelos de linguagem (LLMs) na geração de consultas SQL (*text-to-SQL*) em português, comparando esse ganho ao de substituir o modelo por outro de maior porte da mesma família.
 
@@ -72,7 +72,7 @@ tcc-text2sql-llm/
     └── completa_30/                          # Tabelas, figuras, JSONs e auditoria de erros reproduzidos
         ├── tabelas/                          # CSVs e Markdown descritivos
         ├── figuras/                          # Figuras 4 e 5
-        ├── latex/                            # Tabelas LaTeX do Capítulo 4 (Tabelas 7–13)
+        ├── latex/                            # Tabelas LaTeX das Seções 4 e 5 (Tabelas 7–13)
         ├── conferencia_erros/                # Amostra estratificada e conferência manual (38/40)
         └── *.json
 ```
@@ -105,7 +105,7 @@ Credenciais **nunca** entram no repositório. Os scripts leem o arquivo `../.env
 
 | Serviço | Variáveis | Onde é usado |
 |---|---|---|
-| Databricks | `DATABRICKS_HOST`, `DATABRICKS_TOKEN`, `DATABRICKS_HTTP_PATH` (opcionais no notebook de carga: `DATABRICKS_CATALOG`, `DATABRICKS_SCHEMA`, `DATABRICKS_VOLUME_NAME`) | Carga (`carga/`), contextos (`harness/contextos.py`) e avaliação (`harness/avaliar.py`) |
+| Databricks | `DATABRICKS_HOST`, `DATABRICKS_TOKEN`, `DATABRICKS_HTTP_PATH` | Carga (`carga/`), contextos (`harness/contextos.py`) e avaliação (`harness/avaliar.py`) |
 | dbt | `DBT_HOST` (sem `https://`), `DBT_HTTP_PATH`, `DBT_TOKEN`, `DBT_CATALOG` (`tcc`), `DBT_SCHEMA` (`default`) | `dbt/profiles.yml` |
 | Gemini *(opcional)* | `GEMINI_API_KEY_n`, `GEMINI_ROTULO_n`, `GEMINI_ATIVA_n` (`sim`/`nao`) | `harness/rodar_gemini.py` |
 | Kaggle *(opcional)* | `KAGGLE_API_TOKEN_1` (ou `KAGGLE_KEY_1`; o usuário do kernel é informado em `--slug`) | `harness/kaggle_api.py` |
@@ -118,7 +118,7 @@ Todos os comandos abaixo são executados a partir da **raiz do repositório**. P
 
 ### Passo 1 — Carga da base AdventureWorks no Databricks
 
-Baixa o `instawdb.sql` e os 41 CSVs oficiais no commit fixado (`348bbbc25079785f93ea74be3dd0d6369a59358f`, licença MIT), envia para o Volume `tcc.raw.arquivos_oficiais` e cria as 41 tabelas Delta em `tcc.raw`:
+Baixa o `instawdb.sql` e os 41 CSVs oficiais no commit fixado (`348bbbc25079785f93ea74be3dd0d6369a59358f`, licença MIT), confere o SHA-256 de cada um com [`carga/SHA256SUMS`](carga/SHA256SUMS) (a carga para se algum divergir), envia para o Volume `tcc.raw.arquivos_oficiais` e cria as 41 tabelas Delta em `tcc.raw`:
 
 ```bash
 python carga/carregar_adventureworks_oficial.py
@@ -179,9 +179,12 @@ python harness/kaggle_script.py --saida /tmp/kaggle_principal.py \
 python harness/kaggle_api.py push   --slug <usuario>/tcc-principal --script /tmp/kaggle_principal.py --titulo "tcc principal"
 python harness/kaggle_api.py status --slug <usuario>/tcc-principal
 python harness/kaggle_api.py saida  --slug <usuario>/tcc-principal --pasta /tmp/kaggle_saida
+
+# Junta a saída do Kaggle às respostas do Gemini, na mesma pasta
+cp /tmp/kaggle_saida/geracoes.jsonl experimentos/reproducao/geracoes_abertos.jsonl
 ```
 
-**Retomada de execuções interrompidas:** para o Gemini, basta repetir o comando apontando para o mesmo `--saida` (chaves já gravadas são puladas automaticamente). Para os modelos abertos divididos em sessões de GPU no Kaggle, baixe as saídas parciais e passe `--pular /tmp/kaggle_saida/geracoes.jsonl` ao montar o próximo script com `harness/kaggle_script.py`.
+**Retomada de execuções interrompidas:** para o Gemini, basta repetir o comando apontando para o mesmo `--saida` (chaves já gravadas são puladas automaticamente). Para os modelos abertos divididos em sessões de GPU no Kaggle, baixe as saídas parciais e passe `--pular /tmp/kaggle_saida/geracoes.jsonl` ao montar o próximo script com `harness/kaggle_script.py`; copie a saída de cada sessão com um nome próprio (`geracoes_abertos_1.jsonl`, `geracoes_abertos_2.jsonl`...), pois os scripts leem todos os arquivos `geracoes_*.jsonl` da pasta.
 
 ### Passo 5 — Avaliação das consultas no Databricks *(opcional — avaliações já salvas)*
 
@@ -190,7 +193,27 @@ As avaliações das 17.280 respostas já estão gravadas em `experimentos/rodada
 ```bash
 python harness/avaliar.py --perguntas perguntas/finais_2026-11-04c.json \
   --geracoes "experimentos/rodada_principal/geracoes_*.jsonl" \
+  --saida experimentos/reproducao/avaliacoes_rodada_principal.jsonl
+```
+
+**Para avaliar e analisar uma coleta nova** (respostas do Passo 4 em `experimentos/reproducao/`), aponte a avaliação para essa pasta e grave a análise em outra, sem tocar nos resultados do artigo. A coleta precisa estar completa (17.280 respostas):
+
+```bash
+python harness/avaliar.py --perguntas perguntas/finais_2026-11-04c.json \
+  --geracoes "experimentos/reproducao/geracoes_*.jsonl" \
   --saida experimentos/reproducao/avaliacoes.jsonl
+
+python harness/resultados.py --geracoes "experimentos/reproducao/geracoes_*.jsonl" \
+  --avaliacoes experimentos/reproducao/avaliacoes.jsonl --saida analise/reproducao
+python harness/tabelas_resultados.py --pasta analise/reproducao
+
+# Os demais scripts leem as pastas destas variáveis
+# (PowerShell: $env:TCC_RODADA="experimentos/reproducao"; $env:TCC_ANALISE="analise/reproducao")
+export TCC_RODADA=experimentos/reproducao TCC_ANALISE=analise/reproducao
+python harness/capitulo4.py
+python harness/tokens_contexto.py
+python harness/numeros_texto.py
+unset TCC_RODADA TCC_ANALISE             # volta às pastas da rodada do artigo
 ```
 
 Para auditar os resultados no Databricks em modo somente leitura (base, 24 gabaritos e reexecução de amostra estratificada):
@@ -232,15 +255,15 @@ Numeração conferida na versão final do artigo (dezembro de 2026). Todo númer
 | **Tabela 11** — Tipos de erro por configuração de contexto | `harness/capitulo4.py` | `latex/tab_erros.tex` |
 | **Figura 5** — Distribuição de tipos de resposta por modelo e contexto | `harness/capitulo4.py` | `figuras/tipos_erro.png` e `figuras/tipos_erro.pdf` |
 | **Tabela 12** — Tempo de resposta (mediana) e custo estimado | `harness/capitulo4.py` | `latex/tab_tempo_custo.tex` |
-| **Tabela 13** — Comparação dentro de cada família (H4 e H5) | `harness/capitulo4.py` | `latex/tab_familias.tex` |
+| **Tabela 13** — Comparação dentro de cada família (QP4 e QP5) | `harness/capitulo4.py` | `latex/tab_familias.tex` |
 | **Tabela 14 (Apêndice A)** — Perguntas do experimento (`P01`–`P24`) | *(conjunto fixado)* | `perguntas/finais_2026-11-04c.json` |
 | **Apêndice B** — *Prompt* único enviado aos modelos | *(código fixado)* | `harness/prompt.py` |
-| **Texto (Cap. 4, Resumo, Abstract, Conclusão)** — médias, desvios, diferenças, extremos do Flash (`75/2.880 > 60 s`) | `harness/capitulo4.py` | `capitulo4_numeros.json` |
+| **Texto (Seções 4 e 5, Resumo, Abstract, Conclusão)** — médias, desvios, diferenças, extremos do Flash (`75/2.880 > 60 s`) | `harness/capitulo4.py` | `capitulo4_numeros.json` |
 | **Texto (Seções 3.5, 4.3 e 4.4)** — % de tipos de erro por modelo, `1.017` erros com `STRFTIME`, `9` respostas no limite de 4.096 tokens, mediana de tokens de saída, reaproveitamento de prompt no Ollama | `harness/numeros_texto.py` | `numeros_texto.json` |
 | **Texto (Seções 3.1 e 3.2)** — `31.465` pedidos, período `30/05/2022` a `29/06/2025`, conferência dos 24 gabaritos e reavaliação amostral | `harness/conferir_databricks.py` | `conferencia_databricks.json` |
 | **Texto (Seção 4.3 e nota da Tabela 11)** — auditoria manual de `40` erros (`38/40` concordâncias) | `harness/amostra_erros.py` | `conferencia_erros/` (`amostra_erros_40.json`, `conferencia_manual_40.md`) |
 
-*(As Tabelas 1, 2, 4, 5 e 6 do artigo — trabalhos relacionados, variáveis, modelos avaliados, métricas e hipóteses — são tabelas conceituais redigidas diretamente no texto e não dependem de script gerador.)*
+*(As Tabelas 1, 2, 4, 5 e 6 do artigo — trabalhos relacionados, variáveis, modelos avaliados, métricas e questões de pesquisa — são tabelas conceituais redigidas diretamente no texto e não dependem de script gerador.)*
 
 ---
 

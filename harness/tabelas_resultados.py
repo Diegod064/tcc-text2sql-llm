@@ -1,4 +1,4 @@
-"""Gera as tabelas LaTeX de acurácia do Capítulo 4 (Tabelas 7, 8 e 9 do artigo).
+"""Gera as tabelas LaTeX de acurácia da Seção 4 (Tabelas 7, 8 e 9 do artigo).
 
 Lê `tabelas/taxa_por_pergunta.csv` e `tabelas/acuracia_por_execucao.csv` (gerados por
 `harness/resultados.py`) e grava em `analise/<pasta>/latex/`:
@@ -117,7 +117,7 @@ def tabelona(camada: str, taxa: dict, por_exec: dict, perguntas: list[str], n_ex
         linhas_tex += [
             r"\hline",
             r"\end{tabular}",
-            r"\par\smallskip\parbox{\linewidth}{\footnotesize Nota: Leitura igual à da Tabela~\ref{tab:pergunta_bruta}.\\Fonte: Autoria própria.}",
+            r"\par\smallskip\parbox{\linewidth}{\footnotesize Nota: $n = 24$ perguntas. Leitura igual à da Tabela~\ref{tab:pergunta_bruta}.\\Fonte: Autoria própria.}",
             r"\end{table}",
         ]
         return "\n".join(linhas_tex) + "\n"
@@ -125,7 +125,7 @@ def tabelona(camada: str, taxa: dict, por_exec: dict, perguntas: list[str], n_ex
     linhas_tex += [
         r"\hline",
         r"\end{tabular}",
-        r"\par\smallskip\parbox{\linewidth}{\footnotesize Nota: Cada célula é a porcentagem das "
+        r"\par\smallskip\parbox{\linewidth}{\footnotesize Nota: $n = 24$ perguntas. Cada célula é a porcentagem das "
         + str(n_exec)
         + r" execuções em que a consulta gerada devolveu o mesmo resultado do gabarito, arredondada. "
         r"A coluna \textit{Méd.} traz a média simples dos seis modelos em cada pergunta. "

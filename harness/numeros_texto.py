@@ -11,7 +11,7 @@ Uso (na raiz do repositório):
 Conteúdo gerado:
   1. `tipos_por_modelo`: porcentagem de cada tipo de erro nos erros de cada modelo (Seção 4.3);
   2. `strftime`: contagem de erros e consultas usando `STRFTIME` (Seção 4.3);
-  3. `limite_saida`: respostas que atingiram o limite de 4.096 tokens de saída (Seção 3.5 / Cap. 4);
+  3. `limite_saida`: respostas que atingiram o limite de 4.096 tokens de saída (Seções 3.5 e 4);
   4. `quedas_doc`: casos em que a documentação reduziu a taxa de uma pergunta em >= 30 p.p.;
   5. `perguntas_citadas`: taxas por modelo e contexto de P02 e P18–P21, e uso de `stg_vendor` na P21;
   6. `tokens_saida`: mediana de tokens de saída por modelo e contexto (Seção 4.4);

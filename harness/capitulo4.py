@@ -1,10 +1,10 @@
-"""Números, tabelas LaTeX e figura de tipos de resposta do Capítulo 4 (17.280 respostas avaliadas).
+"""Números, tabelas LaTeX e figura de tipos de resposta das Seções 4 e 5 do artigo (17.280 respostas avaliadas).
 
 Gera em `analise/completa_30/`:
 - `latex/tab_caracteristicas.tex` (Tabela 10): taxa média por número de tabelas e tipo de pergunta;
 - `latex/tab_erros.tex` (Tabela 11): distribuição dos tipos de erro por contexto (`harness/tipos_erro.py`);
 - `latex/tab_tempo_custo.tex` (Tabela 12): mediana do tempo e custo estimado por mil respostas e por mil acertos;
-- `latex/tab_familias.tex` (Tabela 13): comparação dentro da família (H4 e H5);
+- `latex/tab_familias.tex` (Tabela 13): comparação dentro da família (QP4 e QP5);
 - `figuras/tipos_erro.{png,pdf}` (Figura 5): distribuição de tipos de resposta por modelo e contexto;
 - `capitulo4_numeros.json`: resumo numérico estruturado usado na conferência do texto.
 
@@ -15,9 +15,13 @@ Método de custo:
 
 Uso (na raiz do repositório):
     python harness/capitulo4.py
+
+Para analisar outra coleta completa, defina `TCC_RODADA` (pasta com as gerações e avaliações) e
+`TCC_ANALISE` (pasta de saída); sem elas, valem as pastas da rodada do artigo.
 """
 import glob
 import json
+import os
 import statistics as st
 import sys
 from collections import Counter, defaultdict
@@ -32,8 +36,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 import precos  # noqa: E402
 import tipos_erro  # noqa: E402
 
-RP = "experimentos/rodada_principal/"
-SAIDA = Path("analise/completa_30")
+RP = os.environ.get("TCC_RODADA", "experimentos/rodada_principal").rstrip("/\\") + "/"
+SAIDA = Path(os.environ.get("TCC_ANALISE", "analise/completa_30"))
 N_EXEC = 30
 PRECO_MAQUINA_H = 2 * 0.35 + 0.236606
 
@@ -140,7 +144,7 @@ def calcular_efeitos(media: dict) -> dict:
 
 
 def gerar_tabela_familias(media: dict, dp: dict, efeitos: dict, out: Path) -> dict:
-    """Gera `tab_familias.tex` (Tabela 13: H4 e H5) e devolve o resumo numérico."""
+    """Gera `tab_familias.tex` (Tabela 13: QP4 e QP5) e devolve o resumo numérico."""
     linhas = []
     resumo_familias = {}
     for fam, menor, maior in FAMILIAS:
@@ -175,17 +179,17 @@ def gerar_tabela_familias(media: dict, dp: dict, efeitos: dict, out: Path) -> di
         r"\caption{Comparação dentro de cada família: modelo menor com os dados preparados (MD) e modelo maior com os dados brutos (B).}",
         r"\label{tab:familias}",
         r"\footnotesize",
-        r"\setlength{\tabcolsep}{3.5pt}",
+        r"\setlength{\tabcolsep}{3pt}",
         r"\begin{tabular}{lcccccc}",
         r"\hline",
-        r"\multirow{2}{*}{Família} & Menor em MD & Maior em B & Diferença & Ganho do maior & \multicolumn{2}{c}{Ganho da preparação dos dados (MD $-$ B)} \\",
+        r"\multirow{2}{*}{Família} & Menor em MD & Maior em B & Diferença & Ganho do maior & \multicolumn{2}{c}{Ganho (MD $-$ B)} \\",
         r"\cline{6-7}",
-        r" & média (DP) & média (DP) & (H4) & em B & menor & maior \\",
+        r" & média (DP) & média (DP) & (QP4) & em B & menor & maior \\",
         r"\hline",
     ] + linhas + [
         r"\hline",
         r"\end{tabular}",
-        r"\par\smallskip\parbox{\linewidth}{\footnotesize Nota: Acurácia em \%; diferenças em pontos percentuais, calculadas antes do arredondamento. Diferença (H4): menor em MD menos maior em B. Ganho do maior em B: maior em B menos menor em B. A comparação dos dois ganhos da preparação dos dados corresponde à H5.\\Fonte: Autoria própria.}",
+        r"\par\smallskip\parbox{\linewidth}{\footnotesize Nota: Acurácia em \%; diferenças em pontos percentuais, calculadas antes do arredondamento. No Gemini, ``menor'' é o Flash-Lite e ``maior'' é o Flash, categorias do fornecedor, e não número de parâmetros. Diferença (QP4): menor em MD menos maior em B. Ganho do maior em B: maior em B menos menor em B. Ganho (MD $-$ B): ganho da preparação dos dados no menor e no maior (QP5).\\Fonte: Autoria própria.}",
         r"\end{table}",
     ]
     (out / "tab_familias.tex").write_text("\n".join(tabela) + "\n", encoding="utf-8", newline="\n")
