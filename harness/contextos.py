@@ -72,7 +72,7 @@ def gerar(catalogo: str, saida: Path, camadas: dict = CAMADAS) -> dict:
                 partes.append(ddl + ";")
             texto = "\n\n".join(partes) + "\n"
             arq = saida / f"{camada}_{doc}_doc.sql"
-            arq.write_text(texto, encoding="utf-8")
+            arq.write_text(texto, encoding="utf-8", newline="\n")
             sem_desc = sum(1 for tabela in tabelas for coluna, _ in tabelas[tabela]
                            if not modelos.get(tabela, {}).get("columns", {}).get(coluna, {}).get("description"))
             resumo[arq.stem] = {"tabelas": len(tabelas), "colunas": sum(len(v) for v in tabelas.values()),

@@ -43,7 +43,7 @@ def extrair(texto):
 for m in MODELOS:
     nome = m["tag"]
     t = time.time()
-    for tentativa in range(6):   # o registro do Ollama às vezes responde 503 (19/11): tenta de novo antes de desistir
+    for tentativa in range(6):   # o registro do Ollama às vezes responde 503: tenta de novo antes de desistir
         if subprocess.run(["ollama", "pull", nome], env=env, stdout=subprocess.DEVNULL).returncode == 0: break
         print(f"pull de {nome} falhou (tentativa {tentativa + 1}); nova tentativa em 60 s", flush=True); time.sleep(60)
     else:
