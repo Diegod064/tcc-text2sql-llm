@@ -2,10 +2,11 @@
 
 Etapas executadas:
   1. Baixa o `instawdb.sql` e os 41 CSVs oficiais no commit fixado (`sql-server-samples`, licença MIT);
-  2. Extrai do `instawdb.sql` nomes, tipos e separadores das tabelas usadas pelo dbt (`esquema_tabelas.json`);
-  3. Cria o schema `tcc.raw` e o volume `tcc.raw.arquivos_oficiais`, enviando os arquivos originais,
+  2. Confere o SHA-256 de cada arquivo com `carga/SHA256SUMS` e interrompe a carga se algum divergir;
+  3. Extrai do `instawdb.sql` nomes, tipos e separadores das tabelas usadas pelo dbt (`esquema_tabelas.json`);
+  4. Cria o schema `tcc.raw` e o volume `tcc.raw.arquivos_oficiais`, enviando os arquivos originais,
      `LICENSE.txt` e `SHA256SUMS`;
-  4. Importa o notebook `carga/transform_csv_oficial_to_delta.py` em `/Users/<usuario>/tcc/` e o
+  5. Importa o notebook `carga/transform_csv_oficial_to_delta.py` em `/Users/<usuario>/tcc/` e o
      executa uma vez para criar as tabelas Delta `tcc.raw.raw_db_<schema>_<tabela>`.
 
 Credenciais lidas do `.env` (ou caminho em `TCC_ENV`): `DATABRICKS_HOST`, `DATABRICKS_TOKEN` e
@@ -57,8 +58,26 @@ def listar_fontes_dbt() -> list[str]:
     return fontes
 
 
+def conferir_somas(nomes: list[str]) -> None:
+    """Interrompe a carga se algum arquivo baixado divergir do SHA-256 fixado em `SHA256SUMS`."""
+    esperadas = {}
+    for linha in (AQUI / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
+        if linha.strip():
+            soma, nome = linha.split(maxsplit=1)
+            esperadas[nome] = soma
+    divergentes = [
+        nome for nome in nomes if hashlib.sha256((LOCAL / nome).read_bytes()).hexdigest() != esperadas.get(nome)
+    ]
+    if divergentes:
+        sys.exit(
+            "SHA-256 diferente do fixado em carga/SHA256SUMS: " + ", ".join(divergentes)
+            + ". Apague esses arquivos de carga/oficial/ e rode de novo."
+        )
+
+
 def main():
     baixar("instawdb.sql")
+    conferir_somas(["instawdb.sql"])
     fontes = listar_fontes_dbt()
     esquema_json = AQUI / "esquema_tabelas.json"
     subprocess.run(
@@ -75,11 +94,13 @@ def main():
         },
         "tabelas": esquema["tabelas"],
     }
-    esquema_json.write_text(json.dumps(esquema, ensure_ascii=False, indent=1), encoding="utf-8")
+    esquema_json.write_text(json.dumps(esquema, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
 
     arquivos = sorted({t["arquivo"] for t in esquema["tabelas"].values()})
     for nome_arq in arquivos:
         baixar(nome_arq)
+    conferir_somas(arquivos)
+    print(f"SHA-256 conferido: {len(arquivos)} CSVs e instawdb.sql")
 
     licenca = LOCAL / "LICENSE.txt"
     if not licenca.exists():
@@ -87,12 +108,6 @@ def main():
             f"https://raw.githubusercontent.com/microsoft/sql-server-samples/{COMMIT}/license.txt",
             licenca,
         )
-
-    somas = "".join(
-        f"{hashlib.sha256((LOCAL / nome_arq).read_bytes()).hexdigest()}  {nome_arq}\n"
-        for nome_arq in arquivos + ["instawdb.sql"]
-    )
-    (AQUI / "SHA256SUMS").write_text(somas, encoding="utf-8")
 
     dbx.sql(
         "CREATE SCHEMA IF NOT EXISTS tcc.raw COMMENT 'TCC: tabelas brutas do AdventureWorks oficial "
