@@ -1,6 +1,6 @@
 # Projeto dbt — AdventureWorks (TCC)
 
-Projeto dbt responsável por construir, no catálogo `tcc` do Databricks (Unity Catalog), as camadas analíticas utilizadas no experimento de geração de SQL com LLMs:
+Projeto dbt responsável por construir, no catálogo `tcc` do Databricks (Unity Catalog), as camadas analíticas utilizadas no experimento de geração de SQL com modelos de linguagem:
 
 - **`tcc.staging` (camada bruta):** 42 views espelhando o esquema transacional normalizado do AdventureWorks.
 - **`tcc.intermediate`:** transformações intermediárias de apoio (`int_person`, `int_sales_orders`).

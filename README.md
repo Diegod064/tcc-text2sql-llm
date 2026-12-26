@@ -2,7 +2,7 @@
 
 Repositório de código, perguntas, contextos, dados brutos e resultados do Trabalho de Conclusão de Curso **"Avaliação Comparativa de Modelos de Linguagem na Geração de SQL: Influência da Modelagem e da Documentação dos Dados"** (Diego Diniz da Cruz Gomes, Bacharelado em Sistemas de Informação, UFRPE; orientação: Profa. Rafaella Leandra Souza do Nascimento).
 
-Este estudo investiga experimentalmente em que medida a preparação dos dados — passar de uma camada bruta normalizada para uma camada modelada em esquema estrela com dbt e acrescentar documentação de tabelas, colunas e valores categóricos — melhora a acurácia de modelos de linguagem (LLMs) na geração de consultas SQL (*text-to-SQL*) em português, comparando esse ganho ao de substituir o modelo por outro de maior porte da mesma família.
+Este estudo investiga experimentalmente em que medida a preparação dos dados — passar de uma camada bruta normalizada para uma camada modelada em esquema estrela com dbt e acrescentar documentação de tabelas, colunas e valores categóricos — melhora a acurácia de modelos de linguagem, dos pequenos (SLMs) aos de grande porte (LLMs), na geração de consultas SQL (*text-to-SQL*) em português, comparando esse ganho ao de substituir o modelo por outro de maior porte da mesma família.
 
 ---
 
@@ -14,8 +14,8 @@ Este estudo investiga experimentalmente em que medida a preparação dos dados �
 | **Camadas (dbt)** | Bruta (`tcc.staging`, 42 views `stg_*`) · Modelada (`tcc.marts`, 11 tabelas em esquema estrela: 2 fatos, 8 dimensões e 1 ponte) |
 | **Contextos (2 × 2)** | **B** (bruta sem doc.) · **BD** (bruta com doc.) · **M** (modelada sem doc.) · **MD** (modelada com doc.) |
 | **Modelos (6)** | 3 famílias × (menor, maior): **Gemini** (3.5 Flash-Lite e 3.6 Flash), **Gemma 4** (E4B e 26B-A4B) e **Qwen3.5** (4B e 35B-A3B) |
-| **Perguntas** | 24 perguntas de negócio em português (`P01`–`P24`), cada uma com SQL-gabarito equivalente nas duas camadas |
-| **Execuções** | 30 execuções independentes por célula (modelo × pergunta × contexto) |
+| **Perguntas** | 24 perguntas de negócio em português (`P01`–`P24`; n = 24), cada uma com SQL-gabarito equivalente nas duas camadas |
+| **Execuções** | 30 repetições por combinação de modelo, pergunta e contexto; repetem as mesmas 24 perguntas e, por isso, não são observações independentes entre si |
 | **Total de respostas** | 6 × 24 × 4 × 30 = **17.280 respostas** coletadas e avaliadas no Databricks |
 
 | Família | Modelo menor | Modelo maior | Ambiente | Parâmetros de amostragem e raciocínio |
@@ -23,6 +23,8 @@ Este estudo investiga experimentalmente em que medida a preparação dos dados �
 | Gemini (proprietária) | `gemini-3.5-flash-lite` | `gemini-3.6-flash` | API Google AI Studio | `temperature=1.0`, `topP=0.95`, `topK=64`, `thinkingLevel=minimal` |
 | Gemma 4 (aberta) | `gemma4:e4b` | `gemma4:26b` | Kaggle (2× T4, Ollama `0.40.11`, `Q4_K_M`) | `temperature=1.0`, `top_p=0.95`, `top_k=64`, `think=false` |
 | Qwen3.5 (aberta) | `qwen3.5:4b` | `qwen3.5:35b-a3b` | Kaggle (2× T4, Ollama `0.40.11`, `Q4_K_M`) | `temperature=0.7`, `top_p=0.8`, `top_k=20`, `min_p=0`, `presence_penalty=1.5`, `think=false` |
+
+**Menor e maior:** nas famílias abertas, o critério é o número total de parâmetros (o menor é um SLM e o maior tem porte médio, *mid-size*). No Gemini, cujo número de parâmetros não é divulgado, menor e maior correspondem às categorias Flash-Lite e Flash do fornecedor.
 
 **Métrica principal:** acurácia de execução (EX) — uma resposta acerta quando o SQL gerado executa no Databricks sem erro e retorna o mesmo multiconjunto de linhas do gabarito (ignorando nomes e ordem de colunas, arredondando números a 2 casas decimais "meio para cima" como o `ROUND` do Spark, e cobrando ordem das linhas apenas quando a pergunta pede ordenação).
 
