@@ -15,7 +15,9 @@ Conteúdo gerado:
   4. `quedas_doc`: casos em que a documentação reduziu a taxa de uma pergunta em >= 30 p.p.;
   5. `perguntas_citadas`: taxas por modelo e contexto de P02 e P18–P21, e uso de `stg_vendor` na P21;
   6. `tokens_saida`: mediana de tokens de saída por modelo e contexto (Seção 4.4);
-  7. `leitura_prompt`: tempo mediano de leitura do prompt nos modelos abertos (Seções 3.5 e 4.4).
+  7. `leitura_prompt`: tempo mediano de leitura do prompt nos modelos abertos (Seções 3.5 e 4.4);
+  8. `tokens_saida_modelo`: mediana de tokens de saída de cada modelo, nos quatro contextos (Seção 4);
+  9. `p17_gemini`: respostas erradas da P17 nos dois Gemini em B e M (Seção 4.2).
 """
 import json
 import statistics as st
@@ -53,6 +55,35 @@ def calcular_leitura_prompt(geracoes: dict) -> dict:
             for ctx in ["B", "BD", "M", "MD"]
         }
     return leitura
+
+
+def diagnosticar_p17(geracoes: dict, avaliacoes: dict) -> dict:
+    """Conta os erros da P17 nos dois Gemini, em B e M, que devolveram uma linha por loja.
+
+    A P17 pede um único total. A contagem é automática: a consulta usa `GROUP BY`, executa sem erro
+    e retorna mais de uma linha. As demais respostas erradas são listadas pela chave em `outros`.
+    """
+    erradas = sorted(
+        k
+        for k, g in geracoes.items()
+        if g["modelo"].startswith("gemini")
+        and g["pergunta"] == "P17"
+        and c4.SIG[g["contexto"]] in ("B", "M")
+        and not avaliacoes[k].get("acerto")
+    )
+    por_loja = [
+        k
+        for k in erradas
+        if "group by" in (avaliacoes[k].get("sql") or "").lower()
+        and not avaliacoes[k].get("erro")
+        and (avaliacoes[k].get("linhas_retornadas") or 0) > 1
+    ]
+    return {
+        "erradas": len(erradas),
+        "uma_linha_por_loja": len(por_loja),
+        "por_cenario": dict(Counter(f"{geracoes[k]['modelo']}|{c4.SIG[geracoes[k]['contexto']]}" for k in erradas)),
+        "outros": [k for k in erradas if k not in por_loja],
+    }
 
 
 def main():
@@ -158,6 +189,14 @@ def main():
     # 7. Reaproveitamento do prompt pelo Ollama nos modelos abertos
     numeros["leitura_prompt"] = calcular_leitura_prompt(geracoes)
 
+    # 8. Mediana de tokens de saída por modelo, nos quatro contextos
+    numeros["tokens_saida_modelo"] = {
+        m: st.median(t for (modelo, _), valores in tokens_saida.items() if modelo == m for t in valores) for m in c4.MODELOS
+    }
+
+    # 9. Erros da P17 nos dois Gemini, em B e M
+    numeros["p17_gemini"] = diagnosticar_p17(geracoes, avaliacoes)
+
     with open(c4.SAIDA / "numeros_texto.json", "w", encoding="utf-8", newline="\n") as destino:
         json.dump(numeros, destino, ensure_ascii=False, indent=1, default=str)
 
@@ -165,6 +204,8 @@ def main():
     print("STRFTIME:", numeros["strftime"]["gemma4:e4b"], "| limite de saída:", numeros["limite_saida"])
     print("quedas com documentação:", numeros["quedas_doc"]["quedas_30_ou_mais"], "de", numeros["quedas_doc"]["comparacoes"])
     print("P21 Gemma 26B em BD:", numeros["perguntas_citadas"]["P21_gemma26b_BD"])
+    print("mediana de tokens de saída do Qwen3.5 4B:", numeros["tokens_saida_modelo"]["qwen3.5:4b"])
+    print("P17 nos Gemini em B e M:", numeros["p17_gemini"])
     print(
         "leitura do prompt (primeira na sessão, demais):",
         {

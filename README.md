@@ -237,7 +237,7 @@ python harness/resultados.py             # CSVs/MD descritivos e Figura 4 (barra
 python harness/tabelas_resultados.py     # Tabelas 7, 8 e 9 em LaTeX
 python harness/capitulo4.py              # Tabelas 10, 11, 12, 13, Figura 5 e capitulo4_numeros.json
 python harness/tokens_contexto.py        # Tokens do prompt por contexto (Tabela 3)
-python harness/numeros_texto.py          # Números citados no texto (Seções 3.5, 4.3 e 4.4)
+python harness/numeros_texto.py          # Números citados no texto (Seções 3.5 e 4)
 ```
 
 ---
@@ -261,7 +261,7 @@ Numeração conferida na versão final do artigo (dezembro de 2026). Todo númer
 | **Tabela 14 (Apêndice A)** — Perguntas do experimento (`P01`–`P24`) | *(conjunto fixado)* | `perguntas/finais_2026-11-04c.json` |
 | **Apêndice B** — *Prompt* único enviado aos modelos | *(código fixado)* | `harness/prompt.py` |
 | **Texto (Seções 4 e 5, Resumo, Abstract, Conclusão)** — médias, desvios, diferenças, extremos do Flash (`75/2.880 > 60 s`) | `harness/capitulo4.py` | `capitulo4_numeros.json` |
-| **Texto (Seções 3.5, 4.3 e 4.4)** — % de tipos de erro por modelo, `1.017` erros com `STRFTIME`, `9` respostas no limite de 4.096 tokens, mediana de tokens de saída, reaproveitamento de prompt no Ollama | `harness/numeros_texto.py` | `numeros_texto.json` |
+| **Texto (Seções 3.5 e 4)** — % de tipos de erro por modelo, `1.017` erros com `STRFTIME`, `9` respostas no limite de 4.096 tokens, mediana de tokens de saída (`175` no Qwen3.5 4B), erros da P17 nos dois Gemini (`49` de `50` com uma linha por loja), reaproveitamento de prompt no Ollama | `harness/numeros_texto.py` | `numeros_texto.json` |
 | **Texto (Seções 3.1 e 3.2)** — `31.465` pedidos, período `30/05/2022` a `29/06/2025`, conferência dos 24 gabaritos e reavaliação amostral | `harness/conferir_databricks.py` | `conferencia_databricks.json` |
 | **Texto (Seção 4.3 e nota da Tabela 11)** — auditoria manual de `40` erros (`38/40` concordâncias) | `harness/amostra_erros.py` | `conferencia_erros/` (`amostra_erros_40.json`, `conferencia_manual_40.md`) |
 
